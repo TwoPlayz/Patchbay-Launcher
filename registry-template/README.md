@@ -63,6 +63,9 @@ is any good.
   online.
 - **Actions**: require approval for all outside collaborators, and leave the default permissions of
   the token at "read".
+- **Actions, Policies**: GitHub blocks `pull_request_target` in public repositories, and without it the check
+  "Files" never starts. Make a policy that allows this event for `.github/workflows/files.yml` alone. That is
+  safe there, because the workflow reads a list of names and never touches the files of the pull request.
 - `.github/patchbay-release.json`: address and SHA-256 hash of the Patchbay tool the workflows use. The sources of
   Patchbay make this zip file with `scripts\registry-tool.ps1`.
 
