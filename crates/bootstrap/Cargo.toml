@@ -1,0 +1,30 @@
+[package]
+name = "patchbay-bootstrap"
+description = "The version.dll proxy that starts the Patchbay loader inside the game"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+# Must be called version.dll: UnityPlayer.dll imports it by that name.
+name = "version"
+crate-type = ["cdylib"]
+# A cdylib that exports version.dll's functions cannot be linked into a test harness that itself
+# needs the system version.dll, so the testable parts live in modules without exports.
+doctest = false
+
+[dependencies.windows-sys]
+workspace = true
+features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_SystemInformation",
+    "Win32_System_SystemServices",
+]
+
+[lints]
+workspace = true

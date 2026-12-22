@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk" InitialTargets="NeedsPatchbay">
+  <!-- Written by `patchbay build` for this computer. It brings the mod API, the game and the checks. -->
+  <Import Project="Patchbay.Local.props" Condition="Exists('Patchbay.Local.props')" />
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>HighwayColors</RootNamespace>
+  </PropertyGroup>
+
+  <Target Name="NeedsPatchbay" Condition="'$(PatchbaySdk)' == ''">
+    <Error Text="Run `patchbay build` once in this folder. It connects the project with Patchbay on this computer." />
+  </Target>
+</Project>

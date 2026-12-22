@@ -1,0 +1,4093 @@
+[Microsoft.CSharp.RuntimeBinder]
+cBinder
+cCSharpArgumentInfo
+e4CSharpArgumentInfoFlags
+e4CSharpBinderFlags
+cRuntimeBinderException System.Exception
+cRuntimeBinderInternalCompilerException System.Exception
+[Microsoft.VisualBasic]
+e2AppWinStyle
+e4CallType
+cCollection
+cComClassAttribute System.Attribute
+e4CompareMethod
+cConstants
+cControlChars
+cConversion
+cDateAndTime
+e4DateFormat
+e4DateInterval
+e4DueDate
+cErrObject
+e4FileAttribute
+cFileSystem
+cFinancial
+e4FirstDayOfWeek
+e4FirstWeekOfYear
+cHideModuleNameAttribute System.Attribute
+cInformation
+cInteraction
+e4MsgBoxResult
+e4MsgBoxStyle
+cMyGroupCollectionAttribute System.Attribute
+e4OpenAccess
+e4OpenMode
+e4OpenShare
+sSpcInfo
+cStrings
+sTabInfo
+e4TriState
+cVBFixedArrayAttribute System.Attribute
+cVBFixedStringAttribute System.Attribute
+cVBMath
+e4VariantType
+e4VbStrConv
+[Microsoft.VisualBasic.CompilerServices]
+cBooleanType
+cByteType
+cCharArrayType
+cCharType
+cConversions
+cDateType
+cDecimalType
+cDesignerGeneratedAttribute System.Attribute
+cDoubleType
+cIncompleteInitialization System.Exception
+cIntegerType
+cLateBinding
+cLikeOperator
+cLongType
+cNewLateBinding
+cObjectFlowControl
+cObjectFlowControl+ForLoopControl
+cObjectType
+cOperators
+cOptionCompareAttribute System.Attribute
+cOptionTextAttribute System.Attribute
+cProjectData
+cShortType
+cSingleType
+cStandardModuleAttribute System.Attribute
+cStaticLocalInitFlag
+cStringType
+cUtils
+cVersioned
+[Microsoft.VisualBasic.FileIO]
+e4DeleteDirectoryOption
+e4FieldType
+cFileSystem
+cMalformedLineException System.Exception
+e4RecycleOption
+e4SearchOption
+cSpecialDirectories
+cTextFieldParser
+e4UICancelOption
+e4UIOption
+[Microsoft.Win32]
+cRegistry
+e4RegistryHive
+cRegistryKey System.MarshalByRefObject
+e4RegistryKeyPermissionCheck
+e4RegistryOptions
+e4RegistryValueKind
+e4RegistryValueOptions
+e4RegistryView
+[Microsoft.Win32.SafeHandles]
+cCriticalHandleMinusOneIsInvalid System.Runtime.InteropServices.CriticalHandle
+cCriticalHandleZeroOrMinusOneIsInvalid System.Runtime.InteropServices.CriticalHandle
+cSafeAccessTokenHandle System.Runtime.InteropServices.SafeHandle
+cSafeFileHandle Microsoft.Win32.SafeHandles.SafeHandleZeroOrMinusOneIsInvalid
+cSafeHandleMinusOneIsInvalid System.Runtime.InteropServices.SafeHandle
+cSafeHandleZeroOrMinusOneIsInvalid System.Runtime.InteropServices.SafeHandle
+cSafeMemoryMappedFileHandle Microsoft.Win32.SafeHandles.SafeHandleZeroOrMinusOneIsInvalid
+cSafeMemoryMappedViewHandle System.Runtime.InteropServices.SafeBuffer
+cSafeNCryptHandle Microsoft.Win32.SafeHandles.SafeHandleZeroOrMinusOneIsInvalid
+cSafeNCryptKeyHandle Microsoft.Win32.SafeHandles.SafeNCryptHandle
+cSafeNCryptProviderHandle Microsoft.Win32.SafeHandles.SafeNCryptHandle
+cSafeNCryptSecretHandle Microsoft.Win32.SafeHandles.SafeNCryptHandle
+cSafePipeHandle Microsoft.Win32.SafeHandles.SafeHandleZeroOrMinusOneIsInvalid
+cSafeProcessHandle Microsoft.Win32.SafeHandles.SafeHandleZeroOrMinusOneIsInvalid
+cSafeRegistryHandle Microsoft.Win32.SafeHandles.SafeHandleZeroOrMinusOneIsInvalid
+cSafeWaitHandle Microsoft.Win32.SafeHandles.SafeHandleZeroOrMinusOneIsInvalid
+cSafeX509ChainHandle Microsoft.Win32.SafeHandles.SafeHandleZeroOrMinusOneIsInvalid
+[System]
+cAccessViolationException System.SystemException
+dAction System.Void
+dAction`1 System.Void;!0
+dAction`10 System.Void;!0;!1;!2;!3;!4;!5;!6;!7;!8;!9
+dAction`11 System.Void;!0;!1;!2;!3;!4;!5;!6;!7;!8;!9;!10
+dAction`12 System.Void;!0;!1;!2;!3;!4;!5;!6;!7;!8;!9;!10;!11
+dAction`13 System.Void;!0;!1;!2;!3;!4;!5;!6;!7;!8;!9;!10;!11;!12
+dAction`14 System.Void;!0;!1;!2;!3;!4;!5;!6;!7;!8;!9;!10;!11;!12;!13
+dAction`15 System.Void;!0;!1;!2;!3;!4;!5;!6;!7;!8;!9;!10;!11;!12;!13;!14
+dAction`16 System.Void;!0;!1;!2;!3;!4;!5;!6;!7;!8;!9;!10;!11;!12;!13;!14;!15
+dAction`2 System.Void;!0;!1
+dAction`3 System.Void;!0;!1;!2
+dAction`4 System.Void;!0;!1;!2;!3
+dAction`5 System.Void;!0;!1;!2;!3;!4
+dAction`6 System.Void;!0;!1;!2;!3;!4;!5
+dAction`7 System.Void;!0;!1;!2;!3;!4;!5;!6
+dAction`8 System.Void;!0;!1;!2;!3;!4;!5;!6;!7
+dAction`9 System.Void;!0;!1;!2;!3;!4;!5;!6;!7;!8
+cActivator
+cAggregateException System.Exception
+cAppContext
+cAppDomain System.MarshalByRefObject
+cAppDomainSetup
+cAppDomainUnloadedException System.SystemException
+cApplicationException System.Exception
+cApplicationId
+rArgIterator
+cArgumentException System.SystemException
+cArgumentNullException System.ArgumentException
+cArgumentOutOfRangeException System.ArgumentException
+cArithmeticException System.SystemException
+cArray
+sArraySegment`1
+sArraySegment`1+Enumerator
+cArrayTypeMismatchException System.SystemException
+cAssemblyLoadEventArgs System.EventArgs
+dAssemblyLoadEventHandler System.Void;System.Object;System.AssemblyLoadEventArgs
+dAsyncCallback System.Void;System.IAsyncResult
+cAttribute
+e4AttributeTargets
+cAttributeUsageAttribute System.Attribute
+cBadImageFormatException System.SystemException
+e4Base64FormattingOptions
+cBitConverter
+sBoolean
+cBuffer
+sByte
+cCLSCompliantAttribute System.Attribute
+cCannotUnloadAppDomainException System.SystemException
+sChar
+cCharEnumerator
+dComparison`1 System.Int32;!0;!0
+cConsole
+cConsoleCancelEventArgs System.EventArgs
+dConsoleCancelEventHandler System.Void;System.Object;System.ConsoleCancelEventArgs
+e4ConsoleColor
+e4ConsoleKey
+sConsoleKeyInfo
+e4ConsoleModifiers
+e4ConsoleSpecialKey
+cContextBoundObject System.MarshalByRefObject
+cContextMarshalException System.SystemException
+cContextStaticAttribute System.Attribute
+cConvert
+dConverter`2 !1;!0
+cDBNull
+cDataMisalignedException System.SystemException
+sDateOnly
+sDateTime
+e4DateTimeKind
+sDateTimeOffset
+e4DayOfWeek
+sDecimal
+cDelegate
+sDelegate+InvocationListEnumerator`1
+cDivideByZeroException System.ArithmeticException
+cDllNotFoundException System.TypeLoadException
+sDouble
+cDuplicateWaitObjectException System.ArgumentException
+cEntryPointNotFoundException System.TypeLoadException
+cEnum System.ValueType
+cEnvironment
+sEnvironment+ProcessCpuUsage
+e4Environment+SpecialFolder
+e4Environment+SpecialFolderOption
+e4EnvironmentVariableTarget
+cEventArgs
+dEventHandler System.Void;System.Object;System.EventArgs
+dEventHandler`1 System.Void;System.Object;!0
+dEventHandler`2 System.Void;!0;!1
+cException
+cExecutionEngineException System.SystemException
+cFieldAccessException System.MemberAccessException
+cFileStyleUriParser System.UriParser
+cFlagsAttribute System.Attribute
+cFormatException System.SystemException
+cFormattableString
+cFtpStyleUriParser System.UriParser
+dFunc`1 !0
+dFunc`10 !9;!0;!1;!2;!3;!4;!5;!6;!7;!8
+dFunc`11 !10;!0;!1;!2;!3;!4;!5;!6;!7;!8;!9
+dFunc`12 !11;!0;!1;!2;!3;!4;!5;!6;!7;!8;!9;!10
+dFunc`13 !12;!0;!1;!2;!3;!4;!5;!6;!7;!8;!9;!10;!11
+dFunc`14 !13;!0;!1;!2;!3;!4;!5;!6;!7;!8;!9;!10;!11;!12
+dFunc`15 !14;!0;!1;!2;!3;!4;!5;!6;!7;!8;!9;!10;!11;!12;!13
+dFunc`16 !15;!0;!1;!2;!3;!4;!5;!6;!7;!8;!9;!10;!11;!12;!13;!14
+dFunc`17 !16;!0;!1;!2;!3;!4;!5;!6;!7;!8;!9;!10;!11;!12;!13;!14;!15
+dFunc`2 !1;!0
+dFunc`3 !2;!0;!1
+dFunc`4 !3;!0;!1;!2
+dFunc`5 !4;!0;!1;!2;!3
+dFunc`6 !5;!0;!1;!2;!3;!4
+dFunc`7 !6;!0;!1;!2;!3;!4;!5
+dFunc`8 !7;!0;!1;!2;!3;!4;!5;!6
+dFunc`9 !8;!0;!1;!2;!3;!4;!5;!6;!7
+cGC
+e4GCCollectionMode
+sGCGenerationInfo
+e4GCKind
+sGCMemoryInfo
+e4GCNotificationStatus
+cGenericUriParser System.UriParser
+e4GenericUriParserOptions
+cGopherStyleUriParser System.UriParser
+sGuid
+sHalf
+sHashCode
+cHttpStyleUriParser System.UriParser
+iIAsyncDisposable
+iIAsyncResult
+iICloneable
+iIComparable
+iIComparable`1
+iIConvertible
+iICustomFormatter
+iIDisposable
+iIEquatable`1
+iIFormatProvider
+iIFormattable
+iIObservable`1
+iIObserver`1
+iIParsable`1
+iIProgress`1
+iIServiceProvider
+iISpanFormattable
+iISpanParsable`1
+iIUtf8SpanFormattable
+iIUtf8SpanParsable`1
+sIndex
+cIndexOutOfRangeException System.SystemException
+cInsufficientExecutionStackException System.SystemException
+cInsufficientMemoryException System.OutOfMemoryException
+sInt128
+sInt16
+sInt32
+sInt64
+sIntPtr
+cInvalidCastException System.SystemException
+cInvalidOperationException System.SystemException
+cInvalidProgramException System.SystemException
+cInvalidTimeZoneException System.Exception
+cLazy`1
+cLazy`2 System.Lazy`1
+cLdapStyleUriParser System.UriParser
+e4LoaderOptimization
+cLoaderOptimizationAttribute System.Attribute
+cLocalDataStoreSlot
+cMTAThreadAttribute System.Attribute
+cMarshalByRefObject
+cMath
+cMathF
+cMemberAccessException System.SystemException
+cMemoryExtensions
+rMemoryExtensions+SpanSplitEnumerator`1
+rMemoryExtensions+TryWriteInterpolatedStringHandler
+sMemory`1
+cMethodAccessException System.MemberAccessException
+e4MidpointRounding
+cMissingFieldException System.MissingMemberException
+cMissingMemberException System.MemberAccessException
+cMissingMethodException System.MissingMemberException
+sModuleHandle
+cMulticastDelegate System.Delegate
+cMulticastNotSupportedException System.SystemException
+cNetPipeStyleUriParser System.UriParser
+cNetTcpStyleUriParser System.UriParser
+cNewsStyleUriParser System.UriParser
+cNonSerializedAttribute System.Attribute
+cNotFiniteNumberException System.ArithmeticException
+cNotImplementedException System.SystemException
+cNotSupportedException System.SystemException
+cNullReferenceException System.SystemException
+cNullable
+sNullable`1
+cObject
+cObjectDisposedException System.InvalidOperationException
+cObsoleteAttribute System.Attribute
+cOperatingSystem
+cOperationCanceledException System.SystemException
+cOutOfMemoryException System.SystemException
+cOverflowException System.ArithmeticException
+cParamArrayAttribute System.Attribute
+e4PlatformID
+cPlatformNotSupportedException System.NotSupportedException
+dPredicate`1 System.Boolean;!0
+cProgress`1
+cRandom
+sRange
+cRankException System.SystemException
+sReadOnlyMemory`1
+rReadOnlySpan`1
+rReadOnlySpan`1+Enumerator
+cResolveEventArgs System.EventArgs
+dResolveEventHandler System.Reflection.Assembly;System.Object;System.ResolveEventArgs
+rRuntimeArgumentHandle
+sRuntimeFieldHandle
+sRuntimeMethodHandle
+sRuntimeTypeHandle
+sSByte
+cSTAThreadAttribute System.Attribute
+sSequencePosition
+cSerializableAttribute System.Attribute
+sSingle
+rSpan`1
+rSpan`1+Enumerator
+cStackOverflowException System.SystemException
+cString
+cStringComparer
+e4StringComparison
+cStringNormalizationExtensions
+e4StringSplitOptions
+cSystemException System.Exception
+cThreadStaticAttribute System.Attribute
+sTimeOnly
+cTimeProvider
+sTimeSpan
+cTimeZone
+cTimeZoneInfo
+cTimeZoneInfo+AdjustmentRule
+sTimeZoneInfo+TransitionTime
+cTimeZoneNotFoundException System.Exception
+cTimeoutException System.SystemException
+cTuple
+cTupleExtensions
+cTuple`1
+cTuple`2
+cTuple`3
+cTuple`4
+cTuple`5
+cTuple`6
+cTuple`7
+cTuple`8
+cType System.Reflection.MemberInfo
+cTypeAccessException System.TypeLoadException
+e4TypeCode
+cTypeInitializationException System.SystemException
+cTypeLoadException System.SystemException
+cTypeUnloadedException System.SystemException
+rTypedReference
+sUInt128
+sUInt16
+sUInt32
+sUInt64
+sUIntPtr
+cUnauthorizedAccessException System.SystemException
+cUnhandledExceptionEventArgs System.EventArgs
+dUnhandledExceptionEventHandler System.Void;System.Object;System.UnhandledExceptionEventArgs
+cUri
+cUriBuilder
+e4UriComponents
+sUriCreationOptions
+e4UriFormat
+cUriFormatException System.FormatException
+e4UriHostNameType
+e4UriKind
+cUriParser
+e4UriPartial
+cUriTypeConverter System.ComponentModel.TypeConverter
+sValueTuple
+sValueTuple`1
+sValueTuple`2
+sValueTuple`3
+sValueTuple`4
+sValueTuple`5
+sValueTuple`6
+sValueTuple`7
+sValueTuple`8
+cValueType
+cVersion
+sVoid
+cWeakReference
+cWeakReference`1
+[System.Buffers]
+cArrayBufferWriter`1
+cArrayPool`1
+cBuffersExtensions
+iIBufferWriter`1
+iIMemoryOwner`1
+iIPinnable
+sMemoryHandle
+cMemoryManager`1
+cMemoryPool`1
+e4OperationStatus
+cReadOnlySequenceSegment`1
+sReadOnlySequence`1
+sReadOnlySequence`1+Enumerator
+dReadOnlySpanAction`2 System.Void;System.ReadOnlySpan`1[!0];!1
+cSearchValues
+cSearchValues`1
+cSequenceReaderExtensions
+rSequenceReader`1
+dSpanAction`2 System.Void;System.Span`1[!0];!1
+sStandardFormat
+[System.Buffers.Binary]
+cBinaryPrimitives
+[System.Buffers.Text]
+cBase64
+cBase64Url
+cUtf8Formatter
+cUtf8Parser
+[System.CodeDom.Compiler]
+cGeneratedCodeAttribute System.Attribute
+cIndentedTextWriter System.IO.TextWriter
+[System.Collections]
+cArrayList
+cBitArray
+cCaseInsensitiveComparer
+cCaseInsensitiveHashCodeProvider
+cCollectionBase
+cComparer
+cDictionaryBase
+sDictionaryEntry
+cHashtable
+iICollection
+iIComparer
+iIDictionary
+iIDictionaryEnumerator
+iIEnumerable
+iIEnumerator
+iIEqualityComparer
+iIHashCodeProvider
+iIList
+iIStructuralComparable
+iIStructuralEquatable
+cQueue
+cReadOnlyCollectionBase
+cSortedList
+cStack
+cStructuralComparisons
+[System.Collections.Concurrent]
+cBlockingCollection`1
+cConcurrentBag`1
+cConcurrentDictionary`2
+sConcurrentDictionary`2+AlternateLookup`1
+cConcurrentQueue`1
+cConcurrentStack`1
+e4EnumerablePartitionerOptions
+iIProducerConsumerCollection`1
+cOrderablePartitioner`1 System.Collections.Concurrent.Partitioner`1
+cPartitioner
+cPartitioner`1
+[System.Collections.Frozen]
+cFrozenDictionary
+cFrozenDictionary`2
+sFrozenDictionary`2+AlternateLookup`1
+sFrozenDictionary`2+Enumerator
+cFrozenSet
+cFrozenSet`1
+sFrozenSet`1+AlternateLookup`1
+sFrozenSet`1+Enumerator
+[System.Collections.Generic]
+cCollectionExtensions
+cComparer`1
+cDictionary`2
+sDictionary`2+AlternateLookup`1
+sDictionary`2+Enumerator
+cDictionary`2+KeyCollection
+sDictionary`2+KeyCollection+Enumerator
+cDictionary`2+ValueCollection
+sDictionary`2+ValueCollection+Enumerator
+cEqualityComparer`1
+cHashSet`1
+sHashSet`1+AlternateLookup`1
+sHashSet`1+Enumerator
+iIAlternateEqualityComparer`2
+iIAsyncEnumerable`1
+iIAsyncEnumerator`1
+iICollection`1
+iIComparer`1
+iIDictionary`2
+iIEnumerable`1
+iIEnumerator`1
+iIEqualityComparer`1
+iIList`1
+iIReadOnlyCollection`1
+iIReadOnlyDictionary`2
+iIReadOnlyList`1
+iIReadOnlySet`1
+iISet`1
+cKeyNotFoundException System.SystemException
+cKeyValuePair
+sKeyValuePair`2
+cLinkedListNode`1
+cLinkedList`1
+sLinkedList`1+Enumerator
+cList`1
+sList`1+Enumerator
+cOrderedDictionary`2
+sOrderedDictionary`2+Enumerator
+cOrderedDictionary`2+KeyCollection
+sOrderedDictionary`2+KeyCollection+Enumerator
+cOrderedDictionary`2+ValueCollection
+sOrderedDictionary`2+ValueCollection+Enumerator
+cPriorityQueue`2
+cPriorityQueue`2+UnorderedItemsCollection
+sPriorityQueue`2+UnorderedItemsCollection+Enumerator
+cQueue`1
+sQueue`1+Enumerator
+cReferenceEqualityComparer
+cSortedDictionary`2
+sSortedDictionary`2+Enumerator
+cSortedDictionary`2+KeyCollection
+sSortedDictionary`2+KeyCollection+Enumerator
+cSortedDictionary`2+ValueCollection
+sSortedDictionary`2+ValueCollection+Enumerator
+cSortedList`2
+cSortedSet`1
+sSortedSet`1+Enumerator
+cStack`1
+sStack`1+Enumerator
+[System.Collections.Immutable]
+iIImmutableDictionary`2
+iIImmutableList`1
+iIImmutableQueue`1
+iIImmutableSet`1
+iIImmutableStack`1
+cImmutableArray
+sImmutableArray`1
+cImmutableArray`1+Builder
+sImmutableArray`1+Enumerator
+cImmutableDictionary
+cImmutableDictionary`2
+cImmutableDictionary`2+Builder
+sImmutableDictionary`2+Enumerator
+cImmutableHashSet
+cImmutableHashSet`1
+cImmutableHashSet`1+Builder
+sImmutableHashSet`1+Enumerator
+cImmutableInterlocked
+cImmutableList
+cImmutableList`1
+cImmutableList`1+Builder
+sImmutableList`1+Enumerator
+cImmutableQueue
+cImmutableQueue`1
+sImmutableQueue`1+Enumerator
+cImmutableSortedDictionary
+cImmutableSortedDictionary`2
+cImmutableSortedDictionary`2+Builder
+sImmutableSortedDictionary`2+Enumerator
+cImmutableSortedSet
+cImmutableSortedSet`1
+cImmutableSortedSet`1+Builder
+sImmutableSortedSet`1+Enumerator
+cImmutableStack
+cImmutableStack`1
+sImmutableStack`1+Enumerator
+[System.Collections.ObjectModel]
+cCollection`1
+cKeyedCollection`2 System.Collections.ObjectModel.Collection`1
+cObservableCollection`1 System.Collections.ObjectModel.Collection`1
+cReadOnlyCollection
+cReadOnlyCollection`1
+cReadOnlyDictionary`2
+cReadOnlyDictionary`2+KeyCollection
+cReadOnlyDictionary`2+ValueCollection
+cReadOnlyObservableCollection`1 System.Collections.ObjectModel.ReadOnlyCollection`1
+cReadOnlySet`1
+[System.Collections.Specialized]
+sBitVector32
+sBitVector32+Section
+cCollectionsUtil
+cHybridDictionary
+iINotifyCollectionChanged
+iIOrderedDictionary
+cListDictionary
+cNameObjectCollectionBase
+cNameObjectCollectionBase+KeysCollection
+cNameValueCollection System.Collections.Specialized.NameObjectCollectionBase
+e4NotifyCollectionChangedAction
+cNotifyCollectionChangedEventArgs System.EventArgs
+dNotifyCollectionChangedEventHandler System.Void;System.Object;System.Collections.Specialized.NotifyCollectionChangedEventArgs
+cOrderedDictionary
+cStringCollection
+cStringDictionary
+cStringEnumerator
+[System.ComponentModel]
+cAddingNewEventArgs System.EventArgs
+dAddingNewEventHandler System.Void;System.Object;System.ComponentModel.AddingNewEventArgs
+cAmbientValueAttribute System.Attribute
+cArrayConverter System.ComponentModel.CollectionConverter
+cAsyncCompletedEventArgs System.EventArgs
+dAsyncCompletedEventHandler System.Void;System.Object;System.ComponentModel.AsyncCompletedEventArgs
+cAsyncOperation
+cAsyncOperationManager
+cAttributeCollection
+cAttributeProviderAttribute System.Attribute
+cBackgroundWorker System.ComponentModel.Component
+cBaseNumberConverter System.ComponentModel.TypeConverter
+cBindableAttribute System.Attribute
+e4BindableSupport
+e4BindingDirection
+cBindingList`1 System.Collections.ObjectModel.Collection`1
+cBooleanConverter System.ComponentModel.TypeConverter
+cBrowsableAttribute System.Attribute
+cByteConverter System.ComponentModel.BaseNumberConverter
+cCancelEventArgs System.EventArgs
+dCancelEventHandler System.Void;System.Object;System.ComponentModel.CancelEventArgs
+cCategoryAttribute System.Attribute
+cCharConverter System.ComponentModel.TypeConverter
+e4CollectionChangeAction
+cCollectionChangeEventArgs System.EventArgs
+dCollectionChangeEventHandler System.Void;System.Object;System.ComponentModel.CollectionChangeEventArgs
+cCollectionConverter System.ComponentModel.TypeConverter
+cComplexBindingPropertiesAttribute System.Attribute
+cComponent System.MarshalByRefObject
+cComponentCollection System.Collections.ReadOnlyCollectionBase
+cComponentConverter System.ComponentModel.ReferenceConverter
+cComponentEditor
+cComponentResourceManager System.Resources.ResourceManager
+cContainer
+cContainerFilterService
+cCultureInfoConverter System.ComponentModel.TypeConverter
+cCustomTypeDescriptor
+cDataErrorsChangedEventArgs System.EventArgs
+cDataObjectAttribute System.Attribute
+cDataObjectFieldAttribute System.Attribute
+cDataObjectMethodAttribute System.Attribute
+e4DataObjectMethodType
+cDateOnlyConverter System.ComponentModel.TypeConverter
+cDateTimeConverter System.ComponentModel.TypeConverter
+cDateTimeOffsetConverter System.ComponentModel.TypeConverter
+cDecimalConverter System.ComponentModel.BaseNumberConverter
+cDefaultBindingPropertyAttribute System.Attribute
+cDefaultEventAttribute System.Attribute
+cDefaultPropertyAttribute System.Attribute
+cDefaultValueAttribute System.Attribute
+cDescriptionAttribute System.Attribute
+cDesignOnlyAttribute System.Attribute
+cDesignTimeVisibleAttribute System.Attribute
+cDesignerAttribute System.Attribute
+cDesignerCategoryAttribute System.Attribute
+e4DesignerSerializationVisibility
+cDesignerSerializationVisibilityAttribute System.Attribute
+cDisplayNameAttribute System.Attribute
+cDoWorkEventArgs System.ComponentModel.CancelEventArgs
+dDoWorkEventHandler System.Void;System.Object;System.ComponentModel.DoWorkEventArgs
+cDoubleConverter System.ComponentModel.BaseNumberConverter
+cEditorAttribute System.Attribute
+cEditorBrowsableAttribute System.Attribute
+e4EditorBrowsableState
+cEnumConverter System.ComponentModel.TypeConverter
+cEventDescriptor System.ComponentModel.MemberDescriptor
+cEventDescriptorCollection
+cEventHandlerList
+cExpandableObjectConverter System.ComponentModel.TypeConverter
+cExtenderProvidedPropertyAttribute System.Attribute
+cGuidConverter System.ComponentModel.TypeConverter
+cHalfConverter System.ComponentModel.BaseNumberConverter
+cHandledEventArgs System.EventArgs
+dHandledEventHandler System.Void;System.Object;System.ComponentModel.HandledEventArgs
+iIBindingList
+iIBindingListView
+iICancelAddNew
+iIChangeTracking
+iIComNativeDescriptorHandler
+iIComponent
+iIContainer
+iICustomTypeDescriptor
+iIDataErrorInfo
+iIEditableObject
+iIExtenderProvider
+iIIntellisenseBuilder
+iIListSource
+iINestedContainer
+iINestedSite
+iINotifyDataErrorInfo
+iINotifyPropertyChanged
+iINotifyPropertyChanging
+iIRaiseItemChangedEvents
+iIRevertibleChangeTracking
+iISite
+iISupportInitialize
+iISupportInitializeNotification
+iISynchronizeInvoke
+iITypeDescriptorContext
+iITypedList
+cImmutableObjectAttribute System.Attribute
+cInheritanceAttribute System.Attribute
+e4InheritanceLevel
+cInitializationEventAttribute System.Attribute
+cInstallerTypeAttribute System.Attribute
+cInstanceCreationEditor
+cInt128Converter System.ComponentModel.BaseNumberConverter
+cInt16Converter System.ComponentModel.BaseNumberConverter
+cInt32Converter System.ComponentModel.BaseNumberConverter
+cInt64Converter System.ComponentModel.BaseNumberConverter
+cInvalidAsynchronousStateException System.ArgumentException
+cInvalidEnumArgumentException System.ArgumentException
+cLicFileLicenseProvider System.ComponentModel.LicenseProvider
+cLicense
+cLicenseContext
+cLicenseException System.SystemException
+cLicenseManager
+cLicenseProvider
+cLicenseProviderAttribute System.Attribute
+e4LicenseUsageMode
+cListBindableAttribute System.Attribute
+cListChangedEventArgs System.EventArgs
+dListChangedEventHandler System.Void;System.Object;System.ComponentModel.ListChangedEventArgs
+e4ListChangedType
+cListSortDescription
+cListSortDescriptionCollection
+e4ListSortDirection
+cLocalizableAttribute System.Attribute
+cLookupBindingPropertiesAttribute System.Attribute
+cMarshalByValueComponent
+cMaskedTextProvider
+e4MaskedTextResultHint
+cMemberDescriptor
+cMergablePropertyAttribute System.Attribute
+cMultilineStringConverter System.ComponentModel.TypeConverter
+cNestedContainer System.ComponentModel.Container
+cNotifyParentPropertyAttribute System.Attribute
+cNullableConverter System.ComponentModel.TypeConverter
+cParenthesizePropertyNameAttribute System.Attribute
+cPasswordPropertyTextAttribute System.Attribute
+cProgressChangedEventArgs System.EventArgs
+dProgressChangedEventHandler System.Void;System.Object;System.ComponentModel.ProgressChangedEventArgs
+cPropertyChangedEventArgs System.EventArgs
+dPropertyChangedEventHandler System.Void;System.Object;System.ComponentModel.PropertyChangedEventArgs
+cPropertyChangingEventArgs System.EventArgs
+dPropertyChangingEventHandler System.Void;System.Object;System.ComponentModel.PropertyChangingEventArgs
+cPropertyDescriptor System.ComponentModel.MemberDescriptor
+cPropertyDescriptorCollection
+cPropertyTabAttribute System.Attribute
+e4PropertyTabScope
+cProvidePropertyAttribute System.Attribute
+cReadOnlyAttribute System.Attribute
+cRecommendedAsConfigurableAttribute System.Attribute
+cReferenceConverter System.ComponentModel.TypeConverter
+cRefreshEventArgs System.EventArgs
+dRefreshEventHandler System.Void;System.ComponentModel.RefreshEventArgs
+e4RefreshProperties
+cRefreshPropertiesAttribute System.Attribute
+cRunInstallerAttribute System.Attribute
+cRunWorkerCompletedEventArgs System.ComponentModel.AsyncCompletedEventArgs
+dRunWorkerCompletedEventHandler System.Void;System.Object;System.ComponentModel.RunWorkerCompletedEventArgs
+cSByteConverter System.ComponentModel.BaseNumberConverter
+cSettingsBindableAttribute System.Attribute
+cSingleConverter System.ComponentModel.BaseNumberConverter
+cStringConverter System.ComponentModel.TypeConverter
+cSyntaxCheck
+cTimeOnlyConverter System.ComponentModel.TypeConverter
+cTimeSpanConverter System.ComponentModel.TypeConverter
+cToolboxItemAttribute System.Attribute
+cToolboxItemFilterAttribute System.Attribute
+e4ToolboxItemFilterType
+cTypeConverter
+cTypeConverter+SimplePropertyDescriptor System.ComponentModel.PropertyDescriptor
+cTypeConverter+StandardValuesCollection
+cTypeConverterAttribute System.Attribute
+cTypeDescriptionProvider
+cTypeDescriptionProviderAttribute System.Attribute
+cTypeDescriptor
+cTypeListConverter System.ComponentModel.TypeConverter
+cUInt128Converter System.ComponentModel.BaseNumberConverter
+cUInt16Converter System.ComponentModel.BaseNumberConverter
+cUInt32Converter System.ComponentModel.BaseNumberConverter
+cUInt64Converter System.ComponentModel.BaseNumberConverter
+cVersionConverter System.ComponentModel.TypeConverter
+cWarningException System.SystemException
+cWin32Exception System.Runtime.InteropServices.ExternalException
+[System.ComponentModel.DataAnnotations]
+cAllowedValuesAttribute System.ComponentModel.DataAnnotations.ValidationAttribute
+cAssociatedMetadataTypeTypeDescriptionProvider System.ComponentModel.TypeDescriptionProvider
+cAssociationAttribute System.Attribute
+cBase64StringAttribute System.ComponentModel.DataAnnotations.ValidationAttribute
+cCompareAttribute System.ComponentModel.DataAnnotations.ValidationAttribute
+cConcurrencyCheckAttribute System.Attribute
+cCreditCardAttribute System.ComponentModel.DataAnnotations.DataTypeAttribute
+cCustomValidationAttribute System.ComponentModel.DataAnnotations.ValidationAttribute
+e4DataType
+cDataTypeAttribute System.ComponentModel.DataAnnotations.ValidationAttribute
+cDeniedValuesAttribute System.ComponentModel.DataAnnotations.ValidationAttribute
+cDisplayAttribute System.Attribute
+cDisplayColumnAttribute System.Attribute
+cDisplayFormatAttribute System.Attribute
+cEditableAttribute System.Attribute
+cEmailAddressAttribute System.ComponentModel.DataAnnotations.DataTypeAttribute
+cEnumDataTypeAttribute System.ComponentModel.DataAnnotations.DataTypeAttribute
+cFileExtensionsAttribute System.ComponentModel.DataAnnotations.DataTypeAttribute
+cFilterUIHintAttribute System.Attribute
+iIValidatableObject
+cKeyAttribute System.Attribute
+cLengthAttribute System.ComponentModel.DataAnnotations.ValidationAttribute
+cMaxLengthAttribute System.ComponentModel.DataAnnotations.ValidationAttribute
+cMetadataTypeAttribute System.Attribute
+cMinLengthAttribute System.ComponentModel.DataAnnotations.ValidationAttribute
+cPhoneAttribute System.ComponentModel.DataAnnotations.DataTypeAttribute
+cRangeAttribute System.ComponentModel.DataAnnotations.ValidationAttribute
+cRegularExpressionAttribute System.ComponentModel.DataAnnotations.ValidationAttribute
+cRequiredAttribute System.ComponentModel.DataAnnotations.ValidationAttribute
+cScaffoldColumnAttribute System.Attribute
+cStringLengthAttribute System.ComponentModel.DataAnnotations.ValidationAttribute
+cTimestampAttribute System.Attribute
+cUIHintAttribute System.Attribute
+cUrlAttribute System.ComponentModel.DataAnnotations.DataTypeAttribute
+cValidationAttribute System.Attribute
+cValidationContext
+cValidationException System.Exception
+cValidationResult
+cValidator
+[System.ComponentModel.DataAnnotations.Schema]
+cColumnAttribute System.Attribute
+cComplexTypeAttribute System.Attribute
+cDatabaseGeneratedAttribute System.Attribute
+e4DatabaseGeneratedOption
+cForeignKeyAttribute System.Attribute
+cInversePropertyAttribute System.Attribute
+cNotMappedAttribute System.Attribute
+cTableAttribute System.Attribute
+[System.ComponentModel.Design]
+cActiveDesignerEventArgs System.EventArgs
+dActiveDesignerEventHandler System.Void;System.Object;System.ComponentModel.Design.ActiveDesignerEventArgs
+cCheckoutException System.Runtime.InteropServices.ExternalException
+cCommandID
+cComponentChangedEventArgs System.EventArgs
+dComponentChangedEventHandler System.Void;System.Object;System.ComponentModel.Design.ComponentChangedEventArgs
+cComponentChangingEventArgs System.EventArgs
+dComponentChangingEventHandler System.Void;System.Object;System.ComponentModel.Design.ComponentChangingEventArgs
+cComponentEventArgs System.EventArgs
+dComponentEventHandler System.Void;System.Object;System.ComponentModel.Design.ComponentEventArgs
+cComponentRenameEventArgs System.EventArgs
+dComponentRenameEventHandler System.Void;System.Object;System.ComponentModel.Design.ComponentRenameEventArgs
+cDesignerCollection
+cDesignerEventArgs System.EventArgs
+dDesignerEventHandler System.Void;System.Object;System.ComponentModel.Design.DesignerEventArgs
+cDesignerOptionService
+cDesignerOptionService+DesignerOptionCollection
+cDesignerTransaction
+cDesignerTransactionCloseEventArgs System.EventArgs
+dDesignerTransactionCloseEventHandler System.Void;System.Object;System.ComponentModel.Design.DesignerTransactionCloseEventArgs
+cDesignerVerb System.ComponentModel.Design.MenuCommand
+cDesignerVerbCollection System.Collections.CollectionBase
+cDesigntimeLicenseContext System.ComponentModel.LicenseContext
+cDesigntimeLicenseContextSerializer
+e4HelpContextType
+cHelpKeywordAttribute System.Attribute
+e4HelpKeywordType
+iIComponentChangeService
+iIComponentDiscoveryService
+iIComponentInitializer
+iIDesigner
+iIDesignerEventService
+iIDesignerFilter
+iIDesignerHost
+iIDesignerHostTransactionState
+iIDesignerOptionService
+iIDictionaryService
+iIEventBindingService
+iIExtenderListService
+iIExtenderProviderService
+iIHelpService
+iIInheritanceService
+iIMenuCommandService
+iIReferenceService
+iIResourceService
+iIRootDesigner
+iISelectionService
+iIServiceContainer
+iITreeDesigner
+iITypeDescriptorFilterService
+iITypeDiscoveryService
+iITypeResolutionService
+cMenuCommand
+e4SelectionTypes
+cServiceContainer
+dServiceCreatorCallback System.Object;System.ComponentModel.Design.IServiceContainer;System.Type
+cStandardCommands
+cStandardToolWindows
+cTypeDescriptionProviderService
+e4ViewTechnology
+[System.ComponentModel.Design.Serialization]
+cComponentSerializationService
+cContextStack
+cDefaultSerializationProviderAttribute System.Attribute
+cDesignerLoader
+cDesignerSerializerAttribute System.Attribute
+iIDesignerLoaderHost
+iIDesignerLoaderHost2
+iIDesignerLoaderService
+iIDesignerSerializationManager
+iIDesignerSerializationProvider
+iIDesignerSerializationService
+iINameCreationService
+cInstanceDescriptor
+sMemberRelationship
+cMemberRelationshipService
+cResolveNameEventArgs System.EventArgs
+dResolveNameEventHandler System.Void;System.Object;System.ComponentModel.Design.Serialization.ResolveNameEventArgs
+cRootDesignerSerializerAttribute System.Attribute
+cSerializationStore
+[System.Configuration.Assemblies]
+e4AssemblyHashAlgorithm
+e4AssemblyVersionCompatibility
+[System.Data]
+e4AcceptRejectRule
+e4CommandBehavior
+e4CommandType
+e4ConflictOption
+e4ConnectionState
+cConstraint
+cConstraintCollection System.Data.InternalDataCollectionBase
+cConstraintException System.Data.DataException
+cDBConcurrencyException System.SystemException
+cDataColumn System.ComponentModel.MarshalByValueComponent
+cDataColumnChangeEventArgs System.EventArgs
+dDataColumnChangeEventHandler System.Void;System.Object;System.Data.DataColumnChangeEventArgs
+cDataColumnCollection System.Data.InternalDataCollectionBase
+cDataException System.SystemException
+cDataReaderExtensions
+cDataRelation
+cDataRelationCollection System.Data.InternalDataCollectionBase
+cDataRow
+e4DataRowAction
+cDataRowBuilder
+cDataRowChangeEventArgs System.EventArgs
+dDataRowChangeEventHandler System.Void;System.Object;System.Data.DataRowChangeEventArgs
+cDataRowCollection System.Data.InternalDataCollectionBase
+cDataRowComparer
+cDataRowComparer`1
+cDataRowExtensions
+e4DataRowState
+e4DataRowVersion
+cDataRowView
+cDataSet System.ComponentModel.MarshalByValueComponent
+e4DataSetDateTime
+cDataSysDescriptionAttribute System.ComponentModel.DescriptionAttribute
+cDataTable System.ComponentModel.MarshalByValueComponent
+cDataTableClearEventArgs System.EventArgs
+dDataTableClearEventHandler System.Void;System.Object;System.Data.DataTableClearEventArgs
+cDataTableCollection System.Data.InternalDataCollectionBase
+cDataTableExtensions
+cDataTableNewRowEventArgs System.EventArgs
+dDataTableNewRowEventHandler System.Void;System.Object;System.Data.DataTableNewRowEventArgs
+cDataTableReader System.Data.Common.DbDataReader
+cDataView System.ComponentModel.MarshalByValueComponent
+cDataViewManager System.ComponentModel.MarshalByValueComponent
+e4DataViewRowState
+cDataViewSetting
+cDataViewSettingCollection
+e4DbType
+cDeletedRowInaccessibleException System.Data.DataException
+cDuplicateNameException System.Data.DataException
+cEnumerableRowCollection
+cEnumerableRowCollectionExtensions
+cEnumerableRowCollection`1 System.Data.EnumerableRowCollection
+cEvaluateException System.Data.InvalidExpressionException
+cFillErrorEventArgs System.EventArgs
+dFillErrorEventHandler System.Void;System.Object;System.Data.FillErrorEventArgs
+cForeignKeyConstraint System.Data.Constraint
+iIColumnMapping
+iIColumnMappingCollection
+iIDataAdapter
+iIDataParameter
+iIDataParameterCollection
+iIDataReader
+iIDataRecord
+iIDbCommand
+iIDbConnection
+iIDbDataAdapter
+iIDbDataParameter
+iIDbTransaction
+iITableMapping
+iITableMappingCollection
+cInRowChangingEventException System.Data.DataException
+cInternalDataCollectionBase
+cInvalidConstraintException System.Data.DataException
+cInvalidExpressionException System.Data.DataException
+e4IsolationLevel
+e4KeyRestrictionBehavior
+e4LoadOption
+e4MappingType
+cMergeFailedEventArgs System.EventArgs
+dMergeFailedEventHandler System.Void;System.Object;System.Data.MergeFailedEventArgs
+e4MissingMappingAction
+cMissingPrimaryKeyException System.Data.DataException
+e4MissingSchemaAction
+cNoNullAllowedException System.Data.DataException
+cOrderedEnumerableRowCollection`1 System.Data.EnumerableRowCollection`1
+e4ParameterDirection
+cPropertyCollection System.Collections.Hashtable
+cReadOnlyException System.Data.DataException
+cRowNotInTableException System.Data.DataException
+e4Rule
+e4SchemaSerializationMode
+e4SchemaType
+e4SerializationFormat
+e4SqlDbType
+cStateChangeEventArgs System.EventArgs
+dStateChangeEventHandler System.Void;System.Object;System.Data.StateChangeEventArgs
+cStatementCompletedEventArgs System.EventArgs
+dStatementCompletedEventHandler System.Void;System.Object;System.Data.StatementCompletedEventArgs
+e4StatementType
+cStrongTypingException System.Data.DataException
+cSyntaxErrorException System.Data.InvalidExpressionException
+cTypedTableBaseExtensions
+cTypedTableBase`1 System.Data.DataTable
+cUniqueConstraint System.Data.Constraint
+e4UpdateRowSource
+e4UpdateStatus
+cVersionNotFoundException System.Data.DataException
+e4XmlReadMode
+e4XmlWriteMode
+[System.Data.Common]
+e4CatalogLocation
+cDataAdapter System.ComponentModel.Component
+cDataColumnMapping System.MarshalByRefObject
+cDataColumnMappingCollection System.MarshalByRefObject
+cDataTableMapping System.MarshalByRefObject
+cDataTableMappingCollection System.MarshalByRefObject
+cDbBatch
+cDbBatchCommand
+cDbBatchCommandCollection
+cDbColumn
+cDbCommand System.ComponentModel.Component
+cDbCommandBuilder System.ComponentModel.Component
+cDbConnection System.ComponentModel.Component
+cDbConnectionStringBuilder
+cDbDataAdapter System.Data.Common.DataAdapter
+cDbDataReader System.MarshalByRefObject
+cDbDataReaderExtensions
+cDbDataRecord
+cDbDataSource
+cDbDataSourceEnumerator
+cDbEnumerator
+cDbException System.Runtime.InteropServices.ExternalException
+cDbMetaDataCollectionNames
+cDbMetaDataColumnNames
+cDbParameter System.MarshalByRefObject
+cDbParameterCollection System.MarshalByRefObject
+cDbProviderFactories
+cDbProviderFactory
+cDbProviderSpecificTypePropertyAttribute System.Attribute
+cDbTransaction System.MarshalByRefObject
+e4GroupByBehavior
+iIDbColumnSchemaGenerator
+e4IdentifierCase
+cRowUpdatedEventArgs System.EventArgs
+cRowUpdatingEventArgs System.EventArgs
+cSchemaTableColumn
+cSchemaTableOptionalColumn
+e4SupportedJoinOperators
+[System.Data.SqlTypes]
+iINullable
+cSqlAlreadyFilledException System.Data.SqlTypes.SqlTypeException
+sSqlBinary
+sSqlBoolean
+sSqlByte
+cSqlBytes
+cSqlChars
+e4SqlCompareOptions
+sSqlDateTime
+sSqlDecimal
+sSqlDouble
+sSqlGuid
+sSqlInt16
+sSqlInt32
+sSqlInt64
+sSqlMoney
+cSqlNotFilledException System.Data.SqlTypes.SqlTypeException
+cSqlNullValueException System.Data.SqlTypes.SqlTypeException
+sSqlSingle
+sSqlString
+cSqlTruncateException System.Data.SqlTypes.SqlTypeException
+cSqlTypeException System.SystemException
+cSqlXml
+e4StorageState
+[System.Diagnostics]
+cActivity
+sActivity+Enumerator`1
+sActivityChangedEventArgs
+sActivityContext
+sActivityCreationOptions`1
+sActivityEvent
+e4ActivityIdFormat
+e4ActivityKind
+sActivityLink
+cActivityListener
+e4ActivitySamplingResult
+cActivitySource
+cActivitySourceOptions
+sActivitySpanId
+e4ActivityStatusCode
+cActivityTagsCollection
+sActivityTagsCollection+Enumerator
+e4ActivityTraceFlags
+sActivityTraceId
+cBooleanSwitch System.Diagnostics.Switch
+cConditionalAttribute System.Attribute
+cConsoleTraceListener System.Diagnostics.TextWriterTraceListener
+cCorrelationManager
+cDataReceivedEventArgs System.EventArgs
+dDataReceivedEventHandler System.Void;System.Object;System.Diagnostics.DataReceivedEventArgs
+cDebug
+sDebug+AssertInterpolatedStringHandler
+sDebug+WriteIfInterpolatedStringHandler
+cDebuggableAttribute System.Attribute
+e4DebuggableAttribute+DebuggingModes
+cDebugger
+cDebuggerBrowsableAttribute System.Attribute
+e4DebuggerBrowsableState
+cDebuggerDisableUserUnhandledExceptionsAttribute System.Attribute
+cDebuggerDisplayAttribute System.Attribute
+cDebuggerHiddenAttribute System.Attribute
+cDebuggerNonUserCodeAttribute System.Attribute
+cDebuggerStepThroughAttribute System.Attribute
+cDebuggerStepperBoundaryAttribute System.Attribute
+cDebuggerTypeProxyAttribute System.Attribute
+cDebuggerVisualizerAttribute System.Attribute
+cDefaultTraceListener System.Diagnostics.TraceListener
+cDelimitedListTraceListener System.Diagnostics.TextWriterTraceListener
+cDiagnosticListener System.Diagnostics.DiagnosticSource
+cDiagnosticMethodInfo
+cDiagnosticSource
+cDistributedContextPropagator
+dDistributedContextPropagator+PropagatorGetterCallback System.Void;System.Object;System.String;System.String&;System.Collections.Generic.IEnumerable`1[System.String]&
+dDistributedContextPropagator+PropagatorSetterCallback System.Void;System.Object;System.String;System.String
+cEventTypeFilter System.Diagnostics.TraceFilter
+dExceptionRecorder System.Void;System.Diagnostics.Activity;System.Exception;System.Diagnostics.TagList&
+cFileVersionInfo
+cInitializingSwitchEventArgs System.EventArgs
+cInitializingTraceSourceEventArgs System.EventArgs
+cMonitoringDescriptionAttribute System.ComponentModel.DescriptionAttribute
+cProcess System.ComponentModel.Component
+cProcessModule System.ComponentModel.Component
+cProcessModuleCollection System.Collections.ReadOnlyCollectionBase
+e4ProcessPriorityClass
+cProcessStartInfo
+cProcessThread System.ComponentModel.Component
+cProcessThreadCollection System.Collections.ReadOnlyCollectionBase
+e4ProcessWindowStyle
+dSampleActivity`1 System.Diagnostics.ActivitySamplingResult;System.Diagnostics.ActivityCreationOptions`1[!0]&
+cSourceFilter System.Diagnostics.TraceFilter
+e4SourceLevels
+cSourceSwitch System.Diagnostics.Switch
+cStackFrame
+cStackFrameExtensions
+cStackTrace
+cStackTraceHiddenAttribute System.Attribute
+cStopwatch
+cSwitch
+cSwitchAttribute System.Attribute
+cSwitchLevelAttribute System.Attribute
+sTagList
+sTagList+Enumerator
+cTextWriterTraceListener System.Diagnostics.TraceListener
+e4ThreadPriorityLevel
+e4ThreadState
+e4ThreadWaitReason
+cTrace
+cTraceEventCache
+e4TraceEventType
+cTraceFilter
+e4TraceLevel
+cTraceListener System.MarshalByRefObject
+cTraceListenerCollection
+e4TraceOptions
+cTraceSource
+cTraceSwitch System.Diagnostics.Switch
+cUnreachableException System.Exception
+cXmlWriterTraceListener System.Diagnostics.TextWriterTraceListener
+[System.Diagnostics.CodeAnalysis]
+cAllowNullAttribute System.Attribute
+cConstantExpectedAttribute System.Attribute
+cDisallowNullAttribute System.Attribute
+cDoesNotReturnAttribute System.Attribute
+cDoesNotReturnIfAttribute System.Attribute
+cDynamicDependencyAttribute System.Attribute
+e4DynamicallyAccessedMemberTypes
+cDynamicallyAccessedMembersAttribute System.Attribute
+cExcludeFromCodeCoverageAttribute System.Attribute
+cExperimentalAttribute System.Attribute
+cFeatureGuardAttribute System.Attribute
+cFeatureSwitchDefinitionAttribute System.Attribute
+cMaybeNullAttribute System.Attribute
+cMaybeNullWhenAttribute System.Attribute
+cMemberNotNullAttribute System.Attribute
+cMemberNotNullWhenAttribute System.Attribute
+cNotNullAttribute System.Attribute
+cNotNullIfNotNullAttribute System.Attribute
+cNotNullWhenAttribute System.Attribute
+cRequiresAssemblyFilesAttribute System.Attribute
+cRequiresDynamicCodeAttribute System.Attribute
+cRequiresUnreferencedCodeAttribute System.Attribute
+cSetsRequiredMembersAttribute System.Attribute
+cStringSyntaxAttribute System.Attribute
+cSuppressMessageAttribute System.Attribute
+cUnconditionalSuppressMessageAttribute System.Attribute
+cUnscopedRefAttribute System.Attribute
+[System.Diagnostics.Contracts]
+cContract
+cContractAbbreviatorAttribute System.Attribute
+cContractArgumentValidatorAttribute System.Attribute
+cContractClassAttribute System.Attribute
+cContractClassForAttribute System.Attribute
+cContractFailedEventArgs System.EventArgs
+e4ContractFailureKind
+cContractInvariantMethodAttribute System.Attribute
+cContractOptionAttribute System.Attribute
+cContractPublicPropertyNameAttribute System.Attribute
+cContractReferenceAssemblyAttribute System.Attribute
+cContractRuntimeIgnoredAttribute System.Attribute
+cContractVerificationAttribute System.Attribute
+cPureAttribute System.Attribute
+[System.Diagnostics.Metrics]
+cCounter`1 System.Diagnostics.Metrics.Instrument`1
+cGauge`1 System.Diagnostics.Metrics.Instrument`1
+cHistogram`1 System.Diagnostics.Metrics.Instrument`1
+iIMeterFactory
+cInstrument
+cInstrumentAdvice`1
+cInstrument`1 System.Diagnostics.Metrics.Instrument
+dMeasurementCallback`1 System.Void;System.Diagnostics.Metrics.Instrument;!0;System.ReadOnlySpan`1[System.Collections.Generic.KeyValuePair`2[System.String,System.Object]];System.Object
+sMeasurement`1
+cMeter
+cMeterFactoryExtensions
+cMeterListener
+cMeterOptions
+cObservableCounter`1 System.Diagnostics.Metrics.ObservableInstrument`1
+cObservableGauge`1 System.Diagnostics.Metrics.ObservableInstrument`1
+cObservableInstrument`1 System.Diagnostics.Metrics.Instrument
+cObservableUpDownCounter`1 System.Diagnostics.Metrics.ObservableInstrument`1
+cUpDownCounter`1 System.Diagnostics.Metrics.Instrument`1
+[System.Diagnostics.SymbolStore]
+iISymbolBinder
+iISymbolBinder1
+iISymbolDocument
+iISymbolDocumentWriter
+iISymbolMethod
+iISymbolNamespace
+iISymbolReader
+iISymbolScope
+iISymbolVariable
+iISymbolWriter
+e4SymAddressKind
+cSymDocumentType
+cSymLanguageType
+cSymLanguageVendor
+sSymbolToken
+[System.Diagnostics.Tracing]
+cDiagnosticCounter
+e4EventActivityOptions
+cEventAttribute System.Attribute
+e1EventChannel
+e4EventCommand
+cEventCommandEventArgs System.EventArgs
+cEventCounter System.Diagnostics.Tracing.DiagnosticCounter
+cEventDataAttribute System.Attribute
+cEventFieldAttribute System.Attribute
+e4EventFieldFormat
+e4EventFieldTags
+cEventIgnoreAttribute System.Attribute
+e8EventKeywords
+e4EventLevel
+cEventListener
+e4EventManifestOptions
+e4EventOpcode
+cEventSource
+sEventSource+EventData
+sEventSource+EventSourcePrimitive
+cEventSourceAttribute System.Attribute
+cEventSourceCreatedEventArgs System.EventArgs
+cEventSourceException System.Exception
+sEventSourceOptions
+e4EventSourceSettings
+e4EventTags
+e4EventTask
+cEventWrittenEventArgs System.EventArgs
+cIncrementingEventCounter System.Diagnostics.Tracing.DiagnosticCounter
+cIncrementingPollingCounter System.Diagnostics.Tracing.DiagnosticCounter
+cNonEventAttribute System.Attribute
+cPollingCounter System.Diagnostics.Tracing.DiagnosticCounter
+[System.Drawing]
+sColor
+cColorConverter System.ComponentModel.TypeConverter
+cColorTranslator
+e4KnownColor
+sPoint
+cPointConverter System.ComponentModel.TypeConverter
+sPointF
+sRectangle
+cRectangleConverter System.ComponentModel.TypeConverter
+sRectangleF
+sSize
+cSizeConverter System.ComponentModel.TypeConverter
+sSizeF
+cSizeFConverter System.ComponentModel.TypeConverter
+cSystemColors
+[System.Dynamic]
+cBinaryOperationBinder System.Dynamic.DynamicMetaObjectBinder
+cBindingRestrictions
+cCallInfo
+cConvertBinder System.Dynamic.DynamicMetaObjectBinder
+cCreateInstanceBinder System.Dynamic.DynamicMetaObjectBinder
+cDeleteIndexBinder System.Dynamic.DynamicMetaObjectBinder
+cDeleteMemberBinder System.Dynamic.DynamicMetaObjectBinder
+cDynamicMetaObject
+cDynamicMetaObjectBinder System.Runtime.CompilerServices.CallSiteBinder
+cDynamicObject
+cExpandoObject
+cGetIndexBinder System.Dynamic.DynamicMetaObjectBinder
+cGetMemberBinder System.Dynamic.DynamicMetaObjectBinder
+iIDynamicMetaObjectProvider
+iIInvokeOnGetBinder
+cInvokeBinder System.Dynamic.DynamicMetaObjectBinder
+cInvokeMemberBinder System.Dynamic.DynamicMetaObjectBinder
+cSetIndexBinder System.Dynamic.DynamicMetaObjectBinder
+cSetMemberBinder System.Dynamic.DynamicMetaObjectBinder
+cUnaryOperationBinder System.Dynamic.DynamicMetaObjectBinder
+[System.Formats.Asn1]
+sAsn1Tag
+cAsnContentException System.Exception
+cAsnDecoder
+e4AsnEncodingRules
+cAsnReader
+sAsnReaderOptions
+cAsnWriter
+sAsnWriter+Scope
+e4TagClass
+e4UniversalTagNumber
+[System.Formats.Tar]
+cGnuTarEntry System.Formats.Tar.PosixTarEntry
+cPaxGlobalExtendedAttributesTarEntry System.Formats.Tar.PosixTarEntry
+cPaxTarEntry System.Formats.Tar.PosixTarEntry
+cPosixTarEntry System.Formats.Tar.TarEntry
+cTarEntry
+e4TarEntryFormat
+e1TarEntryType
+cTarFile
+cTarReader
+cTarWriter
+cUstarTarEntry System.Formats.Tar.PosixTarEntry
+cV7TarEntry System.Formats.Tar.TarEntry
+[System.Globalization]
+cCalendar
+e4CalendarAlgorithmType
+e4CalendarWeekRule
+cCharUnicodeInfo
+cChineseLunisolarCalendar System.Globalization.EastAsianLunisolarCalendar
+cCompareInfo
+e4CompareOptions
+cCultureInfo
+cCultureNotFoundException System.ArgumentException
+e4CultureTypes
+cDateTimeFormatInfo
+e4DateTimeStyles
+cDaylightTime
+e4DigitShapes
+cEastAsianLunisolarCalendar System.Globalization.Calendar
+cGlobalizationExtensions
+cGregorianCalendar System.Globalization.Calendar
+e4GregorianCalendarTypes
+cHebrewCalendar System.Globalization.Calendar
+cHijriCalendar System.Globalization.Calendar
+cISOWeek
+cIdnMapping
+cJapaneseCalendar System.Globalization.Calendar
+cJapaneseLunisolarCalendar System.Globalization.EastAsianLunisolarCalendar
+cJulianCalendar System.Globalization.Calendar
+cKoreanCalendar System.Globalization.Calendar
+cKoreanLunisolarCalendar System.Globalization.EastAsianLunisolarCalendar
+cNumberFormatInfo
+e4NumberStyles
+cPersianCalendar System.Globalization.Calendar
+cRegionInfo
+cSortKey
+cSortVersion
+cStringInfo
+cTaiwanCalendar System.Globalization.Calendar
+cTaiwanLunisolarCalendar System.Globalization.EastAsianLunisolarCalendar
+cTextElementEnumerator
+cTextInfo
+cThaiBuddhistCalendar System.Globalization.Calendar
+e4TimeSpanStyles
+cUmAlQuraCalendar System.Globalization.Calendar
+e4UnicodeCategory
+[System.IO]
+cBinaryReader
+cBinaryWriter
+cBufferedStream System.IO.Stream
+cDirectory
+cDirectoryInfo System.IO.FileSystemInfo
+cDirectoryNotFoundException System.IO.IOException
+cDriveInfo
+cDriveNotFoundException System.IO.IOException
+e4DriveType
+cEndOfStreamException System.IO.IOException
+cEnumerationOptions
+cErrorEventArgs System.EventArgs
+dErrorEventHandler System.Void;System.Object;System.IO.ErrorEventArgs
+cFile
+e4FileAccess
+e4FileAttributes
+cFileInfo System.IO.FileSystemInfo
+cFileLoadException System.IO.IOException
+e4FileMode
+cFileNotFoundException System.IO.IOException
+e4FileOptions
+e4FileShare
+cFileStream System.IO.Stream
+cFileStreamOptions
+cFileSystemAclExtensions
+cFileSystemEventArgs System.EventArgs
+dFileSystemEventHandler System.Void;System.Object;System.IO.FileSystemEventArgs
+cFileSystemInfo System.MarshalByRefObject
+cFileSystemWatcher System.ComponentModel.Component
+e4HandleInheritability
+cIOException System.SystemException
+cInternalBufferOverflowException System.SystemException
+cInvalidDataException System.SystemException
+e4MatchCasing
+e4MatchType
+cMemoryStream System.IO.Stream
+e4NotifyFilters
+cPath
+cPathTooLongException System.IO.IOException
+cRandomAccess
+cRenamedEventArgs System.IO.FileSystemEventArgs
+dRenamedEventHandler System.Void;System.Object;System.IO.RenamedEventArgs
+e4SearchOption
+e4SeekOrigin
+cStream System.MarshalByRefObject
+cStreamReader System.IO.TextReader
+cStreamWriter System.IO.TextWriter
+cStringReader System.IO.TextReader
+cStringWriter System.IO.TextWriter
+cTextReader System.MarshalByRefObject
+cTextWriter System.MarshalByRefObject
+e4UnixFileMode
+cUnmanagedMemoryAccessor
+cUnmanagedMemoryStream System.IO.Stream
+sWaitForChangedResult
+e4WatcherChangeTypes
+[System.IO.Compression]
+cBrotliCompressionOptions
+sBrotliDecoder
+sBrotliEncoder
+cBrotliStream System.IO.Stream
+e4CompressionLevel
+e4CompressionMode
+cDeflateStream System.IO.Stream
+cGZipStream System.IO.Stream
+cZLibCompressionOptions
+e4ZLibCompressionStrategy
+cZLibStream System.IO.Stream
+cZipArchive
+cZipArchiveEntry
+e4ZipArchiveMode
+cZipFile
+cZipFileExtensions
+[System.IO.Enumeration]
+rFileSystemEntry
+cFileSystemEnumerable`1
+dFileSystemEnumerable`1+FindPredicate System.Boolean;System.IO.Enumeration.FileSystemEntry&
+dFileSystemEnumerable`1+FindTransform !0;System.IO.Enumeration.FileSystemEntry&
+cFileSystemEnumerator`1 System.Runtime.ConstrainedExecution.CriticalFinalizerObject
+cFileSystemName
+[System.IO.IsolatedStorage]
+iINormalizeForIsolatedStorage
+cIsolatedStorage System.MarshalByRefObject
+cIsolatedStorageException System.Exception
+cIsolatedStorageFile System.IO.IsolatedStorage.IsolatedStorage
+cIsolatedStorageFileStream System.IO.FileStream
+e4IsolatedStorageScope
+[System.IO.MemoryMappedFiles]
+cMemoryMappedFile
+e4MemoryMappedFileAccess
+e4MemoryMappedFileOptions
+e4MemoryMappedFileRights
+cMemoryMappedViewAccessor System.IO.UnmanagedMemoryAccessor
+cMemoryMappedViewStream System.IO.UnmanagedMemoryStream
+[System.IO.Pipelines]
+sFlushResult
+iIDuplexPipe
+cPipe
+cPipeOptions
+cPipeReader
+cPipeScheduler
+cPipeWriter
+sReadResult
+cStreamPipeExtensions
+cStreamPipeReaderOptions
+cStreamPipeWriterOptions
+[System.IO.Pipes]
+cAnonymousPipeClientStream System.IO.Pipes.PipeStream
+cAnonymousPipeServerStream System.IO.Pipes.PipeStream
+cAnonymousPipeServerStreamAcl
+cNamedPipeClientStream System.IO.Pipes.PipeStream
+cNamedPipeServerStream System.IO.Pipes.PipeStream
+cNamedPipeServerStreamAcl
+e4PipeAccessRights
+cPipeAccessRule System.Security.AccessControl.AccessRule
+cPipeAuditRule System.Security.AccessControl.AuditRule
+e4PipeDirection
+e4PipeOptions
+cPipeSecurity System.Security.AccessControl.NativeObjectSecurity
+cPipeStream System.IO.Stream
+dPipeStreamImpersonationWorker System.Void
+e4PipeTransmissionMode
+cPipesAclExtensions
+[System.Linq]
+cAsyncEnumerable
+cEnumerable
+cEnumerableExecutor
+cEnumerableExecutor`1 System.Linq.EnumerableExecutor
+cEnumerableQuery
+cEnumerableQuery`1 System.Linq.EnumerableQuery
+iIGrouping`2
+iILookup`2
+iIOrderedAsyncEnumerable`1
+iIOrderedEnumerable`1
+iIOrderedQueryable
+iIOrderedQueryable`1
+iIQueryProvider
+iIQueryable
+iIQueryable`1
+cImmutableArrayExtensions
+cLookup`2
+cOrderedParallelQuery`1 System.Linq.ParallelQuery`1
+cParallelEnumerable
+e4ParallelExecutionMode
+e4ParallelMergeOptions
+cParallelQuery
+cParallelQuery`1 System.Linq.ParallelQuery
+cQueryable
+[System.Linq.Expressions]
+cBinaryExpression System.Linq.Expressions.Expression
+cBlockExpression System.Linq.Expressions.Expression
+cCatchBlock
+cConditionalExpression System.Linq.Expressions.Expression
+cConstantExpression System.Linq.Expressions.Expression
+cDebugInfoExpression System.Linq.Expressions.Expression
+cDefaultExpression System.Linq.Expressions.Expression
+cDynamicExpression System.Linq.Expressions.Expression
+cDynamicExpressionVisitor System.Linq.Expressions.ExpressionVisitor
+cElementInit
+cExpression
+e4ExpressionType
+cExpressionVisitor
+cExpression`1 System.Linq.Expressions.LambdaExpression
+cGotoExpression System.Linq.Expressions.Expression
+e4GotoExpressionKind
+iIArgumentProvider
+iIDynamicExpression
+cIndexExpression System.Linq.Expressions.Expression
+cInvocationExpression System.Linq.Expressions.Expression
+cLabelExpression System.Linq.Expressions.Expression
+cLabelTarget
+cLambdaExpression System.Linq.Expressions.Expression
+cListInitExpression System.Linq.Expressions.Expression
+cLoopExpression System.Linq.Expressions.Expression
+cMemberAssignment System.Linq.Expressions.MemberBinding
+cMemberBinding
+e4MemberBindingType
+cMemberExpression System.Linq.Expressions.Expression
+cMemberInitExpression System.Linq.Expressions.Expression
+cMemberListBinding System.Linq.Expressions.MemberBinding
+cMemberMemberBinding System.Linq.Expressions.MemberBinding
+cMethodCallExpression System.Linq.Expressions.Expression
+cNewArrayExpression System.Linq.Expressions.Expression
+cNewExpression System.Linq.Expressions.Expression
+cParameterExpression System.Linq.Expressions.Expression
+cRuntimeVariablesExpression System.Linq.Expressions.Expression
+cSwitchCase
+cSwitchExpression System.Linq.Expressions.Expression
+cSymbolDocumentInfo
+cTryExpression System.Linq.Expressions.Expression
+cTypeBinaryExpression System.Linq.Expressions.Expression
+cUnaryExpression System.Linq.Expressions.Expression
+[System.Net]
+cAuthenticationManager
+dAuthenticationSchemeSelector System.Net.AuthenticationSchemes;System.Net.HttpListenerRequest
+e4AuthenticationSchemes
+cAuthorization
+dBindIPEndPoint System.Net.IPEndPoint;System.Net.ServicePoint;System.Net.IPEndPoint;System.Int32
+cCookie
+cCookieCollection
+cCookieContainer
+cCookieException System.FormatException
+cCredentialCache
+e4DecompressionMethods
+cDns
+cDnsEndPoint System.Net.EndPoint
+cDownloadDataCompletedEventArgs System.ComponentModel.AsyncCompletedEventArgs
+dDownloadDataCompletedEventHandler System.Void;System.Object;System.Net.DownloadDataCompletedEventArgs
+cDownloadProgressChangedEventArgs System.ComponentModel.ProgressChangedEventArgs
+dDownloadProgressChangedEventHandler System.Void;System.Object;System.Net.DownloadProgressChangedEventArgs
+cDownloadStringCompletedEventArgs System.ComponentModel.AsyncCompletedEventArgs
+dDownloadStringCompletedEventHandler System.Void;System.Object;System.Net.DownloadStringCompletedEventArgs
+cEndPoint
+cFileWebRequest System.Net.WebRequest
+cFileWebResponse System.Net.WebResponse
+e4FtpStatusCode
+cFtpWebRequest System.Net.WebRequest
+cFtpWebResponse System.Net.WebResponse
+cGlobalProxySelection
+dHttpContinueDelegate System.Void;System.Int32;System.Net.WebHeaderCollection
+cHttpListener
+dHttpListener+ExtendedProtectionSelector System.Security.Authentication.ExtendedProtection.ExtendedProtectionPolicy;System.Net.HttpListenerRequest
+cHttpListenerBasicIdentity System.Security.Principal.GenericIdentity
+cHttpListenerContext
+cHttpListenerException System.ComponentModel.Win32Exception
+cHttpListenerPrefixCollection
+cHttpListenerRequest
+cHttpListenerResponse
+cHttpListenerTimeoutManager
+e4HttpRequestHeader
+e4HttpResponseHeader
+e4HttpStatusCode
+cHttpVersion
+cHttpWebRequest System.Net.WebRequest
+cHttpWebResponse System.Net.WebResponse
+iIAuthenticationModule
+iICredentialPolicy
+iICredentials
+iICredentialsByHost
+cIPAddress
+cIPEndPoint System.Net.EndPoint
+cIPHostEntry
+sIPNetwork
+iIWebProxy
+iIWebProxyScript
+iIWebRequestCreate
+cNetworkCredential
+cOpenReadCompletedEventArgs System.ComponentModel.AsyncCompletedEventArgs
+dOpenReadCompletedEventHandler System.Void;System.Object;System.Net.OpenReadCompletedEventArgs
+cOpenWriteCompletedEventArgs System.ComponentModel.AsyncCompletedEventArgs
+dOpenWriteCompletedEventHandler System.Void;System.Object;System.Net.OpenWriteCompletedEventArgs
+cProtocolViolationException System.InvalidOperationException
+e4SecurityProtocolType
+cServicePoint
+cServicePointManager
+cSocketAddress
+cTransportContext
+cUploadDataCompletedEventArgs System.ComponentModel.AsyncCompletedEventArgs
+dUploadDataCompletedEventHandler System.Void;System.Object;System.Net.UploadDataCompletedEventArgs
+cUploadFileCompletedEventArgs System.ComponentModel.AsyncCompletedEventArgs
+dUploadFileCompletedEventHandler System.Void;System.Object;System.Net.UploadFileCompletedEventArgs
+cUploadProgressChangedEventArgs System.ComponentModel.ProgressChangedEventArgs
+dUploadProgressChangedEventHandler System.Void;System.Object;System.Net.UploadProgressChangedEventArgs
+cUploadStringCompletedEventArgs System.ComponentModel.AsyncCompletedEventArgs
+dUploadStringCompletedEventHandler System.Void;System.Object;System.Net.UploadStringCompletedEventArgs
+cUploadValuesCompletedEventArgs System.ComponentModel.AsyncCompletedEventArgs
+dUploadValuesCompletedEventHandler System.Void;System.Object;System.Net.UploadValuesCompletedEventArgs
+cWebClient System.ComponentModel.Component
+cWebException System.InvalidOperationException
+e4WebExceptionStatus
+cWebHeaderCollection System.Collections.Specialized.NameValueCollection
+cWebProxy
+cWebRequest System.MarshalByRefObject
+cWebRequestMethods
+cWebRequestMethods+File
+cWebRequestMethods+Ftp
+cWebRequestMethods+Http
+cWebResponse System.MarshalByRefObject
+cWebUtility
+cWriteStreamClosedEventArgs System.EventArgs
+dWriteStreamClosedEventHandler System.Void;System.Object;System.Net.WriteStreamClosedEventArgs
+[System.Net.Cache]
+e4HttpCacheAgeControl
+e4HttpRequestCacheLevel
+cHttpRequestCachePolicy System.Net.Cache.RequestCachePolicy
+e4RequestCacheLevel
+cRequestCachePolicy
+[System.Net.Http]
+cByteArrayContent System.Net.Http.HttpContent
+e4ClientCertificateOption
+cDelegatingHandler System.Net.Http.HttpMessageHandler
+cFormUrlEncodedContent System.Net.Http.ByteArrayContent
+dHeaderEncodingSelector`1 System.Text.Encoding;System.String;!0
+cHttpClient System.Net.Http.HttpMessageInvoker
+cHttpClientHandler System.Net.Http.HttpMessageHandler
+e4HttpCompletionOption
+cHttpContent
+cHttpIOException System.IO.IOException
+e4HttpKeepAlivePingPolicy
+cHttpMessageHandler
+cHttpMessageInvoker
+cHttpMethod
+cHttpProtocolException System.Net.Http.HttpIOException
+e4HttpRequestError
+cHttpRequestException System.Exception
+cHttpRequestMessage
+cHttpRequestOptions
+sHttpRequestOptionsKey`1
+cHttpResponseMessage
+e4HttpVersionPolicy
+cMessageProcessingHandler System.Net.Http.DelegatingHandler
+cMultipartContent System.Net.Http.HttpContent
+cMultipartFormDataContent System.Net.Http.MultipartContent
+cReadOnlyMemoryContent System.Net.Http.HttpContent
+cSocketsHttpConnectionContext
+cSocketsHttpHandler System.Net.Http.HttpMessageHandler
+cSocketsHttpPlaintextStreamFilterContext
+cStreamContent System.Net.Http.HttpContent
+cStringContent System.Net.Http.ByteArrayContent
+[System.Net.Http.Headers]
+cAuthenticationHeaderValue
+cCacheControlHeaderValue
+cContentDispositionHeaderValue
+cContentRangeHeaderValue
+cEntityTagHeaderValue
+sHeaderStringValues
+sHeaderStringValues+Enumerator
+cHttpContentHeaders System.Net.Http.Headers.HttpHeaders
+cHttpHeaderValueCollection`1
+cHttpHeaders
+sHttpHeadersNonValidated
+sHttpHeadersNonValidated+Enumerator
+cHttpRequestHeaders System.Net.Http.Headers.HttpHeaders
+cHttpResponseHeaders System.Net.Http.Headers.HttpHeaders
+cMediaTypeHeaderValue
+cMediaTypeWithQualityHeaderValue System.Net.Http.Headers.MediaTypeHeaderValue
+cNameValueHeaderValue
+cNameValueWithParametersHeaderValue System.Net.Http.Headers.NameValueHeaderValue
+cProductHeaderValue
+cProductInfoHeaderValue
+cRangeConditionHeaderValue
+cRangeHeaderValue
+cRangeItemHeaderValue
+cRetryConditionHeaderValue
+cStringWithQualityHeaderValue
+cTransferCodingHeaderValue
+cTransferCodingWithQualityHeaderValue System.Net.Http.Headers.TransferCodingHeaderValue
+cViaHeaderValue
+cWarningHeaderValue
+[System.Net.Http.Json]
+cHttpClientJsonExtensions
+cHttpContentJsonExtensions
+cJsonContent System.Net.Http.HttpContent
+[System.Net.Http.Metrics]
+cHttpMetricsEnrichmentContext
+[System.Net.Mail]
+cAlternateView System.Net.Mail.AttachmentBase
+cAlternateViewCollection System.Collections.ObjectModel.Collection`1
+cAttachment System.Net.Mail.AttachmentBase
+cAttachmentBase
+cAttachmentCollection System.Collections.ObjectModel.Collection`1
+e4DeliveryNotificationOptions
+cLinkedResource System.Net.Mail.AttachmentBase
+cLinkedResourceCollection System.Collections.ObjectModel.Collection`1
+cMailAddress
+cMailAddressCollection System.Collections.ObjectModel.Collection`1
+cMailMessage
+e4MailPriority
+dSendCompletedEventHandler System.Void;System.Object;System.ComponentModel.AsyncCompletedEventArgs
+cSmtpClient
+e4SmtpDeliveryFormat
+e4SmtpDeliveryMethod
+cSmtpException System.Exception
+cSmtpFailedRecipientException System.Net.Mail.SmtpException
+cSmtpFailedRecipientsException System.Net.Mail.SmtpFailedRecipientException
+e4SmtpStatusCode
+[System.Net.Mime]
+cContentDisposition
+cContentType
+cDispositionTypeNames
+cMediaTypeNames
+cMediaTypeNames+Application
+cMediaTypeNames+Font
+cMediaTypeNames+Image
+cMediaTypeNames+Multipart
+cMediaTypeNames+Text
+e4TransferEncoding
+[System.Net.NetworkInformation]
+e4DuplicateAddressDetectionState
+cGatewayIPAddressInformation
+cGatewayIPAddressInformationCollection
+cIPAddressCollection
+cIPAddressInformation
+cIPAddressInformationCollection
+cIPGlobalProperties
+cIPGlobalStatistics
+cIPInterfaceProperties
+cIPInterfaceStatistics
+e4IPStatus
+cIPv4InterfaceProperties
+cIPv4InterfaceStatistics
+cIPv6InterfaceProperties
+cIcmpV4Statistics
+cIcmpV6Statistics
+cMulticastIPAddressInformation System.Net.NetworkInformation.IPAddressInformation
+cMulticastIPAddressInformationCollection
+e4NetBiosNodeType
+dNetworkAddressChangedEventHandler System.Void;System.Object;System.EventArgs
+dNetworkAvailabilityChangedEventHandler System.Void;System.Object;System.Net.NetworkInformation.NetworkAvailabilityEventArgs
+cNetworkAvailabilityEventArgs System.EventArgs
+cNetworkChange
+cNetworkInformationException System.ComponentModel.Win32Exception
+cNetworkInterface
+e4NetworkInterfaceComponent
+e4NetworkInterfaceType
+e4OperationalStatus
+cPhysicalAddress
+cPing System.ComponentModel.Component
+cPingCompletedEventArgs System.ComponentModel.AsyncCompletedEventArgs
+dPingCompletedEventHandler System.Void;System.Object;System.Net.NetworkInformation.PingCompletedEventArgs
+cPingException System.InvalidOperationException
+cPingOptions
+cPingReply
+e4PrefixOrigin
+e4ScopeLevel
+e4SuffixOrigin
+cTcpConnectionInformation
+e4TcpState
+cTcpStatistics
+cUdpStatistics
+cUnicastIPAddressInformation System.Net.NetworkInformation.IPAddressInformation
+cUnicastIPAddressInformationCollection
+[System.Net.Quic]
+e4QuicAbortDirection
+cQuicClientConnectionOptions System.Net.Quic.QuicConnectionOptions
+cQuicConnection
+cQuicConnectionOptions
+e4QuicError
+cQuicException System.IO.IOException
+cQuicListener
+cQuicListenerOptions
+cQuicReceiveWindowSizes
+cQuicServerConnectionOptions System.Net.Quic.QuicConnectionOptions
+cQuicStream System.IO.Stream
+sQuicStreamCapacityChangedArgs
+e4QuicStreamType
+[System.Net.Security]
+cAuthenticatedStream System.IO.Stream
+e4AuthenticationLevel
+cCipherSuitesPolicy
+e4EncryptionPolicy
+dLocalCertificateSelectionCallback System.Security.Cryptography.X509Certificates.X509Certificate;System.Object;System.String;System.Security.Cryptography.X509Certificates.X509CertificateCollection;System.Security.Cryptography.X509Certificates.X509Certificate;System.String[]
+cNegotiateAuthentication
+cNegotiateAuthenticationClientOptions
+cNegotiateAuthenticationServerOptions
+e4NegotiateAuthenticationStatusCode
+cNegotiateStream System.Net.Security.AuthenticatedStream
+e4ProtectionLevel
+dRemoteCertificateValidationCallback System.Boolean;System.Object;System.Security.Cryptography.X509Certificates.X509Certificate;System.Security.Cryptography.X509Certificates.X509Chain;System.Net.Security.SslPolicyErrors
+dServerCertificateSelectionCallback System.Security.Cryptography.X509Certificates.X509Certificate;System.Object;System.String
+dServerOptionsSelectionCallback System.Threading.Tasks.ValueTask`1[System.Net.Security.SslServerAuthenticationOptions];System.Net.Security.SslStream;System.Net.Security.SslClientHelloInfo;System.Object;System.Threading.CancellationToken
+sSslApplicationProtocol
+cSslCertificateTrust
+cSslClientAuthenticationOptions
+sSslClientHelloInfo
+e4SslPolicyErrors
+cSslServerAuthenticationOptions
+cSslStream System.Net.Security.AuthenticatedStream
+cSslStreamCertificateContext
+e2TlsCipherSuite
+[System.Net.ServerSentEvents]
+cSseFormatter
+dSseItemParser`1 !0;System.String;System.ReadOnlySpan`1[System.Byte]
+sSseItem`1
+cSseParser
+cSseParser`1
+[System.Net.Sockets]
+e4AddressFamily
+e8IOControlCode
+sIPPacketInformation
+e4IPProtectionLevel
+cIPv6MulticastOption
+cLingerOption
+cMulticastOption
+cNetworkStream System.IO.Stream
+e4ProtocolFamily
+e4ProtocolType
+cSafeSocketHandle Microsoft.Win32.SafeHandles.SafeHandleMinusOneIsInvalid
+e4SelectMode
+cSendPacketsElement
+cSocket
+cSocketAsyncEventArgs System.EventArgs
+e4SocketAsyncOperation
+e4SocketError
+cSocketException System.ComponentModel.Win32Exception
+e4SocketFlags
+sSocketInformation
+e4SocketInformationOptions
+e4SocketOptionLevel
+e4SocketOptionName
+sSocketReceiveFromResult
+sSocketReceiveMessageFromResult
+e4SocketShutdown
+cSocketTaskExtensions
+e4SocketType
+cTcpClient
+cTcpListener
+e4TransmitFileOptions
+cUdpClient
+sUdpReceiveResult
+cUnixDomainSocketEndPoint System.Net.EndPoint
+[System.Net.WebSockets]
+cClientWebSocket System.Net.WebSockets.WebSocket
+cClientWebSocketOptions
+cHttpListenerWebSocketContext System.Net.WebSockets.WebSocketContext
+sValueWebSocketReceiveResult
+cWebSocket
+e4WebSocketCloseStatus
+cWebSocketContext
+cWebSocketCreationOptions
+cWebSocketDeflateOptions
+e4WebSocketError
+cWebSocketException System.ComponentModel.Win32Exception
+e4WebSocketMessageFlags
+e4WebSocketMessageType
+cWebSocketReceiveResult
+e4WebSocketState
+cWebSocketStream System.IO.Stream
+[System.Numerics]
+sBigInteger
+cBitOperations
+sComplex
+iIAdditionOperators`3
+iIAdditiveIdentity`2
+iIBinaryFloatingPointIeee754`1
+iIBinaryInteger`1
+iIBinaryNumber`1
+iIBitwiseOperators`3
+iIComparisonOperators`3
+iIDecrementOperators`1
+iIDivisionOperators`3
+iIEqualityOperators`3
+iIExponentialFunctions`1
+iIFloatingPointConstants`1
+iIFloatingPointIeee754`1
+iIFloatingPoint`1
+iIHyperbolicFunctions`1
+iIIncrementOperators`1
+iILogarithmicFunctions`1
+iIMinMaxValue`1
+iIModulusOperators`3
+iIMultiplicativeIdentity`2
+iIMultiplyOperators`3
+iINumberBase`1
+iINumber`1
+iIPowerFunctions`1
+iIRootFunctions`1
+iIShiftOperators`3
+iISignedNumber`1
+iISubtractionOperators`3
+iITrigonometricFunctions`1
+iIUnaryNegationOperators`2
+iIUnaryPlusOperators`2
+iIUnsignedNumber`1
+sMatrix3x2
+sMatrix4x4
+sPlane
+sQuaternion
+sTotalOrderIeee754Comparer`1
+cVector
+sVector2
+sVector3
+sVector4
+sVector`1
+[System.Reflection]
+cAmbiguousMatchException System.SystemException
+cAssembly
+cAssemblyAlgorithmIdAttribute System.Attribute
+cAssemblyCompanyAttribute System.Attribute
+cAssemblyConfigurationAttribute System.Attribute
+e4AssemblyContentType
+cAssemblyCopyrightAttribute System.Attribute
+cAssemblyCultureAttribute System.Attribute
+cAssemblyDefaultAliasAttribute System.Attribute
+cAssemblyDelaySignAttribute System.Attribute
+cAssemblyDescriptionAttribute System.Attribute
+cAssemblyExtensions
+cAssemblyFileVersionAttribute System.Attribute
+e4AssemblyFlags
+cAssemblyFlagsAttribute System.Attribute
+e4AssemblyHashAlgorithm
+cAssemblyInformationalVersionAttribute System.Attribute
+cAssemblyKeyFileAttribute System.Attribute
+cAssemblyKeyNameAttribute System.Attribute
+cAssemblyMetadataAttribute System.Attribute
+cAssemblyName
+e4AssemblyNameFlags
+cAssemblyNameProxy System.MarshalByRefObject
+cAssemblyProductAttribute System.Attribute
+cAssemblySignatureKeyAttribute System.Attribute
+cAssemblyTitleAttribute System.Attribute
+cAssemblyTrademarkAttribute System.Attribute
+cAssemblyVersionAttribute System.Attribute
+cBinder
+e4BindingFlags
+e4CallingConventions
+cConstructorInfo System.Reflection.MethodBase
+cConstructorInvoker
+cCustomAttributeData
+cCustomAttributeExtensions
+cCustomAttributeFormatException System.FormatException
+sCustomAttributeNamedArgument
+sCustomAttributeTypedArgument
+e2DeclarativeSecurityAction
+cDefaultMemberAttribute System.Attribute
+cDispatchProxy
+e4EventAttributes
+cEventInfo System.Reflection.MemberInfo
+cEventInfoExtensions
+cExceptionHandlingClause
+e4ExceptionHandlingClauseOptions
+e4FieldAttributes
+cFieldInfo System.Reflection.MemberInfo
+e4GenericParameterAttributes
+iICustomAttributeProvider
+iICustomTypeProvider
+iIReflect
+iIReflectableType
+e4ImageFileMachine
+sInterfaceMapping
+cIntrospectionExtensions
+cInvalidFilterCriteriaException System.ApplicationException
+cLocalVariableInfo
+e4ManifestResourceAttributes
+cManifestResourceInfo
+dMemberFilter System.Boolean;System.Reflection.MemberInfo;System.Object
+cMemberInfo
+cMemberInfoExtensions
+e4MemberTypes
+e4MethodAttributes
+cMethodBase System.Reflection.MemberInfo
+cMethodBody
+e4MethodImplAttributes
+e2MethodImportAttributes
+cMethodInfo System.Reflection.MethodBase
+cMethodInfoExtensions
+cMethodInvoker
+e4MethodSemanticsAttributes
+cMissing
+cModule
+cModuleExtensions
+dModuleResolveEventHandler System.Reflection.Module;System.Object;System.ResolveEventArgs
+cNullabilityInfo
+cNullabilityInfoContext
+e4NullabilityState
+cObfuscateAssemblyAttribute System.Attribute
+cObfuscationAttribute System.Attribute
+e4ParameterAttributes
+cParameterInfo
+sParameterModifier
+cPointer
+e4PortableExecutableKinds
+e4ProcessorArchitecture
+e4PropertyAttributes
+cPropertyInfo System.Reflection.MemberInfo
+cPropertyInfoExtensions
+cReflectionContext
+cReflectionTypeLoadException System.SystemException
+e4ResourceAttributes
+e4ResourceLocation
+cRuntimeReflectionExtensions
+cStrongNameKeyPair
+cTargetException System.ApplicationException
+cTargetInvocationException System.ApplicationException
+cTargetParameterCountException System.ApplicationException
+e4TypeAttributes
+cTypeDelegator System.Reflection.TypeInfo
+cTypeExtensions
+dTypeFilter System.Boolean;System.Type;System.Object
+cTypeInfo System.Type
+[System.Reflection.Emit]
+cAssemblyBuilder System.Reflection.Assembly
+e4AssemblyBuilderAccess
+cConstructorBuilder System.Reflection.ConstructorInfo
+cCustomAttributeBuilder
+cDynamicILInfo
+cDynamicMethod System.Reflection.MethodInfo
+cEnumBuilder System.Reflection.TypeInfo
+cEventBuilder
+cFieldBuilder System.Reflection.FieldInfo
+e4FlowControl
+cGenericTypeParameterBuilder System.Reflection.TypeInfo
+cILGenerator
+sLabel
+cLocalBuilder System.Reflection.LocalVariableInfo
+cMethodBuilder System.Reflection.MethodInfo
+cModuleBuilder System.Reflection.Module
+sOpCode
+e4OpCodeType
+cOpCodes
+e4OperandType
+e4PackingSize
+cParameterBuilder
+cPersistedAssemblyBuilder System.Reflection.Emit.AssemblyBuilder
+cPropertyBuilder System.Reflection.PropertyInfo
+cSignatureHelper
+e4StackBehaviour
+cTypeBuilder System.Reflection.TypeInfo
+[System.Reflection.Metadata]
+sArrayShape
+sAssemblyDefinition
+sAssemblyDefinitionHandle
+cAssemblyExtensions
+sAssemblyFile
+sAssemblyFileHandle
+sAssemblyFileHandleCollection
+sAssemblyFileHandleCollection+Enumerator
+cAssemblyNameInfo
+sAssemblyReference
+sAssemblyReferenceHandle
+sAssemblyReferenceHandleCollection
+sAssemblyReferenceHandleCollection+Enumerator
+sBlob
+cBlobBuilder
+sBlobBuilder+Blobs
+sBlobContentId
+sBlobHandle
+sBlobReader
+sBlobWriter
+sConstant
+sConstantHandle
+e1ConstantTypeCode
+sCustomAttribute
+sCustomAttributeHandle
+sCustomAttributeHandleCollection
+sCustomAttributeHandleCollection+Enumerator
+e1CustomAttributeNamedArgumentKind
+sCustomAttributeNamedArgument`1
+sCustomAttributeTypedArgument`1
+sCustomAttributeValue`1
+sCustomDebugInformation
+sCustomDebugInformationHandle
+sCustomDebugInformationHandleCollection
+sCustomDebugInformationHandleCollection+Enumerator
+cDebugMetadataHeader
+sDeclarativeSecurityAttribute
+sDeclarativeSecurityAttributeHandle
+sDeclarativeSecurityAttributeHandleCollection
+sDeclarativeSecurityAttributeHandleCollection+Enumerator
+sDocument
+sDocumentHandle
+sDocumentHandleCollection
+sDocumentHandleCollection+Enumerator
+sDocumentNameBlobHandle
+sEntityHandle
+sEventAccessors
+sEventDefinition
+sEventDefinitionHandle
+sEventDefinitionHandleCollection
+sEventDefinitionHandleCollection+Enumerator
+sExceptionRegion
+e2ExceptionRegionKind
+sExportedType
+sExportedTypeHandle
+sExportedTypeHandleCollection
+sExportedTypeHandleCollection+Enumerator
+sFieldDefinition
+sFieldDefinitionHandle
+sFieldDefinitionHandleCollection
+sFieldDefinitionHandleCollection+Enumerator
+sGenericParameter
+sGenericParameterConstraint
+sGenericParameterConstraintHandle
+sGenericParameterConstraintHandleCollection
+sGenericParameterConstraintHandleCollection+Enumerator
+sGenericParameterHandle
+sGenericParameterHandleCollection
+sGenericParameterHandleCollection+Enumerator
+sGuidHandle
+sHandle
+cHandleComparer
+e1HandleKind
+iIConstructedTypeProvider`1
+iICustomAttributeTypeProvider`1
+e2ILOpCode
+cILOpCodeExtensions
+iISZArrayTypeProvider`1
+iISignatureTypeProvider`2
+iISimpleTypeProvider`1
+cImageFormatLimitationException System.Exception
+sImportDefinition
+sImportDefinitionCollection
+sImportDefinitionCollection+Enumerator
+e4ImportDefinitionKind
+sImportScope
+sImportScopeCollection
+sImportScopeCollection+Enumerator
+sImportScopeHandle
+sInterfaceImplementation
+sInterfaceImplementationHandle
+sInterfaceImplementationHandleCollection
+sInterfaceImplementationHandleCollection+Enumerator
+sLocalConstant
+sLocalConstantHandle
+sLocalConstantHandleCollection
+sLocalConstantHandleCollection+Enumerator
+sLocalScope
+sLocalScopeHandle
+sLocalScopeHandleCollection
+sLocalScopeHandleCollection+ChildrenEnumerator
+sLocalScopeHandleCollection+Enumerator
+sLocalVariable
+e4LocalVariableAttributes
+sLocalVariableHandle
+sLocalVariableHandleCollection
+sLocalVariableHandleCollection+Enumerator
+sManifestResource
+sManifestResourceHandle
+sManifestResourceHandleCollection
+sManifestResourceHandleCollection+Enumerator
+sMemberReference
+sMemberReferenceHandle
+sMemberReferenceHandleCollection
+sMemberReferenceHandleCollection+Enumerator
+e4MemberReferenceKind
+e4MetadataKind
+cMetadataReader
+e4MetadataReaderOptions
+cMetadataReaderProvider
+e4MetadataStreamOptions
+sMetadataStringComparer
+cMetadataStringDecoder
+cMetadataUpdateHandlerAttribute System.Attribute
+cMetadataUpdater
+cMethodBodyBlock
+sMethodDebugInformation
+sMethodDebugInformationHandle
+sMethodDebugInformationHandleCollection
+sMethodDebugInformationHandleCollection+Enumerator
+sMethodDefinition
+sMethodDefinitionHandle
+sMethodDefinitionHandleCollection
+sMethodDefinitionHandleCollection+Enumerator
+sMethodImplementation
+sMethodImplementationHandle
+sMethodImplementationHandleCollection
+sMethodImplementationHandleCollection+Enumerator
+sMethodImport
+sMethodSignature`1
+sMethodSpecification
+sMethodSpecificationHandle
+sModuleDefinition
+sModuleDefinitionHandle
+sModuleReference
+sModuleReferenceHandle
+sNamespaceDefinition
+sNamespaceDefinitionHandle
+cPEReaderExtensions
+sParameter
+sParameterHandle
+sParameterHandleCollection
+sParameterHandleCollection+Enumerator
+e1PrimitiveSerializationTypeCode
+e1PrimitiveTypeCode
+sPropertyAccessors
+sPropertyDefinition
+sPropertyDefinitionHandle
+sPropertyDefinitionHandleCollection
+sPropertyDefinitionHandleCollection+Enumerator
+sReservedBlob`1
+sSequencePoint
+sSequencePointCollection
+sSequencePointCollection+Enumerator
+e1SerializationTypeCode
+e1SignatureAttributes
+e1SignatureCallingConvention
+sSignatureHeader
+e1SignatureKind
+e1SignatureTypeCode
+e1SignatureTypeKind
+sStandaloneSignature
+sStandaloneSignatureHandle
+e4StandaloneSignatureKind
+sStringHandle
+sTypeDefinition
+sTypeDefinitionHandle
+sTypeDefinitionHandleCollection
+sTypeDefinitionHandleCollection+Enumerator
+sTypeLayout
+cTypeName
+cTypeNameParseOptions
+sTypeReference
+sTypeReferenceHandle
+sTypeReferenceHandleCollection
+sTypeReferenceHandleCollection+Enumerator
+sTypeSpecification
+sTypeSpecificationHandle
+sUserStringHandle
+[System.Reflection.Metadata.Ecma335]
+sArrayShapeEncoder
+sBlobEncoder
+cCodedIndex
+cControlFlowBuilder
+sCustomAttributeArrayTypeEncoder
+sCustomAttributeElementTypeEncoder
+sCustomAttributeNamedArgumentsEncoder
+sCustomModifiersEncoder
+sEditAndContinueLogEntry
+e4EditAndContinueOperation
+sExceptionRegionEncoder
+cExportedTypeExtensions
+sFieldTypeEncoder
+sFixedArgumentsEncoder
+e4FunctionPointerAttributes
+sGenericTypeArgumentsEncoder
+e4HeapIndex
+sInstructionEncoder
+sLabelHandle
+sLiteralEncoder
+sLiteralsEncoder
+sLocalVariableTypeEncoder
+sLocalVariablesEncoder
+cMetadataAggregator
+cMetadataBuilder
+cMetadataReaderExtensions
+cMetadataRootBuilder
+cMetadataSizes
+cMetadataTokens
+e4MethodBodyAttributes
+sMethodBodyStreamEncoder
+sMethodBodyStreamEncoder+MethodBody
+sMethodSignatureEncoder
+sNameEncoder
+sNamedArgumentTypeEncoder
+sNamedArgumentsEncoder
+sParameterTypeEncoder
+sParametersEncoder
+sPermissionSetEncoder
+cPortablePdbBuilder
+sReturnTypeEncoder
+sScalarEncoder
+sSignatureDecoder`2
+sSignatureTypeEncoder
+sSwitchInstructionEncoder
+e1TableIndex
+sVectorEncoder
+[System.Reflection.PortableExecutable]
+e2Characteristics
+sCodeViewDebugDirectoryData
+cCoffHeader
+e4CorFlags
+cCorHeader
+cDebugDirectoryBuilder
+sDebugDirectoryEntry
+e4DebugDirectoryEntryType
+sDirectoryEntry
+e2DllCharacteristics
+e2Machine
+cManagedPEBuilder System.Reflection.PortableExecutable.PEBuilder
+cPEBuilder
+sPEBuilder+Section
+cPEDirectoriesBuilder
+cPEHeader
+cPEHeaderBuilder
+cPEHeaders
+e2PEMagic
+sPEMemoryBlock
+cPEReader
+e4PEStreamOptions
+sPdbChecksumDebugDirectoryData
+cResourceSectionBuilder
+e4SectionCharacteristics
+sSectionHeader
+sSectionLocation
+e2Subsystem
+[System.Resources]
+iIResourceReader
+iIResourceWriter
+cMissingManifestResourceException System.SystemException
+cMissingSatelliteAssemblyException System.SystemException
+cNeutralResourcesLanguageAttribute System.Attribute
+cResourceManager
+cResourceReader
+cResourceSet
+cResourceWriter
+cSatelliteContractVersionAttribute System.Attribute
+e4UltimateResourceFallbackLocation
+[System.Runtime]
+cAmbiguousImplementationException System.Exception
+cAssemblyTargetedPatchBandAttribute System.Attribute
+cControlledExecution
+sDependentHandle
+e4GCLargeObjectHeapCompactionMode
+e4GCLatencyMode
+cGCSettings
+cJitInfo
+cMemoryFailPoint System.Runtime.ConstrainedExecution.CriticalFinalizerObject
+cProfileOptimization
+cTargetedPatchingOptOutAttribute System.Attribute
+[System.Runtime.CompilerServices]
+cAccessedThroughPropertyAttribute System.Attribute
+cAsyncHelpers
+sAsyncIteratorMethodBuilder
+cAsyncIteratorStateMachineAttribute System.Runtime.CompilerServices.StateMachineAttribute
+cAsyncMethodBuilderAttribute System.Attribute
+cAsyncStateMachineAttribute System.Runtime.CompilerServices.StateMachineAttribute
+sAsyncTaskMethodBuilder
+sAsyncTaskMethodBuilder`1
+sAsyncValueTaskMethodBuilder
+sAsyncValueTaskMethodBuilder`1
+sAsyncVoidMethodBuilder
+cCallConvCdecl
+cCallConvFastcall
+cCallConvMemberFunction
+cCallConvStdcall
+cCallConvSuppressGCTransition
+cCallConvSwift
+cCallConvThiscall
+cCallSite
+cCallSiteBinder
+cCallSiteHelpers
+cCallSite`1 System.Runtime.CompilerServices.CallSite
+cCallerArgumentExpressionAttribute System.Attribute
+cCallerFilePathAttribute System.Attribute
+cCallerLineNumberAttribute System.Attribute
+cCallerMemberNameAttribute System.Attribute
+cCollectionBuilderAttribute System.Attribute
+e4CompilationRelaxations
+cCompilationRelaxationsAttribute System.Attribute
+cCompilerFeatureRequiredAttribute System.Attribute
+cCompilerGeneratedAttribute System.Attribute
+cCompilerGlobalScopeAttribute System.Attribute
+cCompilerLoweringPreserveAttribute System.Attribute
+cCompilerMarshalOverride
+cConditionalWeakTable`2
+dConditionalWeakTable`2+CreateValueCallback !1;!0
+sConfiguredAsyncDisposable
+sConfiguredCancelableAsyncEnumerable`1
+sConfiguredCancelableAsyncEnumerable`1+Enumerator
+sConfiguredTaskAwaitable
+sConfiguredTaskAwaitable+ConfiguredTaskAwaiter
+sConfiguredTaskAwaitable`1
+sConfiguredTaskAwaitable`1+ConfiguredTaskAwaiter
+sConfiguredValueTaskAwaitable
+sConfiguredValueTaskAwaitable+ConfiguredValueTaskAwaiter
+sConfiguredValueTaskAwaitable`1
+sConfiguredValueTaskAwaitable`1+ConfiguredValueTaskAwaiter
+cContractHelper
+cCppInlineNamespaceAttribute System.Attribute
+cCreateNewOnMetadataUpdateAttribute System.Attribute
+cCustomConstantAttribute System.Attribute
+cDateTimeConstantAttribute System.Runtime.CompilerServices.CustomConstantAttribute
+cDebugInfoGenerator
+cDecimalConstantAttribute System.Attribute
+cDefaultDependencyAttribute System.Attribute
+rDefaultInterpolatedStringHandler
+cDependencyAttribute System.Attribute
+cDisablePrivateReflectionAttribute System.Attribute
+cDisableRuntimeMarshallingAttribute System.Attribute
+cDiscardableAttribute System.Attribute
+cDynamicAttribute System.Attribute
+cEnumeratorCancellationAttribute System.Attribute
+cExtensionAttribute System.Attribute
+cExtensionMarkerAttribute System.Attribute
+cFixedAddressValueTypeAttribute System.Attribute
+cFixedBufferAttribute System.Attribute
+cFormattableStringFactory
+cHasCopySemanticsAttribute System.Attribute
+iIAsyncStateMachine
+iICriticalNotifyCompletion
+cIDispatchConstantAttribute System.Runtime.CompilerServices.CustomConstantAttribute
+iINotifyCompletion
+iIRuntimeVariables
+iIStrongBox
+iITuple
+cIUnknownConstantAttribute System.Runtime.CompilerServices.CustomConstantAttribute
+cIndexerNameAttribute System.Attribute
+sInlineArray10`1
+sInlineArray11`1
+sInlineArray12`1
+sInlineArray13`1
+sInlineArray14`1
+sInlineArray15`1
+sInlineArray16`1
+sInlineArray2`1
+sInlineArray3`1
+sInlineArray4`1
+sInlineArray5`1
+sInlineArray6`1
+sInlineArray7`1
+sInlineArray8`1
+sInlineArray9`1
+cInlineArrayAttribute System.Attribute
+cInternalsVisibleToAttribute System.Attribute
+cInterpolatedStringHandlerArgumentAttribute System.Attribute
+cInterpolatedStringHandlerAttribute System.Attribute
+cIsBoxed
+cIsByRefLikeAttribute System.Attribute
+cIsByValue
+cIsConst
+cIsCopyConstructed
+cIsExplicitlyDereferenced
+cIsExternalInit
+cIsImplicitlyDereferenced
+cIsJitIntrinsic
+cIsLong
+cIsPinned
+cIsReadOnlyAttribute System.Attribute
+cIsSignUnspecifiedByte
+cIsUdtReturn
+cIsUnmanagedAttribute System.Attribute
+cIsVolatile
+cIteratorStateMachineAttribute System.Runtime.CompilerServices.StateMachineAttribute
+e4LoadHint
+cMetadataUpdateDeletedAttribute System.Attribute
+cMetadataUpdateOriginalTypeAttribute System.Attribute
+e4MethodCodeType
+cMethodImplAttribute System.Attribute
+e4MethodImplOptions
+cModuleInitializerAttribute System.Attribute
+cNativeCppClassAttribute System.Attribute
+cNullableAttribute System.Attribute
+cNullableContextAttribute System.Attribute
+cNullablePublicOnlyAttribute System.Attribute
+cOverloadResolutionPriorityAttribute System.Attribute
+cParamCollectionAttribute System.Attribute
+sPoolingAsyncValueTaskMethodBuilder
+sPoolingAsyncValueTaskMethodBuilder`1
+cPreserveBaseOverridesAttribute System.Attribute
+cReadOnlyCollectionBuilder`1
+cRefSafetyRulesAttribute System.Attribute
+cReferenceAssemblyAttribute System.Attribute
+cRequiredAttributeAttribute System.Attribute
+cRequiredMemberAttribute System.Attribute
+cRequiresLocationAttribute System.Attribute
+cRuleCache`1
+cRuntimeCompatibilityAttribute System.Attribute
+cRuntimeFeature
+cRuntimeHelpers
+dRuntimeHelpers+CleanupCode System.Void;System.Object;System.Boolean
+dRuntimeHelpers+TryCode System.Void;System.Object
+cRuntimeWrappedException System.Exception
+cScopedRefAttribute System.Attribute
+cScopelessEnumAttribute System.Attribute
+cSkipLocalsInitAttribute System.Attribute
+cSpecialNameAttribute System.Attribute
+cStateMachineAttribute System.Attribute
+cStringFreezingAttribute System.Attribute
+cStrongBox`1
+cSuppressIldasmAttribute System.Attribute
+cSwitchExpressionException System.InvalidOperationException
+sTaskAwaiter
+sTaskAwaiter`1
+cTupleElementNamesAttribute System.Attribute
+cTypeForwardedFromAttribute System.Attribute
+cTypeForwardedToAttribute System.Attribute
+cUnsafe
+cUnsafeAccessorAttribute System.Attribute
+e4UnsafeAccessorKind
+cUnsafeAccessorTypeAttribute System.Attribute
+cUnsafeValueTypeAttribute System.Attribute
+sValueTaskAwaiter
+sValueTaskAwaiter`1
+sYieldAwaitable
+sYieldAwaitable+YieldAwaiter
+[System.Runtime.ConstrainedExecution]
+e4Cer
+e4Consistency
+cCriticalFinalizerObject
+cPrePrepareMethodAttribute System.Attribute
+cReliabilityContractAttribute System.Attribute
+[System.Runtime.ExceptionServices]
+cExceptionDispatchInfo
+cExceptionHandling
+cFirstChanceExceptionEventArgs System.EventArgs
+cHandleProcessCorruptedStateExceptionsAttribute System.Attribute
+[System.Runtime.InteropServices]
+cAllowReversePInvokeCallsAttribute System.Attribute
+e4Architecture
+sArrayWithOffset
+cAutomationProxyAttribute System.Attribute
+cBStrWrapper
+cBestFitMappingAttribute System.Attribute
+sCLong
+cCOMException System.Runtime.InteropServices.ExternalException
+sCULong
+e4CallingConvention
+e4CharSet
+cClassInterfaceAttribute System.Attribute
+e4ClassInterfaceType
+cCoClassAttribute System.Attribute
+cCollectionsMarshal
+cComAliasNameAttribute System.Attribute
+cComAwareEventInfo System.Reflection.EventInfo
+cComCompatibleVersionAttribute System.Attribute
+cComConversionLossAttribute System.Attribute
+cComDefaultInterfaceAttribute System.Attribute
+cComEventInterfaceAttribute System.Attribute
+cComEventsHelper
+cComImportAttribute System.Attribute
+e4ComInterfaceType
+e4ComMemberType
+cComRegisterFunctionAttribute System.Attribute
+cComSourceInterfacesAttribute System.Attribute
+cComUnregisterFunctionAttribute System.Attribute
+cComVisibleAttribute System.Attribute
+cComWrappers
+sComWrappers+ComInterfaceDispatch
+sComWrappers+ComInterfaceEntry
+e4CreateComInterfaceFlags
+e4CreateObjectFlags
+e4CreatedWrapperFlags
+cCriticalHandle System.Runtime.ConstrainedExecution.CriticalFinalizerObject
+cCurrencyWrapper
+e4CustomQueryInterfaceMode
+e4CustomQueryInterfaceResult
+cDefaultCharSetAttribute System.Attribute
+cDefaultDllImportSearchPathsAttribute System.Attribute
+cDefaultParameterValueAttribute System.Attribute
+cDispIdAttribute System.Attribute
+cDispatchWrapper
+cDllImportAttribute System.Attribute
+dDllImportResolver System.IntPtr;System.String;System.Reflection.Assembly;System.Nullable`1[System.Runtime.InteropServices.DllImportSearchPath]
+e4DllImportSearchPath
+cDynamicInterfaceCastableImplementationAttribute System.Attribute
+cErrorWrapper
+cExternalException System.SystemException
+cFieldOffsetAttribute System.Attribute
+sGCHandle
+cGCHandleExtensions
+e4GCHandleType
+sGCHandle`1
+cGuidAttribute System.Attribute
+cHandleCollector
+sHandleRef
+iICustomAdapter
+iICustomFactory
+iICustomMarshaler
+iICustomQueryInterface
+iIDynamicInterfaceCastable
+cImmutableCollectionsMarshal
+cImportedFromTypeLibAttribute System.Attribute
+cInAttribute System.Attribute
+cInterfaceTypeAttribute System.Attribute
+cInvalidComObjectException System.SystemException
+cInvalidOleVariantTypeException System.SystemException
+cJsonMarshal
+cLCIDConversionAttribute System.Attribute
+e4LayoutKind
+cLibraryImportAttribute System.Attribute
+cManagedToNativeComInteropStubAttribute System.Attribute
+cMarshal
+cMarshalAsAttribute System.Attribute
+cMarshalDirectiveException System.SystemException
+cMemoryMarshal
+sNFloat
+cNativeLibrary
+cNativeMemory
+sOSPlatform
+cOptionalAttribute System.Attribute
+cOutAttribute System.Attribute
+sPinnedGCHandle`1
+e4PosixSignal
+cPosixSignalContext
+cPosixSignalRegistration
+cPreserveSigAttribute System.Attribute
+cPrimaryInteropAssemblyAttribute System.Attribute
+cProgIdAttribute System.Attribute
+cRuntimeEnvironment
+cRuntimeInformation
+cSEHException System.Runtime.InteropServices.ExternalException
+cSafeArrayRankMismatchException System.SystemException
+cSafeArrayTypeMismatchException System.SystemException
+cSafeBuffer Microsoft.Win32.SafeHandles.SafeHandleZeroOrMinusOneIsInvalid
+cSafeHandle System.Runtime.ConstrainedExecution.CriticalFinalizerObject
+cSequenceMarshal
+cStandardOleMarshalObject System.MarshalByRefObject
+e4StringMarshalling
+cStructLayoutAttribute System.Attribute
+cSuppressGCTransitionAttribute System.Attribute
+cTypeIdentifierAttribute System.Attribute
+cTypeLibFuncAttribute System.Attribute
+e4TypeLibFuncFlags
+cTypeLibImportClassAttribute System.Attribute
+cTypeLibTypeAttribute System.Attribute
+e4TypeLibTypeFlags
+cTypeLibVarAttribute System.Attribute
+e4TypeLibVarFlags
+cTypeLibVersionAttribute System.Attribute
+cTypeMapAssemblyTargetAttribute`1 System.Attribute
+cTypeMapAssociationAttribute`1 System.Attribute
+cTypeMapAttribute`1 System.Attribute
+cTypeMapping
+cUnknownWrapper
+cUnmanagedCallConvAttribute System.Attribute
+cUnmanagedCallersOnlyAttribute System.Attribute
+cUnmanagedFunctionPointerAttribute System.Attribute
+e4UnmanagedType
+e4VarEnum
+cVariantWrapper
+cWasmImportLinkageAttribute System.Attribute
+sWeakGCHandle`1
+[System.Runtime.InteropServices.ComTypes]
+e4ADVF
+sBINDPTR
+sBIND_OPTS
+e4CALLCONV
+sCONNECTDATA
+e4DATADIR
+e4DESCKIND
+sDISPPARAMS
+e4DVASPECT
+sELEMDESC
+sELEMDESC+DESCUNION
+sEXCEPINFO
+sFILETIME
+sFORMATETC
+sFUNCDESC
+e2FUNCFLAGS
+e4FUNCKIND
+iIAdviseSink
+iIBindCtx
+iIConnectionPoint
+iIConnectionPointContainer
+sIDLDESC
+e2IDLFLAG
+iIDataObject
+iIEnumConnectionPoints
+iIEnumConnections
+iIEnumFORMATETC
+iIEnumMoniker
+iIEnumSTATDATA
+iIEnumString
+iIEnumVARIANT
+e4IMPLTYPEFLAGS
+iIMoniker
+e4INVOKEKIND
+iIPersistFile
+iIRunningObjectTable
+iIStream
+iITypeComp
+iITypeInfo
+iITypeInfo2
+iITypeLib
+iITypeLib2
+e2LIBFLAGS
+sPARAMDESC
+e2PARAMFLAG
+sSTATDATA
+sSTATSTG
+sSTGMEDIUM
+e4SYSKIND
+e4TYMED
+sTYPEATTR
+sTYPEDESC
+e2TYPEFLAGS
+e4TYPEKIND
+sTYPELIBATTR
+sVARDESC
+sVARDESC+DESCUNION
+e2VARFLAGS
+e4VARKIND
+[System.Runtime.InteropServices.Java]
+sComponentCrossReference
+cJavaMarshal
+sMarkCrossReferencesArgs
+sStronglyConnectedComponent
+[System.Runtime.InteropServices.JavaScript]
+cJSException System.Exception
+cJSExportAttribute System.Attribute
+cJSFunctionBinding
+cJSHost
+cJSImportAttribute System.Attribute
+cJSMarshalAsAttribute`1 System.Attribute
+sJSMarshalerArgument
+dJSMarshalerArgument+ArgumentToJSCallback`1 System.Void;System.Runtime.InteropServices.JavaScript.JSMarshalerArgument&;!0
+dJSMarshalerArgument+ArgumentToManagedCallback`1 System.Void;System.Runtime.InteropServices.JavaScript.JSMarshalerArgument&;!0&
+cJSMarshalerType
+cJSObject
+cJSType
+cJSType+Any System.Runtime.InteropServices.JavaScript.JSType
+cJSType+Array`1 System.Runtime.InteropServices.JavaScript.JSType
+cJSType+BigInt System.Runtime.InteropServices.JavaScript.JSType
+cJSType+Boolean System.Runtime.InteropServices.JavaScript.JSType
+cJSType+Date System.Runtime.InteropServices.JavaScript.JSType
+cJSType+Discard System.Runtime.InteropServices.JavaScript.JSType
+cJSType+Error System.Runtime.InteropServices.JavaScript.JSType
+cJSType+Function System.Runtime.InteropServices.JavaScript.JSType
+cJSType+Function`1 System.Runtime.InteropServices.JavaScript.JSType
+cJSType+Function`2 System.Runtime.InteropServices.JavaScript.JSType
+cJSType+Function`3 System.Runtime.InteropServices.JavaScript.JSType
+cJSType+Function`4 System.Runtime.InteropServices.JavaScript.JSType
+cJSType+MemoryView System.Runtime.InteropServices.JavaScript.JSType
+cJSType+Number System.Runtime.InteropServices.JavaScript.JSType
+cJSType+Object System.Runtime.InteropServices.JavaScript.JSType
+cJSType+Promise`1 System.Runtime.InteropServices.JavaScript.JSType
+cJSType+String System.Runtime.InteropServices.JavaScript.JSType
+cJSType+Void System.Runtime.InteropServices.JavaScript.JSType
+[System.Runtime.InteropServices.Marshalling]
+cAnsiStringMarshaller
+rAnsiStringMarshaller+ManagedToUnmanagedIn
+cArrayMarshaller`2
+rArrayMarshaller`2+ManagedToUnmanagedIn
+cBStrStringMarshaller
+rBStrStringMarshaller+ManagedToUnmanagedIn
+cComExposedClassAttribute`1 System.Attribute
+cComInterfaceMarshaller`1
+e4ComInterfaceOptions
+cComObject
+sComVariant
+cComVariantMarshaller
+sComVariantMarshaller+RefPropagate
+cContiguousCollectionMarshallerAttribute System.Attribute
+cCustomMarshallerAttribute System.Attribute
+sCustomMarshallerAttribute+GenericPlaceholder
+cExceptionAsDefaultMarshaller`1
+cExceptionAsHResultMarshaller`1
+cExceptionAsNaNMarshaller`1
+cExceptionAsVoidMarshaller
+cGeneratedComClassAttribute System.Attribute
+cGeneratedComInterfaceAttribute System.Attribute
+iIComExposedClass
+iIComExposedDetails
+iIIUnknownCacheStrategy
+sIIUnknownCacheStrategy+TableInfo
+iIIUnknownDerivedDetails
+iIIUnknownInterfaceDetailsStrategy
+iIIUnknownInterfaceType
+iIIUnknownStrategy
+cIUnknownDerivedAttribute`2 System.Attribute
+iIUnmanagedVirtualMethodTableProvider
+e4MarshalMode
+cMarshalUsingAttribute System.Attribute
+cNativeMarshallingAttribute System.Attribute
+cPointerArrayMarshaller`2
+rPointerArrayMarshaller`2+ManagedToUnmanagedIn
+cReadOnlySpanMarshaller`2
+rReadOnlySpanMarshaller`2+ManagedToUnmanagedIn
+sReadOnlySpanMarshaller`2+ManagedToUnmanagedOut
+cReadOnlySpanMarshaller`2+UnmanagedToManagedOut
+cSafeHandleMarshaller`1
+sSafeHandleMarshaller`1+ManagedToUnmanagedIn
+sSafeHandleMarshaller`1+ManagedToUnmanagedOut
+sSafeHandleMarshaller`1+ManagedToUnmanagedRef
+cSpanMarshaller`2
+rSpanMarshaller`2+ManagedToUnmanagedIn
+cStrategyBasedComWrappers System.Runtime.InteropServices.ComWrappers
+cUniqueComInterfaceMarshaller`1
+cUtf16StringMarshaller
+cUtf8StringMarshaller
+rUtf8StringMarshaller+ManagedToUnmanagedIn
+sVirtualMethodTableInfo
+[System.Runtime.InteropServices.ObjectiveC]
+cObjectiveCMarshal
+e4ObjectiveCMarshal+MessageSendFunction
+dObjectiveCMarshal+UnhandledExceptionPropagationHandler System.Void*;System.Exception;System.RuntimeMethodHandle;System.IntPtr&
+cObjectiveCTrackedTypeAttribute System.Attribute
+[System.Runtime.InteropServices.Swift]
+sSwiftError
+sSwiftIndirectResult
+sSwiftSelf
+sSwiftSelf`1
+[System.Runtime.Intrinsics]
+cVector128
+sVector128`1
+cVector256
+sVector256`1
+cVector512
+sVector512`1
+cVector64
+sVector64`1
+[System.Runtime.Intrinsics.Arm]
+cAdvSimd System.Runtime.Intrinsics.Arm.ArmBase
+cAdvSimd+Arm64 System.Runtime.Intrinsics.Arm.ArmBase+Arm64
+cAes System.Runtime.Intrinsics.Arm.ArmBase
+cAes+Arm64 System.Runtime.Intrinsics.Arm.ArmBase+Arm64
+cArmBase
+cArmBase+Arm64
+cCrc32 System.Runtime.Intrinsics.Arm.ArmBase
+cCrc32+Arm64 System.Runtime.Intrinsics.Arm.ArmBase+Arm64
+cDp System.Runtime.Intrinsics.Arm.AdvSimd
+cDp+Arm64 System.Runtime.Intrinsics.Arm.AdvSimd+Arm64
+cRdm System.Runtime.Intrinsics.Arm.AdvSimd
+cRdm+Arm64 System.Runtime.Intrinsics.Arm.AdvSimd+Arm64
+cSha1 System.Runtime.Intrinsics.Arm.ArmBase
+cSha1+Arm64 System.Runtime.Intrinsics.Arm.ArmBase+Arm64
+cSha256 System.Runtime.Intrinsics.Arm.ArmBase
+cSha256+Arm64 System.Runtime.Intrinsics.Arm.ArmBase+Arm64
+cSve System.Runtime.Intrinsics.Arm.AdvSimd
+cSve+Arm64 System.Runtime.Intrinsics.Arm.AdvSimd+Arm64
+cSve2 System.Runtime.Intrinsics.Arm.Sve
+cSve2+Arm64 System.Runtime.Intrinsics.Arm.Sve+Arm64
+e1SveMaskPattern
+e1SvePrefetchType
+[System.Runtime.Intrinsics.Wasm]
+cPackedSimd
+[System.Runtime.Intrinsics.X86]
+cAes System.Runtime.Intrinsics.X86.Sse2
+cAes+X64 System.Runtime.Intrinsics.X86.Sse2+X64
+cAvx System.Runtime.Intrinsics.X86.Sse42
+cAvx+X64 System.Runtime.Intrinsics.X86.Sse42+X64
+cAvx10v1 System.Runtime.Intrinsics.X86.Avx2
+cAvx10v1+V512 System.Runtime.Intrinsics.X86.Avx512BW
+cAvx10v1+V512+X64 System.Runtime.Intrinsics.X86.Avx512BW+X64
+cAvx10v1+X64 System.Runtime.Intrinsics.X86.Avx2+X64
+cAvx10v2 System.Runtime.Intrinsics.X86.Avx10v1
+cAvx10v2+V512 System.Runtime.Intrinsics.X86.Avx10v1+V512
+cAvx10v2+V512+X64 System.Runtime.Intrinsics.X86.Avx10v1+V512+X64
+cAvx10v2+X64 System.Runtime.Intrinsics.X86.Avx10v1+X64
+cAvx2 System.Runtime.Intrinsics.X86.Avx
+cAvx2+X64 System.Runtime.Intrinsics.X86.Avx+X64
+cAvx512BW System.Runtime.Intrinsics.X86.Avx512F
+cAvx512BW+VL System.Runtime.Intrinsics.X86.Avx512F+VL
+cAvx512BW+X64 System.Runtime.Intrinsics.X86.Avx512F+X64
+cAvx512CD System.Runtime.Intrinsics.X86.Avx512F
+cAvx512CD+VL System.Runtime.Intrinsics.X86.Avx512F+VL
+cAvx512CD+X64 System.Runtime.Intrinsics.X86.Avx512F+X64
+cAvx512DQ System.Runtime.Intrinsics.X86.Avx512F
+cAvx512DQ+VL System.Runtime.Intrinsics.X86.Avx512F+VL
+cAvx512DQ+X64 System.Runtime.Intrinsics.X86.Avx512F+X64
+cAvx512F System.Runtime.Intrinsics.X86.Avx2
+cAvx512F+VL
+cAvx512F+X64 System.Runtime.Intrinsics.X86.Avx2+X64
+cAvx512Vbmi System.Runtime.Intrinsics.X86.Avx512BW
+cAvx512Vbmi+VL System.Runtime.Intrinsics.X86.Avx512BW+VL
+cAvx512Vbmi+X64 System.Runtime.Intrinsics.X86.Avx512BW+X64
+cAvx512Vbmi2 System.Runtime.Intrinsics.X86.Avx512Vbmi
+cAvx512Vbmi2+VL System.Runtime.Intrinsics.X86.Avx512Vbmi+VL
+cAvx512Vbmi2+X64 System.Runtime.Intrinsics.X86.Avx512Vbmi+X64
+cAvxVnni System.Runtime.Intrinsics.X86.Avx2
+cAvxVnni+X64 System.Runtime.Intrinsics.X86.Avx2+X64
+cAvxVnniInt16 System.Runtime.Intrinsics.X86.Avx2
+cAvxVnniInt16+V512
+cAvxVnniInt16+X64 System.Runtime.Intrinsics.X86.Avx2+X64
+cAvxVnniInt8 System.Runtime.Intrinsics.X86.Avx2
+cAvxVnniInt8+V512
+cAvxVnniInt8+X64 System.Runtime.Intrinsics.X86.Avx2+X64
+cBmi1 System.Runtime.Intrinsics.X86.X86Base
+cBmi1+X64 System.Runtime.Intrinsics.X86.X86Base+X64
+cBmi2 System.Runtime.Intrinsics.X86.X86Base
+cBmi2+X64 System.Runtime.Intrinsics.X86.X86Base+X64
+e1FloatComparisonMode
+e1FloatRoundingMode
+cFma System.Runtime.Intrinsics.X86.Avx
+cFma+X64 System.Runtime.Intrinsics.X86.Avx+X64
+cGfni System.Runtime.Intrinsics.X86.Sse41
+cGfni+V256
+cGfni+V512
+cGfni+X64 System.Runtime.Intrinsics.X86.Sse41+X64
+cLzcnt System.Runtime.Intrinsics.X86.X86Base
+cLzcnt+X64 System.Runtime.Intrinsics.X86.X86Base+X64
+cPclmulqdq System.Runtime.Intrinsics.X86.Sse2
+cPclmulqdq+V256
+cPclmulqdq+V512
+cPclmulqdq+X64 System.Runtime.Intrinsics.X86.Sse2+X64
+cPopcnt System.Runtime.Intrinsics.X86.Sse42
+cPopcnt+X64 System.Runtime.Intrinsics.X86.Sse42+X64
+cSse System.Runtime.Intrinsics.X86.X86Base
+cSse+X64 System.Runtime.Intrinsics.X86.X86Base+X64
+cSse2 System.Runtime.Intrinsics.X86.Sse
+cSse2+X64 System.Runtime.Intrinsics.X86.Sse+X64
+cSse3 System.Runtime.Intrinsics.X86.Sse2
+cSse3+X64 System.Runtime.Intrinsics.X86.Sse2+X64
+cSse41 System.Runtime.Intrinsics.X86.Ssse3
+cSse41+X64 System.Runtime.Intrinsics.X86.Ssse3+X64
+cSse42 System.Runtime.Intrinsics.X86.Sse41
+cSse42+X64 System.Runtime.Intrinsics.X86.Sse41+X64
+cSsse3 System.Runtime.Intrinsics.X86.Sse3
+cSsse3+X64 System.Runtime.Intrinsics.X86.Sse3+X64
+cX86Base
+cX86Base+X64
+cX86Serialize System.Runtime.Intrinsics.X86.X86Base
+cX86Serialize+X64 System.Runtime.Intrinsics.X86.X86Base+X64
+[System.Runtime.Loader]
+cAssemblyDependencyResolver
+cAssemblyLoadContext
+sAssemblyLoadContext+ContextualReflectionScope
+[System.Runtime.Remoting]
+cObjectHandle System.MarshalByRefObject
+[System.Runtime.Serialization]
+cCollectionDataContractAttribute System.Attribute
+cContractNamespaceAttribute System.Attribute
+cDataContractAttribute System.Attribute
+cDataContractResolver
+cDataContractSerializer System.Runtime.Serialization.XmlObjectSerializer
+cDataContractSerializerExtensions
+cDataContractSerializerSettings
+cDataMemberAttribute System.Attribute
+cDateTimeFormat
+e4EmitTypeInformation
+cEnumMemberAttribute System.Attribute
+cExportOptions
+cExtensionDataObject
+cFormatter
+cFormatterConverter
+cFormatterServices
+iIDeserializationCallback
+iIExtensibleDataObject
+iIFormatter
+iIFormatterConverter
+iIObjectReference
+iISafeSerializationData
+iISerializable
+iISerializationSurrogate
+iISerializationSurrogateProvider
+iISerializationSurrogateProvider2
+iISurrogateSelector
+cIgnoreDataMemberAttribute System.Attribute
+cInvalidDataContractException System.Exception
+cKnownTypeAttribute System.Attribute
+cObjectIDGenerator
+cObjectManager
+cOnDeserializedAttribute System.Attribute
+cOnDeserializingAttribute System.Attribute
+cOnSerializedAttribute System.Attribute
+cOnSerializingAttribute System.Attribute
+cOptionalFieldAttribute System.Attribute
+cSafeSerializationEventArgs System.EventArgs
+cSerializationBinder
+sSerializationEntry
+cSerializationException System.SystemException
+cSerializationInfo
+cSerializationInfoEnumerator
+cSerializationObjectManager
+sStreamingContext
+e4StreamingContextStates
+cSurrogateSelector
+cXPathQueryGenerator
+cXmlObjectSerializer
+cXmlSerializableServices
+cXsdDataContractExporter
+[System.Runtime.Serialization.DataContracts]
+cDataContract
+cDataContractSet
+cDataMember
+cXmlDataContract System.Runtime.Serialization.DataContracts.DataContract
+[System.Runtime.Serialization.Formatters]
+e4FormatterAssemblyStyle
+e4FormatterTypeStyle
+iIFieldInfo
+e4TypeFilterLevel
+[System.Runtime.Serialization.Formatters.Binary]
+cBinaryFormatter
+[System.Runtime.Serialization.Json]
+cDataContractJsonSerializer System.Runtime.Serialization.XmlObjectSerializer
+cDataContractJsonSerializerSettings
+iIXmlJsonReaderInitializer
+iIXmlJsonWriterInitializer
+cJsonReaderWriterFactory
+[System.Runtime.Versioning]
+cComponentGuaranteesAttribute System.Attribute
+e4ComponentGuaranteesOptions
+cFrameworkName
+cOSPlatformAttribute System.Attribute
+cObsoletedOSPlatformAttribute System.Runtime.Versioning.OSPlatformAttribute
+cRequiresPreviewFeaturesAttribute System.Attribute
+cResourceConsumptionAttribute System.Attribute
+cResourceExposureAttribute System.Attribute
+e4ResourceScope
+cSupportedOSPlatformAttribute System.Runtime.Versioning.OSPlatformAttribute
+cSupportedOSPlatformGuardAttribute System.Runtime.Versioning.OSPlatformAttribute
+cTargetFrameworkAttribute System.Attribute
+cTargetPlatformAttribute System.Runtime.Versioning.OSPlatformAttribute
+cUnsupportedOSPlatformAttribute System.Runtime.Versioning.OSPlatformAttribute
+cUnsupportedOSPlatformGuardAttribute System.Runtime.Versioning.OSPlatformAttribute
+cVersioningHelper
+[System.Security]
+cAllowPartiallyTrustedCallersAttribute System.Attribute
+iIPermission
+iISecurityEncodable
+iIStackWalk
+e4PartialTrustVisibilityLevel
+cPermissionSet
+cSecureString
+cSecureStringMarshal
+cSecurityCriticalAttribute System.Attribute
+e4SecurityCriticalScope
+cSecurityElement
+cSecurityException System.SystemException
+e1SecurityRuleSet
+cSecurityRulesAttribute System.Attribute
+cSecuritySafeCriticalAttribute System.Attribute
+cSecurityTransparentAttribute System.Attribute
+cSecurityTreatAsSafeAttribute System.Attribute
+cSuppressUnmanagedCodeSecurityAttribute System.Attribute
+cUnverifiableCodeAttribute System.Attribute
+cVerificationException System.SystemException
+[System.Security.AccessControl]
+e4AccessControlActions
+e4AccessControlModification
+e4AccessControlSections
+e4AccessControlType
+cAccessRule System.Security.AccessControl.AuthorizationRule
+cAccessRule`1 System.Security.AccessControl.AccessRule
+cAceEnumerator
+e1AceFlags
+e4AceQualifier
+e1AceType
+e4AuditFlags
+cAuditRule System.Security.AccessControl.AuthorizationRule
+cAuditRule`1 System.Security.AccessControl.AuditRule
+cAuthorizationRule
+cAuthorizationRuleCollection System.Collections.ReadOnlyCollectionBase
+cCommonAce System.Security.AccessControl.QualifiedAce
+cCommonAcl System.Security.AccessControl.GenericAcl
+cCommonObjectSecurity System.Security.AccessControl.ObjectSecurity
+cCommonSecurityDescriptor System.Security.AccessControl.GenericSecurityDescriptor
+cCompoundAce System.Security.AccessControl.KnownAce
+e4CompoundAceType
+e4ControlFlags
+cCustomAce System.Security.AccessControl.GenericAce
+cDirectoryObjectSecurity System.Security.AccessControl.ObjectSecurity
+cDirectorySecurity System.Security.AccessControl.FileSystemSecurity
+cDiscretionaryAcl System.Security.AccessControl.CommonAcl
+cEventWaitHandleAccessRule System.Security.AccessControl.AccessRule
+cEventWaitHandleAuditRule System.Security.AccessControl.AuditRule
+e4EventWaitHandleRights
+cEventWaitHandleSecurity System.Security.AccessControl.NativeObjectSecurity
+cFileSecurity System.Security.AccessControl.FileSystemSecurity
+cFileSystemAccessRule System.Security.AccessControl.AccessRule
+cFileSystemAuditRule System.Security.AccessControl.AuditRule
+e4FileSystemRights
+cFileSystemSecurity System.Security.AccessControl.NativeObjectSecurity
+cGenericAce
+cGenericAcl
+cGenericSecurityDescriptor
+e4InheritanceFlags
+cKnownAce System.Security.AccessControl.GenericAce
+cMutexAccessRule System.Security.AccessControl.AccessRule
+cMutexAuditRule System.Security.AccessControl.AuditRule
+e4MutexRights
+cMutexSecurity System.Security.AccessControl.NativeObjectSecurity
+cNativeObjectSecurity System.Security.AccessControl.CommonObjectSecurity
+dNativeObjectSecurity+ExceptionFromErrorCode System.Exception;System.Int32;System.String;System.Runtime.InteropServices.SafeHandle;System.Object
+cObjectAccessRule System.Security.AccessControl.AccessRule
+cObjectAce System.Security.AccessControl.QualifiedAce
+e4ObjectAceFlags
+cObjectAuditRule System.Security.AccessControl.AuditRule
+cObjectSecurity
+cObjectSecurity`1 System.Security.AccessControl.NativeObjectSecurity
+cPrivilegeNotHeldException System.UnauthorizedAccessException
+e4PropagationFlags
+cQualifiedAce System.Security.AccessControl.KnownAce
+cRawAcl System.Security.AccessControl.GenericAcl
+cRawSecurityDescriptor System.Security.AccessControl.GenericSecurityDescriptor
+cRegistryAccessRule System.Security.AccessControl.AccessRule
+cRegistryAuditRule System.Security.AccessControl.AuditRule
+e4RegistryRights
+cRegistrySecurity System.Security.AccessControl.NativeObjectSecurity
+e4ResourceType
+e4SecurityInfos
+cSemaphoreAccessRule System.Security.AccessControl.AccessRule
+cSemaphoreAuditRule System.Security.AccessControl.AuditRule
+e4SemaphoreRights
+cSemaphoreSecurity System.Security.AccessControl.NativeObjectSecurity
+cSystemAcl System.Security.AccessControl.CommonAcl
+[System.Security.Authentication]
+cAuthenticationException System.SystemException
+e4CipherAlgorithmType
+e4ExchangeAlgorithmType
+e4HashAlgorithmType
+cInvalidCredentialException System.Security.Authentication.AuthenticationException
+e4SslProtocols
+[System.Security.Authentication.ExtendedProtection]
+cChannelBinding Microsoft.Win32.SafeHandles.SafeHandleZeroOrMinusOneIsInvalid
+e4ChannelBindingKind
+cExtendedProtectionPolicy
+cExtendedProtectionPolicyTypeConverter System.ComponentModel.TypeConverter
+e4PolicyEnforcement
+e4ProtectionScenario
+cServiceNameCollection System.Collections.ReadOnlyCollectionBase
+[System.Security.Claims]
+cClaim
+cClaimTypes
+cClaimValueTypes
+cClaimsIdentity
+cClaimsPrincipal
+[System.Security.Cryptography]
+cAes System.Security.Cryptography.SymmetricAlgorithm
+cAesCcm
+cAesCng System.Security.Cryptography.Aes
+cAesCryptoServiceProvider System.Security.Cryptography.Aes
+cAesGcm
+cAesManaged System.Security.Cryptography.Aes
+cAsnEncodedData
+cAsnEncodedDataCollection
+cAsnEncodedDataEnumerator
+cAsymmetricAlgorithm
+cAsymmetricKeyExchangeDeformatter
+cAsymmetricKeyExchangeFormatter
+cAsymmetricSignatureDeformatter
+cAsymmetricSignatureFormatter
+cAuthenticationTagMismatchException System.Security.Cryptography.CryptographicException
+cChaCha20Poly1305
+e4CipherMode
+cCngAlgorithm
+cCngAlgorithmGroup
+e4CngExportPolicies
+cCngKey
+cCngKeyBlobFormat
+e4CngKeyCreationOptions
+cCngKeyCreationParameters
+e4CngKeyHandleOpenOptions
+e4CngKeyOpenOptions
+e4CngKeyUsages
+sCngProperty
+cCngPropertyCollection System.Collections.ObjectModel.Collection`1
+e4CngPropertyOptions
+cCngProvider
+cCngUIPolicy
+e4CngUIProtectionLevels
+cCompositeMLDsa
+cCompositeMLDsaAlgorithm
+cCompositeMLDsaCng System.Security.Cryptography.CompositeMLDsa
+cCryptoConfig
+cCryptoStream System.IO.Stream
+e4CryptoStreamMode
+cCryptographicException System.SystemException
+cCryptographicOperations
+cCryptographicUnexpectedOperationException System.Security.Cryptography.CryptographicException
+cCspKeyContainerInfo
+cCspParameters
+e4CspProviderFlags
+cDES System.Security.Cryptography.SymmetricAlgorithm
+cDESCryptoServiceProvider System.Security.Cryptography.DES
+cDSA System.Security.Cryptography.AsymmetricAlgorithm
+cDSACng System.Security.Cryptography.DSA
+cDSACryptoServiceProvider System.Security.Cryptography.DSA
+cDSAOpenSsl System.Security.Cryptography.DSA
+sDSAParameters
+cDSASignatureDeformatter System.Security.Cryptography.AsymmetricSignatureDeformatter
+e4DSASignatureFormat
+cDSASignatureFormatter System.Security.Cryptography.AsymmetricSignatureFormatter
+cDeriveBytes
+cECAlgorithm System.Security.Cryptography.AsymmetricAlgorithm
+sECCurve
+e4ECCurve+ECCurveType
+cECCurve+NamedCurves
+cECDiffieHellman System.Security.Cryptography.ECAlgorithm
+cECDiffieHellmanCng System.Security.Cryptography.ECDiffieHellman
+cECDiffieHellmanCngPublicKey System.Security.Cryptography.ECDiffieHellmanPublicKey
+e4ECDiffieHellmanKeyDerivationFunction
+cECDiffieHellmanOpenSsl System.Security.Cryptography.ECDiffieHellman
+cECDiffieHellmanPublicKey
+cECDsa System.Security.Cryptography.ECAlgorithm
+cECDsaCng System.Security.Cryptography.ECDsa
+cECDsaOpenSsl System.Security.Cryptography.ECDsa
+e4ECKeyXmlFormat
+sECParameters
+sECPoint
+cFromBase64Transform
+e4FromBase64TransformMode
+cHKDF
+cHMAC System.Security.Cryptography.KeyedHashAlgorithm
+cHMACMD5 System.Security.Cryptography.HMAC
+cHMACSHA1 System.Security.Cryptography.HMAC
+cHMACSHA256 System.Security.Cryptography.HMAC
+cHMACSHA384 System.Security.Cryptography.HMAC
+cHMACSHA3_256 System.Security.Cryptography.HMAC
+cHMACSHA3_384 System.Security.Cryptography.HMAC
+cHMACSHA3_512 System.Security.Cryptography.HMAC
+cHMACSHA512 System.Security.Cryptography.HMAC
+cHashAlgorithm
+sHashAlgorithmName
+iICryptoTransform
+iICspAsymmetricAlgorithm
+cIncrementalHash
+e4KeyNumber
+cKeySizes
+cKeyedHashAlgorithm System.Security.Cryptography.HashAlgorithm
+cKmac128
+cKmac256
+cKmacXof128
+cKmacXof256
+cMD5 System.Security.Cryptography.HashAlgorithm
+cMD5CryptoServiceProvider System.Security.Cryptography.MD5
+cMLDsa
+cMLDsaAlgorithm
+cMLDsaCng System.Security.Cryptography.MLDsa
+cMLDsaOpenSsl System.Security.Cryptography.MLDsa
+cMLKem
+cMLKemAlgorithm
+cMLKemCng System.Security.Cryptography.MLKem
+cMLKemOpenSsl System.Security.Cryptography.MLKem
+cMaskGenerationMethod
+cOid
+cOidCollection
+cOidEnumerator
+e4OidGroup
+cPKCS1MaskGenerationMethod System.Security.Cryptography.MaskGenerationMethod
+e4PaddingMode
+cPasswordDeriveBytes System.Security.Cryptography.DeriveBytes
+e4PbeEncryptionAlgorithm
+cPbeParameters
+cPemEncoding
+sPemFields
+cRC2 System.Security.Cryptography.SymmetricAlgorithm
+cRC2CryptoServiceProvider System.Security.Cryptography.RC2
+cRNGCryptoServiceProvider System.Security.Cryptography.RandomNumberGenerator
+cRSA System.Security.Cryptography.AsymmetricAlgorithm
+cRSACng System.Security.Cryptography.RSA
+cRSACryptoServiceProvider System.Security.Cryptography.RSA
+cRSAEncryptionPadding
+e4RSAEncryptionPaddingMode
+cRSAOAEPKeyExchangeDeformatter System.Security.Cryptography.AsymmetricKeyExchangeDeformatter
+cRSAOAEPKeyExchangeFormatter System.Security.Cryptography.AsymmetricKeyExchangeFormatter
+cRSAOpenSsl System.Security.Cryptography.RSA
+cRSAPKCS1KeyExchangeDeformatter System.Security.Cryptography.AsymmetricKeyExchangeDeformatter
+cRSAPKCS1KeyExchangeFormatter System.Security.Cryptography.AsymmetricKeyExchangeFormatter
+cRSAPKCS1SignatureDeformatter System.Security.Cryptography.AsymmetricSignatureDeformatter
+cRSAPKCS1SignatureFormatter System.Security.Cryptography.AsymmetricSignatureFormatter
+sRSAParameters
+cRSASignaturePadding
+e4RSASignaturePaddingMode
+cRandomNumberGenerator
+cRfc2898DeriveBytes System.Security.Cryptography.DeriveBytes
+cRijndael System.Security.Cryptography.SymmetricAlgorithm
+cRijndaelManaged System.Security.Cryptography.Rijndael
+cSHA1 System.Security.Cryptography.HashAlgorithm
+cSHA1CryptoServiceProvider System.Security.Cryptography.SHA1
+cSHA1Managed System.Security.Cryptography.SHA1
+cSHA256 System.Security.Cryptography.HashAlgorithm
+cSHA256CryptoServiceProvider System.Security.Cryptography.SHA256
+cSHA256Managed System.Security.Cryptography.SHA256
+cSHA384 System.Security.Cryptography.HashAlgorithm
+cSHA384CryptoServiceProvider System.Security.Cryptography.SHA384
+cSHA384Managed System.Security.Cryptography.SHA384
+cSHA3_256 System.Security.Cryptography.HashAlgorithm
+cSHA3_384 System.Security.Cryptography.HashAlgorithm
+cSHA3_512 System.Security.Cryptography.HashAlgorithm
+cSHA512 System.Security.Cryptography.HashAlgorithm
+cSHA512CryptoServiceProvider System.Security.Cryptography.SHA512
+cSHA512Managed System.Security.Cryptography.SHA512
+cSP800108HmacCounterKdf
+cSafeEvpPKeyHandle System.Runtime.InteropServices.SafeHandle
+cShake128
+cShake256
+cSignatureDescription
+cSlhDsa
+cSlhDsaAlgorithm
+cSlhDsaCng System.Security.Cryptography.SlhDsa
+cSlhDsaOpenSsl System.Security.Cryptography.SlhDsa
+cSymmetricAlgorithm
+cToBase64Transform
+cTripleDES System.Security.Cryptography.SymmetricAlgorithm
+cTripleDESCng System.Security.Cryptography.TripleDES
+cTripleDESCryptoServiceProvider System.Security.Cryptography.TripleDES
+[System.Security.Cryptography.X509Certificates]
+cCertificateRequest
+e4CertificateRequestLoadOptions
+cCertificateRevocationListBuilder
+cDSACertificateExtensions
+cECDsaCertificateExtensions
+e4OpenFlags
+e4Pkcs12ExportPbeParameters
+cPkcs12LoadLimitExceededException System.Security.Cryptography.CryptographicException
+cPkcs12LoaderLimits
+cPublicKey
+cRSACertificateExtensions
+e4StoreLocation
+e4StoreName
+cSubjectAlternativeNameBuilder
+cX500DistinguishedName System.Security.Cryptography.AsnEncodedData
+cX500DistinguishedNameBuilder
+e4X500DistinguishedNameFlags
+cX500RelativeDistinguishedName
+cX509AuthorityInformationAccessExtension System.Security.Cryptography.X509Certificates.X509Extension
+cX509AuthorityKeyIdentifierExtension System.Security.Cryptography.X509Certificates.X509Extension
+cX509BasicConstraintsExtension System.Security.Cryptography.X509Certificates.X509Extension
+cX509Certificate
+cX509Certificate2 System.Security.Cryptography.X509Certificates.X509Certificate
+cX509Certificate2Collection System.Security.Cryptography.X509Certificates.X509CertificateCollection
+cX509Certificate2Enumerator
+cX509CertificateCollection System.Collections.CollectionBase
+cX509CertificateCollection+X509CertificateEnumerator
+cX509CertificateLoader
+cX509Chain
+cX509ChainElement
+cX509ChainElementCollection
+cX509ChainElementEnumerator
+cX509ChainPolicy
+sX509ChainStatus
+e4X509ChainStatusFlags
+e4X509ChainTrustMode
+e4X509ContentType
+cX509EnhancedKeyUsageExtension System.Security.Cryptography.X509Certificates.X509Extension
+cX509Extension System.Security.Cryptography.AsnEncodedData
+cX509ExtensionCollection
+cX509ExtensionEnumerator
+e4X509FindType
+e4X509IncludeOption
+e4X509KeyStorageFlags
+cX509KeyUsageExtension System.Security.Cryptography.X509Certificates.X509Extension
+e4X509KeyUsageFlags
+e4X509NameType
+e4X509RevocationFlag
+e4X509RevocationMode
+e4X509RevocationReason
+cX509SignatureGenerator
+cX509Store
+cX509SubjectAlternativeNameExtension System.Security.Cryptography.X509Certificates.X509Extension
+cX509SubjectKeyIdentifierExtension System.Security.Cryptography.X509Certificates.X509Extension
+e4X509SubjectKeyIdentifierHashAlgorithm
+e4X509VerificationFlags
+[System.Security.Permissions]
+cCodeAccessSecurityAttribute System.Security.Permissions.SecurityAttribute
+e4PermissionState
+e4SecurityAction
+cSecurityAttribute System.Attribute
+cSecurityPermissionAttribute System.Security.Permissions.CodeAccessSecurityAttribute
+e4SecurityPermissionFlag
+[System.Security.Policy]
+cEvidence
+cEvidenceBase
+[System.Security.Principal]
+cGenericIdentity System.Security.Claims.ClaimsIdentity
+cGenericPrincipal System.Security.Claims.ClaimsPrincipal
+iIIdentity
+iIPrincipal
+cIdentityNotMappedException System.SystemException
+cIdentityReference
+cIdentityReferenceCollection
+cNTAccount System.Security.Principal.IdentityReference
+e4PrincipalPolicy
+cSecurityIdentifier System.Security.Principal.IdentityReference
+e4TokenAccessLevels
+e4TokenImpersonationLevel
+e4WellKnownSidType
+e4WindowsAccountType
+e4WindowsBuiltInRole
+cWindowsIdentity System.Security.Claims.ClaimsIdentity
+cWindowsPrincipal System.Security.Claims.ClaimsPrincipal
+[System.Text]
+cASCIIEncoding System.Text.Encoding
+cAscii
+cCodePagesEncodingProvider System.Text.EncodingProvider
+cCompositeFormat
+cDecoder
+cDecoderExceptionFallback System.Text.DecoderFallback
+cDecoderExceptionFallbackBuffer System.Text.DecoderFallbackBuffer
+cDecoderFallback
+cDecoderFallbackBuffer
+cDecoderFallbackException System.ArgumentException
+cDecoderReplacementFallback System.Text.DecoderFallback
+cDecoderReplacementFallbackBuffer System.Text.DecoderFallbackBuffer
+cEncoder
+cEncoderExceptionFallback System.Text.EncoderFallback
+cEncoderExceptionFallbackBuffer System.Text.EncoderFallbackBuffer
+cEncoderFallback
+cEncoderFallbackBuffer
+cEncoderFallbackException System.ArgumentException
+cEncoderReplacementFallback System.Text.EncoderFallback
+cEncoderReplacementFallbackBuffer System.Text.EncoderFallbackBuffer
+cEncoding
+cEncodingExtensions
+cEncodingInfo
+cEncodingProvider
+e4NormalizationForm
+sRune
+rSpanLineEnumerator
+rSpanRuneEnumerator
+cStringBuilder
+sStringBuilder+AppendInterpolatedStringHandler
+sStringBuilder+ChunkEnumerator
+sStringRuneEnumerator
+cUTF32Encoding System.Text.Encoding
+cUTF7Encoding System.Text.Encoding
+cUTF8Encoding System.Text.Encoding
+cUnicodeEncoding System.Text.Encoding
+[System.Text.Encodings.Web]
+cHtmlEncoder System.Text.Encodings.Web.TextEncoder
+cJavaScriptEncoder System.Text.Encodings.Web.TextEncoder
+cTextEncoder
+cTextEncoderSettings
+cUrlEncoder System.Text.Encodings.Web.TextEncoder
+[System.Text.Json]
+e1JsonCommentHandling
+cJsonDocument
+sJsonDocumentOptions
+sJsonElement
+sJsonElement+ArrayEnumerator
+sJsonElement+ObjectEnumerator
+sJsonEncodedText
+cJsonException System.Exception
+cJsonNamingPolicy
+sJsonProperty
+sJsonReaderOptions
+sJsonReaderState
+cJsonSerializer
+e4JsonSerializerDefaults
+cJsonSerializerOptions
+e1JsonTokenType
+e1JsonValueKind
+sJsonWriterOptions
+rUtf8JsonReader
+cUtf8JsonWriter
+[System.Text.Json.Nodes]
+cJsonArray System.Text.Json.Nodes.JsonNode
+cJsonNode
+sJsonNodeOptions
+cJsonObject System.Text.Json.Nodes.JsonNode
+cJsonValue System.Text.Json.Nodes.JsonNode
+[System.Text.Json.Schema]
+cJsonSchemaExporter
+sJsonSchemaExporterContext
+cJsonSchemaExporterOptions
+[System.Text.Json.Serialization]
+iIJsonOnDeserialized
+iIJsonOnDeserializing
+iIJsonOnSerialized
+iIJsonOnSerializing
+cJsonAttribute System.Attribute
+cJsonConstructorAttribute System.Text.Json.Serialization.JsonAttribute
+cJsonConverter
+cJsonConverterAttribute System.Text.Json.Serialization.JsonAttribute
+cJsonConverterFactory System.Text.Json.Serialization.JsonConverter
+cJsonConverter`1 System.Text.Json.Serialization.JsonConverter
+cJsonDerivedTypeAttribute System.Text.Json.Serialization.JsonAttribute
+cJsonExtensionDataAttribute System.Text.Json.Serialization.JsonAttribute
+cJsonIgnoreAttribute System.Text.Json.Serialization.JsonAttribute
+e4JsonIgnoreCondition
+cJsonIncludeAttribute System.Text.Json.Serialization.JsonAttribute
+e4JsonKnownNamingPolicy
+e4JsonKnownReferenceHandler
+cJsonNumberEnumConverter`1 System.Text.Json.Serialization.JsonConverterFactory
+e4JsonNumberHandling
+cJsonNumberHandlingAttribute System.Text.Json.Serialization.JsonAttribute
+e4JsonObjectCreationHandling
+cJsonObjectCreationHandlingAttribute System.Text.Json.Serialization.JsonAttribute
+cJsonPolymorphicAttribute System.Text.Json.Serialization.JsonAttribute
+cJsonPropertyNameAttribute System.Text.Json.Serialization.JsonAttribute
+cJsonPropertyOrderAttribute System.Text.Json.Serialization.JsonAttribute
+cJsonRequiredAttribute System.Text.Json.Serialization.JsonAttribute
+cJsonSerializableAttribute System.Text.Json.Serialization.JsonAttribute
+cJsonSerializerContext
+e4JsonSourceGenerationMode
+cJsonSourceGenerationOptionsAttribute System.Text.Json.Serialization.JsonAttribute
+cJsonStringEnumConverter System.Text.Json.Serialization.JsonConverterFactory
+cJsonStringEnumConverter`1 System.Text.Json.Serialization.JsonConverterFactory
+cJsonStringEnumMemberNameAttribute System.Attribute
+e4JsonUnknownDerivedTypeHandling
+e4JsonUnknownTypeHandling
+e4JsonUnmappedMemberHandling
+cJsonUnmappedMemberHandlingAttribute System.Text.Json.Serialization.JsonAttribute
+cReferenceHandler
+cReferenceHandler`1 System.Text.Json.Serialization.ReferenceHandler
+cReferenceResolver
+[System.Text.Json.Serialization.Metadata]
+cDefaultJsonTypeInfoResolver
+iIJsonTypeInfoResolver
+cJsonCollectionInfoValues`1
+sJsonDerivedType
+cJsonMetadataServices
+cJsonObjectInfoValues`1
+cJsonParameterInfo
+cJsonParameterInfoValues
+cJsonPolymorphismOptions
+cJsonPropertyInfo
+cJsonPropertyInfoValues`1
+cJsonTypeInfo
+e4JsonTypeInfoKind
+cJsonTypeInfoResolver
+cJsonTypeInfo`1 System.Text.Json.Serialization.Metadata.JsonTypeInfo
+[System.Text.RegularExpressions]
+cCapture
+cCaptureCollection
+cGeneratedRegexAttribute System.Attribute
+cGroup System.Text.RegularExpressions.Capture
+cGroupCollection
+cMatch System.Text.RegularExpressions.Group
+cMatchCollection
+dMatchEvaluator System.String;System.Text.RegularExpressions.Match
+cRegex
+rRegex+ValueMatchEnumerator
+rRegex+ValueSplitEnumerator
+cRegexCompilationInfo
+cRegexMatchTimeoutException System.TimeoutException
+e4RegexOptions
+e4RegexParseError
+cRegexParseException System.ArgumentException
+cRegexRunner
+cRegexRunnerFactory
+rValueMatch
+[System.Text.Unicode]
+cUnicodeRange
+cUnicodeRanges
+cUtf8
+rUtf8+TryWriteInterpolatedStringHandler
+[System.Threading]
+cAbandonedMutexException System.SystemException
+e4ApartmentState
+sAsyncFlowControl
+sAsyncLocalValueChangedArgs`1
+cAsyncLocal`1
+cAutoResetEvent System.Threading.EventWaitHandle
+cBarrier
+cBarrierPostPhaseException System.Exception
+sCancellationToken
+sCancellationTokenRegistration
+cCancellationTokenSource
+cCompressedStack
+dContextCallback System.Void;System.Object
+cCountdownEvent
+e4EventResetMode
+cEventWaitHandle System.Threading.WaitHandle
+cEventWaitHandleAcl
+cExecutionContext
+cHostExecutionContext
+cHostExecutionContextManager
+dIOCompletionCallback System.Void;System.UInt32;System.UInt32;System.Threading.NativeOverlapped*
+iIThreadPoolWorkItem
+iITimer
+cInterlocked
+cLazyInitializer
+e4LazyThreadSafetyMode
+cLock
+rLock+Scope
+sLockCookie
+cLockRecursionException System.Exception
+e4LockRecursionPolicy
+cManualResetEvent System.Threading.EventWaitHandle
+cManualResetEventSlim
+cMonitor
+cMutex System.Threading.WaitHandle
+cMutexAcl
+sNamedWaitHandleOptions
+sNativeOverlapped
+cOverlapped
+dParameterizedThreadStart System.Void;System.Object
+cPeriodicTimer
+cPreAllocatedOverlapped
+cReaderWriterLock System.Runtime.ConstrainedExecution.CriticalFinalizerObject
+cReaderWriterLockSlim
+cRegisteredWaitHandle System.MarshalByRefObject
+cSemaphore System.Threading.WaitHandle
+cSemaphoreAcl
+cSemaphoreFullException System.SystemException
+cSemaphoreSlim
+dSendOrPostCallback System.Void;System.Object
+sSpinLock
+sSpinWait
+cSynchronizationContext
+cSynchronizationLockException System.SystemException
+cThread System.Runtime.ConstrainedExecution.CriticalFinalizerObject
+cThreadAbortException System.SystemException
+cThreadExceptionEventArgs System.EventArgs
+dThreadExceptionEventHandler System.Void;System.Object;System.Threading.ThreadExceptionEventArgs
+cThreadInterruptedException System.SystemException
+cThreadLocal`1
+cThreadPool
+cThreadPoolBoundHandle
+e4ThreadPriority
+dThreadStart System.Void
+cThreadStartException System.SystemException
+e4ThreadState
+cThreadStateException System.SystemException
+cThreadingAclExtensions
+cTimeout
+cTimer System.MarshalByRefObject
+dTimerCallback System.Void;System.Object
+cVolatile
+dWaitCallback System.Void;System.Object
+cWaitHandle System.MarshalByRefObject
+cWaitHandleCannotBeOpenedException System.ApplicationException
+cWaitHandleExtensions
+dWaitOrTimerCallback System.Void;System.Object;System.Boolean
+[System.Threading.Channels]
+e4BoundedChannelFullMode
+cBoundedChannelOptions System.Threading.Channels.ChannelOptions
+cChannel
+cChannelClosedException System.InvalidOperationException
+cChannelOptions
+cChannelReader`1
+cChannelWriter`1
+cChannel`1 System.Threading.Channels.Channel`2
+cChannel`2
+cUnboundedChannelOptions System.Threading.Channels.ChannelOptions
+cUnboundedPrioritizedChannelOptions`1 System.Threading.Channels.ChannelOptions
+[System.Threading.Tasks]
+cConcurrentExclusiveSchedulerPair
+e4ConfigureAwaitOptions
+cParallel
+sParallelLoopResult
+cParallelLoopState
+cParallelOptions
+cTask
+cTaskAsyncEnumerableExtensions
+cTaskCanceledException System.OperationCanceledException
+cTaskCompletionSource
+cTaskCompletionSource`1
+e4TaskContinuationOptions
+e4TaskCreationOptions
+cTaskExtensions
+cTaskFactory
+cTaskFactory`1
+cTaskScheduler
+cTaskSchedulerException System.Exception
+e4TaskStatus
+cTaskToAsyncResult
+cTask`1 System.Threading.Tasks.Task
+cUnobservedTaskExceptionEventArgs System.EventArgs
+sValueTask
+sValueTask`1
+[System.Threading.Tasks.Dataflow]
+cActionBlock`1
+cBatchBlock`1
+cBatchedJoinBlock`2
+cBatchedJoinBlock`3
+cBroadcastBlock`1
+cBufferBlock`1
+cDataflowBlock
+cDataflowBlockOptions
+cDataflowLinkOptions
+sDataflowMessageHeader
+e4DataflowMessageStatus
+cExecutionDataflowBlockOptions System.Threading.Tasks.Dataflow.DataflowBlockOptions
+cGroupingDataflowBlockOptions System.Threading.Tasks.Dataflow.DataflowBlockOptions
+iIDataflowBlock
+iIPropagatorBlock`2
+iIReceivableSourceBlock`1
+iISourceBlock`1
+iITargetBlock`1
+cJoinBlock`2
+cJoinBlock`3
+cTransformBlock`2
+cTransformManyBlock`2
+cWriteOnceBlock`1
+[System.Threading.Tasks.Sources]
+iIValueTaskSource
+iIValueTaskSource`1
+sManualResetValueTaskSourceCore`1
+e4ValueTaskSourceOnCompletedFlags
+e4ValueTaskSourceStatus
+[System.Timers]
+cElapsedEventArgs System.EventArgs
+dElapsedEventHandler System.Void;System.Object;System.Timers.ElapsedEventArgs
+cTimer System.ComponentModel.Component
+cTimersDescriptionAttribute System.ComponentModel.DescriptionAttribute
+[System.Transactions]
+cCommittableTransaction System.Transactions.Transaction
+e4DependentCloneOption
+cDependentTransaction System.Transactions.Transaction
+cEnlistment
+e4EnlistmentOptions
+e4EnterpriseServicesInteropOption
+dHostCurrentTransactionCallback System.Transactions.Transaction
+iIDtcTransaction
+iIEnlistmentNotification
+iIPromotableSinglePhaseNotification
+iISimpleTransactionSuperior
+iISinglePhaseNotification
+iITransactionPromoter
+e4IsolationLevel
+cPreparingEnlistment System.Transactions.Enlistment
+cSinglePhaseEnlistment System.Transactions.Enlistment
+cSubordinateTransaction System.Transactions.Transaction
+cTransaction
+cTransactionAbortedException System.Transactions.TransactionException
+dTransactionCompletedEventHandler System.Void;System.Object;System.Transactions.TransactionEventArgs
+cTransactionEventArgs System.EventArgs
+cTransactionException System.SystemException
+cTransactionInDoubtException System.Transactions.TransactionException
+cTransactionInformation
+cTransactionInterop
+cTransactionManager
+cTransactionManagerCommunicationException System.Transactions.TransactionException
+sTransactionOptions
+cTransactionPromotionException System.Transactions.TransactionException
+cTransactionScope
+e4TransactionScopeAsyncFlowOption
+e4TransactionScopeOption
+dTransactionStartedEventHandler System.Void;System.Object;System.Transactions.TransactionEventArgs
+e4TransactionStatus
+[System.Web]
+cHttpUtility
+iIHtmlString
+[System.Windows.Input]
+iICommand
+[System.Windows.Markup]
+cValueSerializerAttribute System.Attribute
+[System.Xml]
+e4ConformanceLevel
+e4DtdProcessing
+e4EntityHandling
+e4Formatting
+iIApplicationResourceStreamResolver
+iIFragmentCapableXmlDictionaryWriter
+iIHasXmlNode
+iIStreamProvider
+iIXmlBinaryReaderInitializer
+iIXmlBinaryWriterInitializer
+iIXmlDictionary
+iIXmlLineInfo
+iIXmlNamespaceResolver
+iIXmlTextReaderInitializer
+iIXmlTextWriterInitializer
+cNameTable System.Xml.XmlNameTable
+e4NamespaceHandling
+e4NewLineHandling
+dOnXmlDictionaryReaderClose System.Void;System.Xml.XmlDictionaryReader
+e4ReadState
+cUniqueId
+e4ValidationType
+e4WhitespaceHandling
+e4WriteState
+cXmlAttribute System.Xml.XmlNode
+cXmlAttributeCollection System.Xml.XmlNamedNodeMap
+cXmlBinaryReaderSession
+cXmlBinaryWriterSession
+cXmlCDataSection System.Xml.XmlCharacterData
+cXmlCharacterData System.Xml.XmlLinkedNode
+cXmlComment System.Xml.XmlCharacterData
+cXmlConvert
+cXmlDataDocument System.Xml.XmlDocument
+e4XmlDateTimeSerializationMode
+cXmlDeclaration System.Xml.XmlLinkedNode
+cXmlDictionary
+cXmlDictionaryReader System.Xml.XmlReader
+e4XmlDictionaryReaderQuotaTypes
+cXmlDictionaryReaderQuotas
+cXmlDictionaryString
+cXmlDictionaryWriter System.Xml.XmlWriter
+cXmlDocument System.Xml.XmlNode
+cXmlDocumentFragment System.Xml.XmlNode
+cXmlDocumentType System.Xml.XmlLinkedNode
+cXmlElement System.Xml.XmlLinkedNode
+cXmlEntity System.Xml.XmlNode
+cXmlEntityReference System.Xml.XmlLinkedNode
+cXmlException System.SystemException
+cXmlImplementation
+cXmlLinkedNode System.Xml.XmlNode
+cXmlNameTable
+cXmlNamedNodeMap
+cXmlNamespaceManager
+e4XmlNamespaceScope
+cXmlNode
+e4XmlNodeChangedAction
+cXmlNodeChangedEventArgs System.EventArgs
+dXmlNodeChangedEventHandler System.Void;System.Object;System.Xml.XmlNodeChangedEventArgs
+cXmlNodeList
+e4XmlNodeOrder
+cXmlNodeReader System.Xml.XmlReader
+e4XmlNodeType
+cXmlNotation System.Xml.XmlNode
+e4XmlOutputMethod
+cXmlParserContext
+cXmlProcessingInstruction System.Xml.XmlLinkedNode
+cXmlQualifiedName
+cXmlReader
+cXmlReaderSettings
+cXmlResolver
+cXmlSecureResolver System.Xml.XmlResolver
+cXmlSignificantWhitespace System.Xml.XmlCharacterData
+e4XmlSpace
+cXmlText System.Xml.XmlCharacterData
+cXmlTextReader System.Xml.XmlReader
+cXmlTextWriter System.Xml.XmlWriter
+e4XmlTokenizedType
+cXmlUrlResolver System.Xml.XmlResolver
+cXmlValidatingReader System.Xml.XmlReader
+cXmlWhitespace System.Xml.XmlCharacterData
+cXmlWriter
+cXmlWriterSettings
+[System.Xml.Linq]
+cExtensions
+e4LoadOptions
+e4ReaderOptions
+e4SaveOptions
+cXAttribute System.Xml.Linq.XObject
+cXCData System.Xml.Linq.XText
+cXComment System.Xml.Linq.XNode
+cXContainer System.Xml.Linq.XNode
+cXDeclaration
+cXDocument System.Xml.Linq.XContainer
+cXDocumentType System.Xml.Linq.XNode
+cXElement System.Xml.Linq.XContainer
+cXName
+cXNamespace
+cXNode System.Xml.Linq.XObject
+cXNodeDocumentOrderComparer
+cXNodeEqualityComparer
+cXObject
+e4XObjectChange
+cXObjectChangeEventArgs System.EventArgs
+cXProcessingInstruction System.Xml.Linq.XNode
+cXStreamingElement
+cXText System.Xml.Linq.XNode
+[System.Xml.Resolvers]
+e4XmlKnownDtds
+cXmlPreloadedResolver System.Xml.XmlResolver
+[System.Xml.Schema]
+cExtensions
+iIXmlSchemaInfo
+cValidationEventArgs System.EventArgs
+dValidationEventHandler System.Void;System.Object;System.Xml.Schema.ValidationEventArgs
+cXmlAtomicValue System.Xml.XPath.XPathItem
+cXmlSchema System.Xml.Schema.XmlSchemaObject
+cXmlSchemaAll System.Xml.Schema.XmlSchemaGroupBase
+cXmlSchemaAnnotated System.Xml.Schema.XmlSchemaObject
+cXmlSchemaAnnotation System.Xml.Schema.XmlSchemaObject
+cXmlSchemaAny System.Xml.Schema.XmlSchemaParticle
+cXmlSchemaAnyAttribute System.Xml.Schema.XmlSchemaAnnotated
+cXmlSchemaAppInfo System.Xml.Schema.XmlSchemaObject
+cXmlSchemaAttribute System.Xml.Schema.XmlSchemaAnnotated
+cXmlSchemaAttributeGroup System.Xml.Schema.XmlSchemaAnnotated
+cXmlSchemaAttributeGroupRef System.Xml.Schema.XmlSchemaAnnotated
+cXmlSchemaChoice System.Xml.Schema.XmlSchemaGroupBase
+cXmlSchemaCollection
+cXmlSchemaCollectionEnumerator
+cXmlSchemaCompilationSettings
+cXmlSchemaComplexContent System.Xml.Schema.XmlSchemaContentModel
+cXmlSchemaComplexContentExtension System.Xml.Schema.XmlSchemaContent
+cXmlSchemaComplexContentRestriction System.Xml.Schema.XmlSchemaContent
+cXmlSchemaComplexType System.Xml.Schema.XmlSchemaType
+cXmlSchemaContent System.Xml.Schema.XmlSchemaAnnotated
+cXmlSchemaContentModel System.Xml.Schema.XmlSchemaAnnotated
+e4XmlSchemaContentProcessing
+e4XmlSchemaContentType
+cXmlSchemaDatatype
+e4XmlSchemaDatatypeVariety
+e4XmlSchemaDerivationMethod
+cXmlSchemaDocumentation System.Xml.Schema.XmlSchemaObject
+cXmlSchemaElement System.Xml.Schema.XmlSchemaParticle
+cXmlSchemaEnumerationFacet System.Xml.Schema.XmlSchemaFacet
+cXmlSchemaException System.SystemException
+cXmlSchemaExternal System.Xml.Schema.XmlSchemaObject
+cXmlSchemaFacet System.Xml.Schema.XmlSchemaAnnotated
+e4XmlSchemaForm
+cXmlSchemaFractionDigitsFacet System.Xml.Schema.XmlSchemaNumericFacet
+cXmlSchemaGroup System.Xml.Schema.XmlSchemaAnnotated
+cXmlSchemaGroupBase System.Xml.Schema.XmlSchemaParticle
+cXmlSchemaGroupRef System.Xml.Schema.XmlSchemaParticle
+cXmlSchemaIdentityConstraint System.Xml.Schema.XmlSchemaAnnotated
+cXmlSchemaImport System.Xml.Schema.XmlSchemaExternal
+cXmlSchemaInclude System.Xml.Schema.XmlSchemaExternal
+cXmlSchemaInference
+e4XmlSchemaInference+InferenceOption
+cXmlSchemaInferenceException System.Xml.Schema.XmlSchemaException
+cXmlSchemaInfo
+cXmlSchemaKey System.Xml.Schema.XmlSchemaIdentityConstraint
+cXmlSchemaKeyref System.Xml.Schema.XmlSchemaIdentityConstraint
+cXmlSchemaLengthFacet System.Xml.Schema.XmlSchemaNumericFacet
+cXmlSchemaMaxExclusiveFacet System.Xml.Schema.XmlSchemaFacet
+cXmlSchemaMaxInclusiveFacet System.Xml.Schema.XmlSchemaFacet
+cXmlSchemaMaxLengthFacet System.Xml.Schema.XmlSchemaNumericFacet
+cXmlSchemaMinExclusiveFacet System.Xml.Schema.XmlSchemaFacet
+cXmlSchemaMinInclusiveFacet System.Xml.Schema.XmlSchemaFacet
+cXmlSchemaMinLengthFacet System.Xml.Schema.XmlSchemaNumericFacet
+cXmlSchemaNotation System.Xml.Schema.XmlSchemaAnnotated
+cXmlSchemaNumericFacet System.Xml.Schema.XmlSchemaFacet
+cXmlSchemaObject
+cXmlSchemaObjectCollection System.Collections.CollectionBase
+cXmlSchemaObjectEnumerator
+cXmlSchemaObjectTable
+cXmlSchemaParticle System.Xml.Schema.XmlSchemaAnnotated
+cXmlSchemaPatternFacet System.Xml.Schema.XmlSchemaFacet
+cXmlSchemaRedefine System.Xml.Schema.XmlSchemaExternal
+cXmlSchemaSequence System.Xml.Schema.XmlSchemaGroupBase
+cXmlSchemaSet
+cXmlSchemaSimpleContent System.Xml.Schema.XmlSchemaContentModel
+cXmlSchemaSimpleContentExtension System.Xml.Schema.XmlSchemaContent
+cXmlSchemaSimpleContentRestriction System.Xml.Schema.XmlSchemaContent
+cXmlSchemaSimpleType System.Xml.Schema.XmlSchemaType
+cXmlSchemaSimpleTypeContent System.Xml.Schema.XmlSchemaAnnotated
+cXmlSchemaSimpleTypeList System.Xml.Schema.XmlSchemaSimpleTypeContent
+cXmlSchemaSimpleTypeRestriction System.Xml.Schema.XmlSchemaSimpleTypeContent
+cXmlSchemaSimpleTypeUnion System.Xml.Schema.XmlSchemaSimpleTypeContent
+cXmlSchemaTotalDigitsFacet System.Xml.Schema.XmlSchemaNumericFacet
+cXmlSchemaType System.Xml.Schema.XmlSchemaAnnotated
+cXmlSchemaUnique System.Xml.Schema.XmlSchemaIdentityConstraint
+e4XmlSchemaUse
+cXmlSchemaValidationException System.Xml.Schema.XmlSchemaException
+e4XmlSchemaValidationFlags
+cXmlSchemaValidator
+e4XmlSchemaValidity
+cXmlSchemaWhiteSpaceFacet System.Xml.Schema.XmlSchemaFacet
+cXmlSchemaXPath System.Xml.Schema.XmlSchemaAnnotated
+e4XmlSeverityType
+e4XmlTypeCode
+dXmlValueGetter System.Object
+[System.Xml.Serialization]
+e4CodeGenerationOptions
+cCodeIdentifier
+cCodeIdentifiers
+iIXmlSerializable
+iIXmlTextParser
+cImportContext
+cSchemaImporter
+cSoapAttributeAttribute System.Attribute
+cSoapAttributeOverrides
+cSoapAttributes
+cSoapElementAttribute System.Attribute
+cSoapEnumAttribute System.Attribute
+cSoapIgnoreAttribute System.Attribute
+cSoapIncludeAttribute System.Attribute
+cSoapReflectionImporter
+cSoapSchemaMember
+cSoapTypeAttribute System.Attribute
+cUnreferencedObjectEventArgs System.EventArgs
+dUnreferencedObjectEventHandler System.Void;System.Object;System.Xml.Serialization.UnreferencedObjectEventArgs
+cXmlAnyAttributeAttribute System.Attribute
+cXmlAnyElementAttribute System.Attribute
+cXmlAnyElementAttributes System.Collections.CollectionBase
+cXmlArrayAttribute System.Attribute
+cXmlArrayItemAttribute System.Attribute
+cXmlArrayItemAttributes System.Collections.CollectionBase
+cXmlAttributeAttribute System.Attribute
+cXmlAttributeEventArgs System.EventArgs
+dXmlAttributeEventHandler System.Void;System.Object;System.Xml.Serialization.XmlAttributeEventArgs
+cXmlAttributeOverrides
+cXmlAttributes
+cXmlChoiceIdentifierAttribute System.Attribute
+sXmlDeserializationEvents
+cXmlElementAttribute System.Attribute
+cXmlElementAttributes System.Collections.CollectionBase
+cXmlElementEventArgs System.EventArgs
+dXmlElementEventHandler System.Void;System.Object;System.Xml.Serialization.XmlElementEventArgs
+cXmlEnumAttribute System.Attribute
+cXmlIgnoreAttribute System.Attribute
+cXmlIncludeAttribute System.Attribute
+cXmlMapping
+e4XmlMappingAccess
+cXmlMemberMapping
+cXmlMembersMapping System.Xml.Serialization.XmlMapping
+cXmlNamespaceDeclarationsAttribute System.Attribute
+cXmlNodeEventArgs System.EventArgs
+dXmlNodeEventHandler System.Void;System.Object;System.Xml.Serialization.XmlNodeEventArgs
+cXmlReflectionImporter
+cXmlReflectionMember
+cXmlRootAttribute System.Attribute
+cXmlSchemaEnumerator
+cXmlSchemaExporter
+cXmlSchemaImporter System.Xml.Serialization.SchemaImporter
+cXmlSchemaProviderAttribute System.Attribute
+cXmlSchemas System.Collections.CollectionBase
+dXmlSerializationCollectionFixupCallback System.Void;System.Object;System.Object
+dXmlSerializationFixupCallback System.Void;System.Object
+cXmlSerializationGeneratedCode
+dXmlSerializationReadCallback System.Object
+cXmlSerializationReader System.Xml.Serialization.XmlSerializationGeneratedCode
+cXmlSerializationReader+CollectionFixup
+cXmlSerializationReader+Fixup
+dXmlSerializationWriteCallback System.Void;System.Object
+cXmlSerializationWriter System.Xml.Serialization.XmlSerializationGeneratedCode
+cXmlSerializer
+cXmlSerializerAssemblyAttribute System.Attribute
+cXmlSerializerFactory
+cXmlSerializerImplementation
+cXmlSerializerNamespaces
+cXmlSerializerVersionAttribute System.Attribute
+cXmlTextAttribute System.Attribute
+cXmlTypeAttribute System.Attribute
+cXmlTypeMapping System.Xml.Serialization.XmlMapping
+[System.Xml.XPath]
+cExtensions
+iIXPathNavigable
+cXDocumentExtensions
+cXPathDocument
+cXPathException System.SystemException
+cXPathExpression
+cXPathItem
+e4XPathNamespaceScope
+cXPathNavigator System.Xml.XPath.XPathItem
+cXPathNodeIterator
+e4XPathNodeType
+e4XPathResultType
+e4XmlCaseOrder
+e4XmlDataType
+e4XmlSortOrder
+[System.Xml.Xsl]
+iIXsltContextFunction
+iIXsltContextVariable
+cXslCompiledTransform
+cXslTransform
+cXsltArgumentList
+cXsltCompileException System.Xml.Xsl.XsltException
+cXsltContext System.Xml.XmlNamespaceManager
+cXsltException System.SystemException
+cXsltMessageEncounteredEventArgs System.EventArgs
+dXsltMessageEncounteredEventHandler System.Void;System.Object;System.Xml.Xsl.XsltMessageEncounteredEventArgs
+cXsltSettings

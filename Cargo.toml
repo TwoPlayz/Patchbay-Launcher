@@ -1,0 +1,31 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+publish = false
+
+[workspace.dependencies]
+patchbay-detour = { path = "crates/detour" }
+patchbay-plan = { path = "crates/plan" }
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+windows-sys = "0.61"
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+unused_must_use = "deny"
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
+# Keep unwinding: the loader catches its own panics so a loader bug can never take the game down.
+panic = "unwind"
+
+[profile.dev.package."*"]
+opt-level = 1

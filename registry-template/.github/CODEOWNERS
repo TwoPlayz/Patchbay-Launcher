@@ -1,0 +1,10 @@
+# A maintainer has to approve every change. The last matching line counts.
+*                   @{{owner}}
+
+# These decide what players trust. Add more maintainers above, but keep these few.
+/.github/           @{{owner}}
+/registry.toml      @{{owner}}
+/reviewed.toml      @{{owner}}
+/advisories/        @{{owner}}
+/games/             @{{owner}}
+/packages/          @{{owner}}

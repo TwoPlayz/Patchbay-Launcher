@@ -1,0 +1,51 @@
+[package]
+name = "patchbay-launcher"
+description = "The Patchbay desktop app: find, install and combine mods, and start the game with them"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+# Players get it as Patchbay.exe. In the target folder Windows would take that for the patchbay.exe
+# of crates/cli.
+[[bin]]
+name = "patchbay-launcher"
+path = "src/main.rs"
+
+[dependencies]
+patchbay-bindgen = { path = "../bindgen" }
+patchbay-check = { path = "../check" }
+patchbay-core = { path = "../core" }
+patchbay-gameapi = { path = "../gameapi" }
+patchbay-plan = { path = "../plan" }
+
+# wgpu instead of OpenGL: it works without a vendor driver, and the tests draw with the same code.
+eframe = { version = "0.33", default-features = false, features = ["accesskit", "default_fonts", "wgpu"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+pulldown-cmark = { version = "0.13", default-features = false }
+rfd = { version = "0.15", default-features = false }
+serde_json = { workspace = true }
+toml = "1"
+# Never named in the code: it switches on what eframe draws with. The tests have it switched on
+# anyway, so only starting the program shows whether this is right.
+wgpu = { version = "27", default-features = false, features = ["dx12", "vulkan", "wgsl"] }
+
+[target.'cfg(windows)'.dependencies.windows-sys]
+workspace = true
+features = [
+    "Win32_Foundation",
+    "Win32_System_Registry",
+    "Win32_UI_Input_XboxController",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+]
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = { version = "0.1", default-features = false }
+
+[dev-dependencies]
+egui_kittest = { version = "0.33", features = ["wgpu"] }
+tempfile = "3"
+
+[lints]
+workspace = true

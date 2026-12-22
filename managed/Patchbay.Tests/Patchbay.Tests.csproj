@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- A plain program: run it, and it fails with an exit code if a test does. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GenerateRuntimeConfigurationFiles>true</GenerateRuntimeConfigurationFiles>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="*.cs" />
+    <!-- The parts of Patchbay.Game that do not touch the game. -->
+    <Compile Include="../Patchbay.Game/Internal/PlainText.cs;../Patchbay.Game/Internal/ModsText.cs;../Patchbay.Game/Internal/ToastQueue.cs;../Patchbay.Game/Internal/Png.cs;../Patchbay.Game/Internal/PartyText.cs;../Patchbay.Game/Internal/PageAddress.cs" />
+    <EmbeddedResource Include="../Patchbay.Game/Pictures/*.png" LogicalName="%(Filename)%(Extension)" />
+    <ProjectReference Include="../Patchbay/Patchbay.csproj" />
+    <ProjectReference Include="../Patchbay.Runtime/Patchbay.Runtime.csproj" />
+    <!-- Not copied: every run makes its own, see TestFiles. -->
+    <ProjectReference Include="FakeGame/StageTour.csproj" Private="false" />
+    <!-- Loaded by the runtime under test, not by the tests. -->
+    <ProjectReference Include="FakeGameApi/Patchbay.Game.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="Mods/Alpha/Alpha.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="Mods/Beta/Beta.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="Mods/Broken/Broken.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="Mods/Fails/Fails.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+</Project>

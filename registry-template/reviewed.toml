@@ -1,0 +1,4 @@
+# SHA-256 hashes of packages whose code a maintainer has read, following REVIEWING.md. The launcher
+# shows them as "reviewed", all others as "checked".
+sha256 = [
+]

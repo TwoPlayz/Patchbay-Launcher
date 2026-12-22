@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- The bindings are made from the game on every computer, so they are not part of this repository. -->
+    <StageTour Condition="'$(StageTour)' == ''">$(MSBuildThisFileDirectory)../../.dev/StageTour.dll</StageTour>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Patchbay/Patchbay.csproj" />
+    <Reference Include="$(StageTour)" Private="false" />
+    <!-- Drawn by assets/mods-pictures. -->
+    <EmbeddedResource Include="Pictures/*.png" LogicalName="%(Filename)%(Extension)" />
+  </ItemGroup>
+  <Target Name="NeedsBindings" BeforeTargets="ResolveAssemblyReferences" Condition="!Exists('$(StageTour)')">
+    <Error Text="Patchbay.Game needs the bindings of the installed game. Make StageTour.dll and give its path with -p:StageTour=..." />
+  </Target>
+</Project>

@@ -1,0 +1,7 @@
+# Who may submit mods. The part of a mod's id before the dot, then the GitHub accounts of its people,
+# each with its number:
+#
+#     zoe = { zoe-on-github = 12345678 }
+#
+# https://api.github.com/users/<name> shows the number as "id". It decides, because a name can change
+# hands. Add a line for yourself together with your first mod.

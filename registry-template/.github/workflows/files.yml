@@ -1,0 +1,52 @@
+# Only maintainers may change more than `authors.toml` and the files of mods.
+#
+# "Check" looks at that too, but GitHub takes its workflow from the pull request, which could bring one
+# that is always content. With `pull_request_target` this one comes from `main`. That is only safe
+# because it asks GitHub for a list of names and nothing else: never check out or run anything here.
+name: Files
+
+on: pull_request_target
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  files:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LC_ALL: C
+          REPOSITORY: ${{ github.repository }}
+          SUBMITTER_ID: ${{ github.event.pull_request.user.id }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          CHANGED: ${{ github.event.pull_request.changed_files }}
+        run: |
+          gh api "repos/$REPOSITORY/contents/registry.toml" \
+            --header 'Accept: application/vnd.github.raw+json' > registry.toml
+          sed '1,/^\[maintainers\]/d; /^\[/,$d' registry.toml > maintainers.txt
+          if grep --extended-regexp "^[^#=]+= *$SUBMITTER_ID *(#.*)?$" maintainers.txt; then
+            echo "This is a maintainer, who may change every file."
+            exit 0
+          fi
+
+          # GitHub does not list more files than this.
+          if [ "$CHANGED" -gt 3000 ]; then
+            echo "::error::This pull request changes too many files."
+            exit 1
+          fi
+          # As JSON, so that every name is one line, whatever characters it contains.
+          gh api --paginate "repos/$REPOSITORY/pulls/$NUMBER/files?per_page=100" \
+            --jq '.[] | .filename, (.previous_filename // empty) | tojson' > files.txt
+          name='[a-z][a-z0-9_]{1,31}'
+          allowed="\"(authors\.toml|mods/$name\.$name/[0-9A-Za-z.+-]+\.toml)\""
+          # 1 means that nothing was found, more than that is an error.
+          grep --invert-match --extended-regexp --line-regexp "$allowed" files.txt > others.txt || [ $? -eq 1 ]
+          if [ -s others.txt ]; then
+            cat others.txt
+            echo "::error::Only maintainers may change these files."
+            exit 1
+          fi

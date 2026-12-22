@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Patchbay.Runtime" />
+    <InternalsVisibleTo Include="Patchbay.Game" />
+    <InternalsVisibleTo Include="Patchbay.Tests" />
+  </ItemGroup>
+</Project>

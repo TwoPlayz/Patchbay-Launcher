@@ -1,0 +1,16 @@
+[mod]
+id = "patchbay.loading_tips"
+name = "Loading Tips"
+version = "1.0.0"
+description = "Shows a tip on the loading screen."
+authors = ["TwoPlayz"]
+tags = ["ui"]
+side = "client"
+icon = "icon.png"
+readme = "README.md"
+
+[code]
+main = "LoadingTips.dll"
+
+[game]
+patchbay = ">=0.1, <0.2"

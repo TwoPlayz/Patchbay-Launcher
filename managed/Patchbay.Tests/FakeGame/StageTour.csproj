@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Bindings for the fake game of the tests, written by hand in the shape bindgen gives them. -->
+  <ItemGroup>
+    <ProjectReference Include="../../Patchbay/Patchbay.csproj" />
+  </ItemGroup>
+</Project>

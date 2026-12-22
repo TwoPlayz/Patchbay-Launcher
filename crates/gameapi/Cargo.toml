@@ -1,0 +1,15 @@
+[package]
+name = "patchbay-gameapi"
+description = "Index of every type, method and field in one build of the game"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+flate2 = "1"
+postcard = { version = "1", default-features = false, features = ["use-std"] }
+serde = { workspace = true }
+
+[lints]
+workspace = true

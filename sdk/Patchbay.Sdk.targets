@@ -1,0 +1,33 @@
+<Project>
+  <Target Name="PatchbayFindFiles" BeforeTargets="ResolveAssemblyReferences" Condition="!Exists('$(PatchbayBindings)') Or !Exists('$(PatchbayComponents)Patchbay.dll')">
+    <Error Code="PB6011" Text="The bindings of the installed game are missing. Run `patchbay setup`, then `patchbay build` in this folder." />
+  </Target>
+
+  <!--
+    Checks the mod right after it was compiled, so that its problems appear in the editor's list of
+    errors. The project with patchbay.toml is the mod; library projects next to it are checked as a
+    part of it. `patchbay build` checks by itself and switches this off with PatchbayCheck=false.
+
+    The DLL of the game is an input, because after an update of the game the check says something else.
+  -->
+  <Target
+    Name="PatchbayCheck"
+    AfterTargets="CopyFilesToOutputDirectory"
+    Condition="'$(PatchbayCheck)' != 'false' And Exists('$(MSBuildProjectDirectory)/patchbay.toml')"
+    Inputs="$(TargetPath);@(ReferenceCopyLocalPaths);$(MSBuildProjectDirectory)/patchbay.toml;$(PatchbayBindings);$(PatchbayGame)/GameAssembly.dll;$(PatchbayCli)"
+    Outputs="$(IntermediateOutputPath)patchbay.checked">
+    <Error Condition="!Exists('$(PatchbayCli)')" Text="Patchbay is no longer at $(PatchbayCli). Run `patchbay build` once in this folder, which tells the project where it is now." />
+    <!-- Its lines have the form of compiler messages, which Exec turns into errors and warnings. -->
+    <Exec
+      Command="&quot;$(PatchbayCli)&quot; --home &quot;$(PatchbayHome)&quot; --game &quot;$(PatchbayGame)&quot; check &quot;$(MSBuildProjectDirectory)&quot; --build $(PatchbayBuild) --format msbuild"
+      WorkingDirectory="$(MSBuildProjectDirectory)"
+      StdOutEncoding="utf-8"
+      StdErrEncoding="utf-8"
+      StandardOutputImportance="low"
+      IgnoreExitCode="true">
+      <Output TaskParameter="ExitCode" PropertyName="PatchbayCheckResult" />
+    </Exec>
+    <Error Condition="'$(PatchbayCheckResult)' != '0'" Text="The mod was compiled, but it does not fit the game yet. `patchbay check` explains the problems in detail." />
+    <Touch Files="$(IntermediateOutputPath)patchbay.checked" AlwaysCreate="true" />
+  </Target>
+</Project>

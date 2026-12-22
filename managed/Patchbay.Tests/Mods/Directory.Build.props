@@ -1,0 +1,8 @@
+<Project>
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+  <!-- As for every mod: the shared assemblies are references, not part of the output. -->
+  <ItemGroup>
+    <ProjectReference Include="$(MSBuildThisFileDirectory)../../Patchbay/Patchbay.csproj" Private="false" />
+    <ProjectReference Include="$(MSBuildThisFileDirectory)../FakeGame/StageTour.csproj" Private="false" />
+  </ItemGroup>
+</Project>

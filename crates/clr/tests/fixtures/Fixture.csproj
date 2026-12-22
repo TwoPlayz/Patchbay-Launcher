@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildProjectDirectory)=/src,$(ArtifactsPath)=/out</PathMap>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Fixture.csproj" LogicalName="Fixture.project" />
+  </ItemGroup>
+</Project>

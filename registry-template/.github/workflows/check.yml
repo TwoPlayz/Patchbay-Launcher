@@ -1,0 +1,40 @@
+# Checks submissions. It works with files from strangers, so it gets no secrets, may only read, and
+# never runs anything from a package.
+#
+# Keep `pull_request`. With `pull_request_target` the files of strangers would meet the secrets. The
+# price is that GitHub takes this file from the pull request: one that changes it can make this check
+# say anything. "Files" makes sure that only maintainers change it.
+name: Check
+
+on: pull_request
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      # The pull request as it would be merged, and the commit it would be merged into.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: proposed
+          fetch-depth: 2
+          persist-credentials: false
+      - run: git -C proposed worktree add ../base "HEAD^1"
+
+      # From the base, so that a pull request cannot bring its own checker.
+      - run: base/.github/get-patchbay.ps1 -Folder tools
+
+      - run: >-
+          tools/patchbay.exe --home "$env:RUNNER_TEMP/patchbay" registry check base proposed
+          --submitter "$env:SUBMITTER" --submitter-id "$env:SUBMITTER_ID"
+        env:
+          # A name chosen by a stranger: as a variable it stays a text and cannot become a command.
+          SUBMITTER: ${{ github.event.pull_request.user.login }}
+          SUBMITTER_ID: ${{ github.event.pull_request.user.id }}

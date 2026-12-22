@@ -1,0 +1,13 @@
+[package]
+name = "patchbay-clr"
+description = "Reads and writes .NET assemblies and reads portable PDBs"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+flate2 = "1"
+
+[lints]
+workspace = true

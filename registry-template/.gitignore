@@ -1,0 +1,5 @@
+# The finished website.
+/site/
+# Secret keys do not belong here, whatever they are called.
+*.key
+*.pem

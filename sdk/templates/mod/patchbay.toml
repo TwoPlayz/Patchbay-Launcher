@@ -1,0 +1,23 @@
+[mod]
+id = "{{id}}"
+name = "{{title}}"
+version = "0.1.0"
+description = "Says hello when the game starts."
+authors = ["{{author}}"]
+# license = "MIT"
+# audio, charts, content, controls, fix, gameplay, library, practice, stage, tools, ui, visual
+tags = []
+# "lobby" if it changes what is played, such as notes or scoring. Then friends in a party need it too.
+side = "client"
+icon = "icon.png"
+readme = "README.md"
+
+[code]
+main = "{{Name}}.dll"
+
+# If the mod uses `Internet`: the sites it connects to. Players see them before they install it.
+# [internet]
+# hosts = ["api.example.com"]
+
+[game]
+patchbay = "{{patchbay}}"

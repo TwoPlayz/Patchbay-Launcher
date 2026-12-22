@@ -1,0 +1,16 @@
+[mod]
+id = "patchbay.hello_stage"
+name = "Hello Stage"
+version = "1.0.0"
+description = "Greets you in the menu and comments on every finished song."
+authors = ["TwoPlayz"]
+tags = ["ui"]
+side = "client"
+icon = "icon.png"
+readme = "README.md"
+
+[code]
+main = "HelloStage.dll"
+
+[game]
+patchbay = ">=0.1, <0.2"

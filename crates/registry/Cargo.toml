@@ -1,0 +1,22 @@
+[package]
+name = "patchbay-registry"
+description = "A registry of mods as a Git repository: submissions, their checks, and the static website"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+patchbay-check = { path = "../check" }
+patchbay-core = { path = "../core" }
+patchbay-gameapi = { path = "../gameapi" }
+
+serde = { workspace = true }
+serde_json = { workspace = true }
+toml = "1"
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true

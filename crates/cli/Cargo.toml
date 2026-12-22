@@ -1,0 +1,37 @@
+[package]
+name = "patchbay-cli"
+description = "patchbay.exe: making mods, playing without the launcher, and running a registry"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "patchbay"
+path = "src/main.rs"
+
+# It is also the invented game that the test starts.
+[[test]]
+name = "bindings"
+harness = false
+
+[dependencies]
+patchbay-bindgen = { path = "../bindgen" }
+patchbay-check = { path = "../check" }
+patchbay-core = { path = "../core" }
+patchbay-gameapi = { path = "../gameapi" }
+patchbay-registry = { path = "../registry" }
+
+clap = { version = "4", features = ["derive"] }
+toml = "1"
+
+[target.'cfg(windows)'.dependencies.windows-sys]
+workspace = true
+features = ["Win32_Foundation", "Win32_System_Console"]
+
+[dev-dependencies]
+serde_json = { workspace = true }
+tempfile = "3"
+
+[lints]
+workspace = true

@@ -1,0 +1,14 @@
+# Shown to players.
+name = "{{name}}"
+
+# The website has to be signed again within this many days, or clients refuse it as outdated. The
+# workflow "Publish" does that every week.
+valid_days = 30
+
+# Address of a service that counts downloads, if there is one.
+# api_url = "https://api.example.org"
+
+# Who may also withdraw, delete and submit the mods of others: GitHub names and the numbers of the
+# accounts, which https://api.github.com/users/<name> shows as "id". What counts is the number.
+[maintainers]
+# {{owner}} = 12345678

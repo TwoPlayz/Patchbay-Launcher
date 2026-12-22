@@ -1,0 +1,7 @@
+bin/
+obj/
+.vs/
+.idea/
+*.user
+# Paths of this computer, written by `patchbay build`.
+Patchbay.Local.props

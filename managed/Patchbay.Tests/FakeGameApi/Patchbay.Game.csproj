@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Stands in for the real Patchbay.Game, which needs the bindings of the real game. -->
+  <ItemGroup>
+    <ProjectReference Include="../../Patchbay/Patchbay.csproj" />
+  </ItemGroup>
+</Project>

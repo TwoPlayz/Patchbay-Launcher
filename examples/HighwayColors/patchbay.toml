@@ -1,0 +1,16 @@
+[mod]
+id = "patchbay.highway_colors"
+name = "Highway Colors"
+version = "1.0.0"
+description = "Other colours for the notes and buttons of the five lanes."
+authors = ["TwoPlayz"]
+tags = ["visual"]
+side = "client"
+icon = "icon.png"
+readme = "README.md"
+
+[code]
+main = "HighwayColors.dll"
+
+[game]
+patchbay = ">=0.1, <0.2"

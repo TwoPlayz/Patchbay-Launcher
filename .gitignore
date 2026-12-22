@@ -1,0 +1,19 @@
+# Private .NET SDK (installed by scripts/setup.ps1)
+/.dotnet/
+
+# Build output
+/target/
+/dist/
+bin/
+obj/
+
+# Local development instance, logs and anything generated from the game's own files.
+# Game-derived output must never be committed.
+/.dev/
+*.pbapi
+/generated/
+
+# Editors
+.vs/
+.idea/
+*.user

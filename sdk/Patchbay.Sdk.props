@@ -1,0 +1,49 @@
+<Project>
+  <!--
+    Everything a mod for STAGE TOUR needs to compile. Imported through Patchbay.Local.props, which
+    `patchbay build` writes next to the project. It says where these things are on this computer:
+
+      PatchbaySdk       this folder
+      PatchbayHome      the Patchbay folder
+      PatchbayGame      folder of the game
+      PatchbayBuild     id of the game build
+      PatchbayBindings  StageTour.dll, generated from the installed game
+      PatchbayCli       patchbay.exe
+  -->
+  <PropertyGroup>
+    <PatchbayComponents>$(MSBuildThisFileDirectory)../</PatchbayComponents>
+    <TargetFramework Condition="'$(TargetFramework)' == ''">net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <!-- One place for the result, whatever built it: `patchbay pack` looks into bin\. -->
+    <OutputPath>bin/</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <GenerateRuntimeConfigurationFiles>false</GenerateRuntimeConfigurationFiles>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- The version is in patchbay.toml, and the runtime does not look at this one. -->
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+
+    <!-- Debug information inside the DLL gives line numbers in the log of every player. The paths
+         in it start at the project, so they do not tell who built the mod. -->
+    <DebugType>embedded</DebugType>
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildProjectDirectory)=/_</PathMap>
+
+    <AfterMicrosoftNETSdkTargets>$(AfterMicrosoftNETSdkTargets);$(MSBuildThisFileDirectory)Patchbay.Sdk.targets</AfterMicrosoftNETSdkTargets>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- All of these are on every player's computer. Private="false" keeps them out of bin\. -->
+    <Reference Include="$(PatchbayComponents)Patchbay.dll" Private="false" />
+    <Reference Include="$(PatchbayComponents)Patchbay.Game.dll" Private="false" Condition="Exists('$(PatchbayComponents)Patchbay.Game.dll')" />
+    <Reference Include="$(PatchbayBindings)" Private="false" />
+    <Analyzer Include="$(MSBuildThisFileDirectory)Patchbay.Sdk.Generator.dll" />
+    <CompilerVisibleProperty Include="ProjectDir" />
+    <Using Include="Patchbay" />
+  </ItemGroup>
+</Project>
