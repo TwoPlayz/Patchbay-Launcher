@@ -18,7 +18,7 @@ use std::time::Duration;
 const CLOCK_TOLERANCE: Duration = Duration::from_secs(24 * 60 * 60);
 
 /// By the first part of a mod's id.
-type Authors = BTreeMap<String, Accounts>;
+pub(crate) type Authors = BTreeMap<String, Accounts>;
 
 /// The GitHub account that opened a pull request.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -28,7 +28,7 @@ pub struct Submitter {
 }
 
 impl Submitter {
-    fn is_among(&self, accounts: &Accounts) -> bool {
+    pub(crate) fn is_among(&self, accounts: &Accounts) -> bool {
         accounts.values().any(|id| *id == self.id)
     }
 
@@ -302,45 +302,50 @@ impl New<'_> {
             manifest.description
         ));
         review.summary.extend(internet::describe(manifest.hosts()));
-        review.summary.extend(self.find_borrowed_names(manifest));
+        let borrowed = borrowed_names(self.authors, manifest).into_iter();
+        review
+            .summary
+            .extend(borrowed.map(|line| format!("ATTENTION: {line}")));
         review.remarks.extend(examined.remarks);
         Ok(())
     }
+}
 
-    /// Players see the names in the manifest, not the id. Anybody can write anything there.
-    fn find_borrowed_names(&self, manifest: &Manifest) -> Vec<String> {
-        let plain = |name: &str| -> String {
-            name.chars()
-                .filter(|c| c.is_alphanumeric())
-                .flat_map(char::to_lowercase)
-                .collect()
-        };
-        let own = self.authors.get(manifest.id.author());
-        let is_same = |accounts: &Accounts| {
-            own.is_some_and(|own| {
-                accounts
-                    .values()
-                    .any(|id| own.values().any(|own| own == id))
-            })
-        };
-        let others = self.authors.iter().filter(|(author, accounts)| {
-            author.as_str() != manifest.id.author() && !is_same(accounts)
-        });
-        let mut found = Vec::new();
-        for (author, accounts) in others {
-            let names = || accounts.keys().chain([author]).map(|name| plain(name));
-            for shown in manifest
-                .authors
-                .iter()
-                .filter(|shown| names().any(|n| n == plain(shown)))
-            {
-                found.push(format!(
-                    "ATTENTION: players see \"{shown}\" as its author, but in authors.toml `{author}` is somebody else."
-                ));
-            }
+/// Only letters and digits, in lower case: what makes two names look alike.
+pub(crate) fn plain(name: &str) -> String {
+    name.chars()
+        .filter(|c| c.is_alphanumeric())
+        .flat_map(char::to_lowercase)
+        .collect()
+}
+
+/// Players see the names in the manifest, not the id. Anybody can write anything there.
+pub(crate) fn borrowed_names(authors: &Authors, manifest: &Manifest) -> Vec<String> {
+    let own = authors.get(manifest.id.author());
+    let is_same = |accounts: &Accounts| {
+        own.is_some_and(|own| {
+            accounts
+                .values()
+                .any(|id| own.values().any(|own| own == id))
+        })
+    };
+    let others = authors
+        .iter()
+        .filter(|(author, accounts)| author.as_str() != manifest.id.author() && !is_same(accounts));
+    let mut found = Vec::new();
+    for (author, accounts) in others {
+        let names = || accounts.keys().chain([author]).map(|name| plain(name));
+        for shown in manifest
+            .authors
+            .iter()
+            .filter(|shown| names().any(|n| n == plain(shown)))
+        {
+            found.push(format!(
+                "players see \"{shown}\" as its author, but in authors.toml `{author}` is somebody else."
+            ));
         }
-        found
     }
+    found
 }
 
 /// Paths with `/` of files that are new, different or gone. Git's own folder is left out.

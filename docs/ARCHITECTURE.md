@@ -183,6 +183,25 @@ Trust labels: `reviewed` (a person read this version), `checked` (automatic chec
 installs) or revoked (blocked at launch). A revoked version that is in use stays if there is no other, so
 that the rest of the instance can still be changed; every plan names it (`PB5004`, a warning there).
 
+### Uploads
+
+People who do not want to write a pull request by hand upload the file on the website, which then makes the pull
+request. Before that, `patchbay registry inspect` answers for one file, with the checks a pull request gets:
+
+| Verdict | When | What the website does |
+|---|---|---|
+| `passed` | it follows the rules | the author can publish it |
+| `needs_fix` | it breaks a rule | says what to change |
+| `malicious` | it breaks a rule *and* has something no honest mod has | refuses it and counts it against the account |
+
+Nothing that needs a fix gets published either, so `malicious` decides nothing about safety, only about blame.
+That is why it takes proof: a path that leads out of the package, a program under the name of a picture or a
+text, a file that an advisory calls critical, or code that leaves the sandbox and also names the password
+store of a browser, a wallet, the switches of Windows' protection and the like (`crates/check/src/intent.rs`).
+Starting a program or bringing a native DLL is only `needs_fix`: people try that without meaning harm.
+
+`attention` in the answer lists what is allowed but worth a look, such as the name of somebody else.
+
 ## Checking
 
 Diagnostics look like rustc's and carry a stable code explained by `patchbay explain PB....`:

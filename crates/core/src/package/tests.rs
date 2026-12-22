@@ -40,6 +40,39 @@ fn raw_package(folder: &TempDir, files: &[(&str, &[u8])]) -> PathBuf {
     path
 }
 
+#[test]
+fn harm_is_told_from_mistakes() {
+    // Just enough of a program for Windows to call it one, and the same as a DLL.
+    let program = |kind: u16| {
+        let mut content = vec![0; 0x58];
+        content[..2].copy_from_slice(b"MZ");
+        content[0x3c] = 0x40;
+        content[0x40..0x44].copy_from_slice(b"PE\0\0");
+        content[0x56..].copy_from_slice(&kind.to_le_bytes());
+        content
+    };
+    let (exe, dll) = (program(0x22), program(0x2022));
+    let folder = tempfile::tempdir().unwrap();
+    let signs = |files: &[(&str, &[u8])]| signs_of_harm(&raw_package(&folder, files));
+
+    assert_eq!(
+        signs(&[("song.ogg", &exe)]),
+        ["hides a program as `song.ogg`"]
+    );
+    for path in [r"../x", r"a/../../x", r"..\..\x"] {
+        assert_eq!(signs(&[(path, b"x")]).len(), 1, "{path}");
+    }
+    // Not allowed either, but everybody can see what it is.
+    let mistakes: &[(&str, &[u8])] = &[
+        ("setup.exe", &exe),
+        ("tool.dll", &exe),
+        ("native.png", &dll),
+        (r"a/../b.txt", b"x"),
+        ("song.ogg", b"MZ is how it starts"),
+    ];
+    assert!(signs(mistakes).is_empty(), "{:?}", signs(mistakes));
+}
+
 fn open(path: &Path) -> Result<Package, Vec<Diagnostic>> {
     Package::open(path, Task::quiet())
 }

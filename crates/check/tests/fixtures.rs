@@ -2,14 +2,15 @@
 //!
 //! In a fixture `//~ PB2002` marks a line at which this diagnostic is expected, and `// expect: PB4013`
 //! one that has no place. `// hosts: "a.org"` lists sites. Nothing else may be reported. Every `#if NAME` is compiled as a mod of its
-//! own, together with what is outside of all of them.
+//! own, together with what is outside of all of them. `// harm: text` is what `signs_of_harm` has to say about
+//! it; without that line it must not accuse anybody.
 
 mod support {
     pub mod game;
     pub mod sdk;
 }
 
-use patchbay_check::{Checked, Context, check_mod};
+use patchbay_check::{Checked, Context, check_mod, signs_of_harm};
 use patchbay_core::diagnostic::Severity;
 use std::path::PathBuf;
 use support::sdk::{WORLD, fixtures, load, manifest};
@@ -22,6 +23,7 @@ struct Case {
     expected: Vec<(String, usize)>,
     side: String,
     hosts: Option<String>,
+    harm: Option<String>,
     has_entry: bool,
     is_optimized: bool,
 }
@@ -55,6 +57,8 @@ fn case(text: &str, name: &str) -> Case {
             case.side = side.to_owned();
         } else if let Some(hosts) = trimmed.strip_prefix("// hosts: ") {
             case.hosts = Some(hosts.to_owned());
+        } else if let Some(harm) = trimmed.strip_prefix("// harm: ") {
+            case.harm = Some(harm.to_owned());
         } else if trimmed == "// own entry" {
             case.has_entry = true;
         }
@@ -122,6 +126,14 @@ fn check(file: &str, case: &Case) -> Result<(), String> {
             case.expected,
             details.join("\n")
         ));
+    }
+    let harm = signs_of_harm(&subject, &checked.diagnostics);
+    let is_right = match &case.harm {
+        Some(expected) => matches!(&harm[..], [found] if found.contains(expected)),
+        None => harm.is_empty(),
+    };
+    if !is_right {
+        return Err(format!("{file} {}: expected harm {:?}, found {harm:?}", case.name, case.harm));
     }
     Ok(())
 }

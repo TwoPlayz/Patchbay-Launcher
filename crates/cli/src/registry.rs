@@ -126,7 +126,39 @@ pub fn run(context: &Context, command: Registry) -> Outcome {
             };
             check(context, &open(&base)?, &open(&proposed)?, &submitter)
         }
+        Registry::Inspect {
+            file,
+            submitter,
+            submitter_id,
+            output,
+            registry,
+        } => {
+            let submitter = Submitter {
+                name: submitter,
+                id: submitter_id,
+            };
+            let repository = open(&registry.folder)?;
+            inspect(context, &repository, &submitter, &file, &output)
+        }
     }
+}
+
+/// Shows little, because everybody can read the logs of a public workflow.
+fn inspect(
+    context: &Context,
+    repository: &Repository,
+    submitter: &Submitter,
+    file: &Path,
+    output: &Path,
+) -> Outcome {
+    let examiner = examiner(context, repository)?;
+    let file = absolute(file)?;
+    let inspection =
+        with_progress(|task| registry::inspect(repository, submitter, &examiner, &file, task))?;
+    let json = serde_json::to_vec(&inspection).expect("it is plain data");
+    files::write_atomic(&absolute(output)?, &json)?;
+    println!("Verdict: {:?}", inspection.verdict);
+    Ok(())
 }
 
 fn examiner(context: &Context, repository: &Repository) -> Outcome<Examiner> {

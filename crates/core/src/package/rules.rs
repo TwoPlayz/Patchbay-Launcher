@@ -116,6 +116,46 @@ pub fn check_path(path: &str) -> Result<(), String> {
     Ok(())
 }
 
+/// Whether a path leads above the folder it is unpacked into. No zip program writes one like this.
+pub fn climbs_out(path: &str) -> bool {
+    let mut depth = 0i32;
+    path.split(['/', '\\']).any(|part| {
+        depth += match part {
+            "" | "." => 0,
+            ".." => -1,
+            _ => 1,
+        };
+        depth < 0
+    })
+}
+
+/// Nobody expects a program behind these names.
+const HARMLESS: &[&str] = &[
+    "bmp", "css", "csv", "flac", "gif", "htm", "html", "jpeg", "jpg", "json", "md", "mp3", "mp4",
+    "ogg", "otf", "pdf", "png", "toml", "ttf", "txt", "wav", "webm", "webp", "xml",
+];
+
+/// Whether this is a complete Windows program under the name of a picture, a sound or a text. Other names
+/// happen by mistake: a C# project that is set to make a program names it `.dll` all the same.
+pub fn is_hidden_program(path: &str, content: &[u8]) -> bool {
+    const EXECUTABLE: u16 = 0x2;
+    const DLL: u16 = 0x2000;
+    let extension = path
+        .rsplit_once('.')
+        .map(|(_, end)| end.to_ascii_lowercase());
+    let extension = extension.as_deref().unwrap_or("");
+    if !HARMLESS.contains(&extension) || !content.starts_with(b"MZ") {
+        return false;
+    }
+    let kind = || {
+        let pe = u32::from_le_bytes(*content.get(0x3c..)?.first_chunk()?) as usize;
+        let header: &[u8; 24] = content.get(pe..)?.first_chunk()?;
+        let is_pe = header.starts_with(b"PE\0\0");
+        is_pe.then(|| u16::from_le_bytes([header[22], header[23]]))
+    };
+    kind().is_some_and(|kind| kind & EXECUTABLE != 0 && kind & DLL == 0)
+}
+
 /// `con`, `nul.txt`, `COM1` and so on are devices in every folder.
 pub fn is_reserved(name: &str) -> bool {
     let stem = name

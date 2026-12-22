@@ -716,6 +716,140 @@ fn borrowed_names_are_shown() {
     );
 }
 
+impl World {
+    fn inspect(&self, (name, id): (&str, u64), file: &Path) -> Inspection {
+        let submitter = Submitter {
+            name: name.to_owned(),
+            id,
+        };
+        inspect(&self.repository, &submitter, &self.examiner, file, quiet()).unwrap()
+    }
+}
+
+fn problems(inspection: &Inspection) -> String {
+    let lines = inspection
+        .problems
+        .iter()
+        .map(|p| format!("{} {} {:?}\n", p.code, p.message, p.help));
+    lines.collect()
+}
+
+#[test]
+fn an_upload_is_shown_before_it_is_published() {
+    let world = World::with_author("zoe = { zoe = 7 }");
+    let file = world.package("zoe.glow", "1.0.0");
+    let found = world.inspect(("zoe", 7), &file);
+    assert_eq!(found.verdict, Verdict::Passed, "{}", problems(&found));
+    assert!(!found.new_author && found.attention.is_empty(), "{found:?}");
+    let shown = found.shown.as_ref().unwrap();
+    assert_eq!((&*shown.id, &*shown.version), ("zoe.glow", "1.0.0"));
+    assert_eq!(shown.readme, "# zoe.glow 1.0.0");
+    assert!(shown.icon.starts_with("iVBORw0KGgo"));
+    assert_eq!(found.sha256, files::sha256(&fs::read(&file).unwrap()));
+
+    let json = serde_json::to_value(&found).unwrap();
+    assert_eq!(json["format"], 1);
+    assert_eq!(json["verdict"], "passed");
+    assert_eq!(json["mod"]["side"], "client");
+
+    // Nobody has the name yet, so it becomes that of the account.
+    let found = world.inspect(("bob", 8), &world.package("bob.first", "0.1.0"));
+    assert_eq!(found.verdict, Verdict::Passed);
+    assert!(found.new_author);
+}
+
+#[test]
+fn an_upload_that_breaks_a_rule_can_be_corrected() {
+    let world = World::with_author("zoe = { zoe = 7 }");
+    let file = world.package("zoe.glow", "1.0.0");
+    for who in [("mallory", 13), ("zoe", 13)] {
+        let found = world.inspect(who, &file);
+        assert_eq!(found.verdict, Verdict::NeedsFix);
+        assert!(problems(&found).contains("belong to somebody else"));
+    }
+
+    world.repository.add(&file, None, now(), quiet()).unwrap();
+    let found = world.inspect(("zoe", 7), &file);
+    assert_eq!(found.verdict, Verdict::NeedsFix);
+    assert!(problems(&found).contains("raise the version number"));
+
+    let needs = "\n[dependencies]\n\"bob.lib\" = \"^1\"\n";
+    let file = package(world.folder.path(), "zoe.show", "1.0.0", needs);
+    let found = world.inspect(("zoe", 7), &file);
+    assert_eq!(found.verdict, Verdict::NeedsFix);
+    assert!(problems(&found).contains("submit that mod first"));
+    assert!(found.shown.is_some());
+
+    let nonsense = world.path("holiday.patchbay");
+    fs::write(&nonsense, "not a mod, but long enough to be read").unwrap();
+    let found = world.inspect(("zoe", 7), &nonsense);
+    assert_eq!(found.verdict, Verdict::NeedsFix);
+    assert!(found.shown.is_none());
+    let text = problems(&found);
+    let folder = world.folder.path().display().to_string();
+    assert!(text.contains("the file is not a usable package") && !text.contains(&folder));
+}
+
+#[test]
+fn harmful_uploads_are_recognized() {
+    let world = World::with_author("zoe = { zoe = 7 }");
+    let file = world.package("zoe.glow", "1.0.0");
+    world.repository.add(&file, None, now(), quiet()).unwrap();
+
+    // The same archive with a path that leads out of it. Names are not compressed.
+    let mut content = fs::read(&file).unwrap();
+    let (name, other) = (b"README.md", b"../../r.m");
+    let places: Vec<_> = content
+        .windows(name.len())
+        .enumerate()
+        .filter(|(_, part)| part == name)
+        .map(|(at, _)| at)
+        .collect();
+    assert!(places.len() >= 2);
+    for at in places {
+        content[at..at + name.len()].copy_from_slice(other);
+    }
+    let climbing = world.path("climbing.patchbay");
+    fs::write(&climbing, content).unwrap();
+    let found = world.inspect(("mallory", 13), &climbing);
+    assert_eq!(found.verdict, Verdict::Malicious);
+    assert!(problems(&found).contains("tries to write outside of its folder"));
+
+    // One that was found out later cannot come back, whoever sends it.
+    let mut advisory = Advisory {
+        id: "zoe.glow".parse().unwrap(),
+        versions: "<1.1".parse().unwrap(),
+        reason: "It loses scores".to_owned(),
+        severity: Danger::High,
+        published: now(),
+    };
+    world.repository.add_advisory(&advisory).unwrap();
+    let found = world.inspect(("zoe", 7), &file);
+    assert_eq!(found.verdict, Verdict::NeedsFix, "a mistake is no crime");
+    assert!(problems(&found).contains("It loses scores"));
+    advisory.severity = Danger::Critical;
+    world.repository.add_advisory(&advisory).unwrap();
+    let found = world.inspect(("mallory", 13), &file);
+    assert_eq!(found.verdict, Verdict::Malicious);
+}
+
+#[test]
+fn maintainers_hear_about_names_that_mislead() {
+    let world = World::with_author("zoe = { zoe = 7 }\ntester = { someone = 1 }");
+    let file = world.package("zoe.glow", "1.0.0");
+    world.repository.add(&file, None, now(), quiet()).unwrap();
+    let attention = |who, id| {
+        let found = world.inspect(who, &world.package(id, "1.0.0"));
+        assert_eq!(found.verdict, Verdict::Passed, "{}", problems(&found));
+        found.attention.join("\n")
+    };
+    let text = attention(("mallory", 13), "mal.glow");
+    assert!(text.contains("There is already a mod with this name: zoe.glow."));
+    assert!(text.contains("\"Tester\""), "{text}");
+    assert!(attention(("mallory", 13), "patchbay_team.hello").contains("sounds official"));
+    assert!(attention(("zoe", 7), "zoe_two.hello").contains("takes a second name"));
+}
+
 #[test]
 fn published_versions_do_not_change() {
     let world = World::with_author("zoe = { zoe = 7 }");

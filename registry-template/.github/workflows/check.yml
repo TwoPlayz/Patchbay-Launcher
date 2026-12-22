@@ -31,10 +31,20 @@ jobs:
       # From the base, so that a pull request cannot bring its own checker.
       - run: base/.github/get-patchbay.ps1 -Folder tools
 
-      - run: >-
-          tools/patchbay.exe --home "$env:RUNNER_TEMP/patchbay" registry check base proposed
-          --submitter "$env:SUBMITTER" --submitter-id "$env:SUBMITTER_ID"
+      # A website where people upload mods makes its pull requests as a bot. The branch names the account that
+      # uploaded, and the rules for that account count. Only who may write to this repository can make such a
+      # branch in it, so nobody else can speak for others.
+      - run: |
+          if ($env:KIND -eq 'Bot' -and $env:FROM -eq $env:GITHUB_REPOSITORY -and
+              $env:BRANCH -cmatch '^site/([1-9][0-9]{0,15})/([A-Za-z0-9_-]{1,64})/[0-9a-f]+$') {
+              $env:SUBMITTER_ID, $env:SUBMITTER = $Matches[1], $Matches[2]
+          }
+          tools/patchbay.exe --home "$env:RUNNER_TEMP/patchbay" registry check base proposed `
+              --submitter "$env:SUBMITTER" --submitter-id "$env:SUBMITTER_ID"
         env:
-          # A name chosen by a stranger: as a variable it stays a text and cannot become a command.
+          # Names chosen by strangers: as variables they stay texts and cannot become commands.
           SUBMITTER: ${{ github.event.pull_request.user.login }}
           SUBMITTER_ID: ${{ github.event.pull_request.user.id }}
+          KIND: ${{ github.event.pull_request.user.type }}
+          FROM: ${{ github.event.pull_request.head.repo.full_name }}
+          BRANCH: ${{ github.event.pull_request.head.ref }}

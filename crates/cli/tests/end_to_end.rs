@@ -515,6 +515,27 @@ fn a_mod_goes_all_the_way() {
         .unwrap()
         .trim()
         .to_owned();
+
+    // The website asks about the next version before there is a pull request.
+    let ask = |file: &str| -> serde_json::Value {
+        let who = ["--submitter", "Zoe", "--submitter-id", "7"];
+        let what = ["inspect", file, "--output", "../answer.json"];
+        maintain(0, &[&what[..], &who[..]].concat());
+        serde_json::from_slice(&fs::read(world.path("answer.json")).unwrap()).unwrap()
+    };
+    let answer = ask(package);
+    assert_eq!(answer["verdict"], "needs_fix");
+    assert_eq!(answer["mod"]["id"], "zoe.fancy_glow");
+    // Nobody is in authors.toml, but there are mods of `zoe`, so the name is not free.
+    let problems = answer["problems"].to_string();
+    assert!(problems.contains("belong to somebody else"), "{problems}");
+    assert!(problems.contains("raise the version number"), "{problems}");
+    let known = fs::read_to_string(registry.join("authors.toml")).unwrap();
+    let with_zoe = format!("{known}\nzoe = {{ Zoe = 7 }}\n");
+    fs::write(registry.join("authors.toml"), with_zoe).unwrap();
+    let problems = ask(package)["problems"].to_string();
+    assert!(!problems.contains("belong to somebody else"), "{problems}");
+    fs::write(registry.join("authors.toml"), known).unwrap();
     maintain(0, &["build"]);
     maintain(1, &["verify", "site", "--key", &public]);
     maintain(0, &["sign", "--key", "../secret.key"]);

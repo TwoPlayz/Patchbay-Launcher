@@ -7,6 +7,7 @@
 
 mod build;
 mod examine;
+mod inspect;
 mod keys;
 mod repository;
 mod review;
@@ -17,6 +18,7 @@ mod verify;
 
 pub use build::{Built, build, sign};
 pub use examine::{Examined, Examiner, Find};
+pub use inspect::{Inspection, Problem, Shown, Verdict, inspect};
 pub use keys::{create_key, parse_key, read_key};
 pub use repository::{
     Accounts, GameInfo, Repository, Settings, Submission, SubmittedVersion, read_toml,

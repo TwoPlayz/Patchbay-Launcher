@@ -310,6 +310,22 @@ pub enum Registry {
         #[arg(long, value_name = "NUMBER")]
         submitter_id: u64,
     },
+    /// Say whether a file could be published, for the website where people upload mods
+    Inspect {
+        /// A .patchbay file, or what somebody says is one
+        file: PathBuf,
+        /// Name of who sends it on GitHub
+        #[arg(long)]
+        submitter: String,
+        /// Number of that account
+        #[arg(long, value_name = "NUMBER")]
+        submitter_id: u64,
+        /// Gets the answer as JSON
+        #[arg(long)]
+        output: PathBuf,
+        #[command(flatten)]
+        registry: RegistryFolder,
+    },
 }
 
 #[derive(Clone, Copy, ValueEnum)]

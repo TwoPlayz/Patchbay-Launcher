@@ -145,6 +145,35 @@ impl PackageSource {
     }
 }
 
+/// What nobody puts into a package by mistake, as ends of the sentence "the file ...". Works for files that
+/// break the rules, too, as long as their list can be read.
+pub fn signs_of_harm(path: &Path) -> Vec<String> {
+    let mut found = Vec::new();
+    let Ok(mut file) = open_exclusively(path) else {
+        return found;
+    };
+    let Ok(entries) = zip::read_entries(&mut file, MAX_FILES) else {
+        return found;
+    };
+    let total: u64 = entries.iter().map(|entry| entry.size).sum();
+    for entry in &entries {
+        if rules::climbs_out(&entry.name) {
+            found.push(format!(
+                "tries to write outside of its folder with `{}`",
+                entry.name
+            ));
+        }
+        let hides = |file: &mut File| {
+            let content = zip::read_file(file, entry);
+            content.is_ok_and(|content| rules::is_hidden_program(&entry.name, &content))
+        };
+        if total <= MAX_UNPACKED && hides(&mut file) {
+            found.push(format!("hides a program as `{}`", entry.name));
+        }
+    }
+    found
+}
+
 /// An opened package that has passed every check. Its file stays open, so that what was checked is
 /// what gets unpacked.
 pub struct Package {

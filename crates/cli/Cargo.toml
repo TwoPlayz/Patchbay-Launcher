@@ -23,6 +23,7 @@ patchbay-gameapi = { path = "../gameapi" }
 patchbay-registry = { path = "../registry" }
 
 clap = { version = "4", features = ["derive"] }
+serde_json = { workspace = true }
 toml = "1"
 
 [target.'cfg(windows)'.dependencies.windows-sys]
@@ -30,7 +31,6 @@ workspace = true
 features = ["Win32_Foundation", "Win32_System_Console"]
 
 [dev-dependencies]
-serde_json = { workspace = true }
 tempfile = "3"
 
 [lints]

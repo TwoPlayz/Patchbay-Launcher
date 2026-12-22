@@ -28,6 +28,7 @@ mod entry;
 mod flow;
 mod framework;
 mod game;
+mod intent;
 mod json;
 mod limits;
 mod own_types;
@@ -44,6 +45,7 @@ mod uses;
 mod world;
 
 pub use game::{Game, GameMethod};
+pub use intent::signs_of_harm;
 pub use patches::Kind as PatchKind;
 pub use start::{check_plan, refusal};
 pub use subject::{Dll, Mod, Platform};
