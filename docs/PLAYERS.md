@@ -160,7 +160,7 @@ Good to know:
   song is right again.
 
 **Not tried yet:** all of this was tested with simulated parties, never with real friends in the real game.
-"Install" needs a store, and there is no public one yet.
+"Install" only finds mods that are on the public list. For any other mod, ask the host for the file.
 We also do not know if friends without mods get their official score when the host plays with mods.
 
 ## What is different with mods
