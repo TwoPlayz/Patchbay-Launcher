@@ -4,12 +4,12 @@
 //! [`find`] asks for that, and [`Program::replace`] downloads the file, checks it and lets it take
 //! the place of this program.
 
+#[cfg(windows)]
 mod program;
-#[cfg(test)]
+#[cfg(all(test, windows))]
 mod tests;
 
-#[cfg(test)]
-use program::is_program;
+#[cfg(windows)]
 pub use program::{Program, say_ready};
 
 use crate::diagnostic::Diagnostic;

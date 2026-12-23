@@ -1,3 +1,4 @@
+use super::program::is_program;
 use super::*;
 use crate::diagnostic::codes;
 use crate::registry::Reply;
@@ -331,6 +332,16 @@ impl Place {
     fn is_as_before(&self) {
         assert_eq!(self.files(), ["My Patchbay.exe"]);
         assert_eq!(fs::read_to_string(self.exe()).unwrap(), Self::OLD);
+    }
+}
+
+impl Drop for Place {
+    /// The last program may still be about to end, and then its file cannot be deleted.
+    fn drop(&mut self) {
+        let since = Instant::now();
+        while fs::remove_dir_all(self.0.path()).is_err() && since.elapsed().as_secs() < 5 {
+            std::thread::sleep(Duration::from_millis(20));
+        }
     }
 }
 

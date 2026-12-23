@@ -153,8 +153,8 @@ impl Program {
         let (sender, signs) = channel();
         // The output also ends if the program does.
         std::thread::spawn(move || {
-            let mut lines = BufReader::new(output).lines().map_while(Result::ok);
-            let _ = sender.send(lines.any(|line| line == READY));
+            let mut lines = BufReader::new(output).split(b'\n').map_while(Result::ok);
+            let _ = sender.send(lines.any(|line| line == READY.as_bytes()));
         });
         let since = Instant::now();
         let problem = loop {

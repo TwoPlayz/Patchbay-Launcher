@@ -20,7 +20,6 @@ pub mod resolver;
 pub mod sandbox;
 pub mod steam;
 pub mod task;
-#[cfg(windows)]
 pub mod update;
 pub mod version;
 
