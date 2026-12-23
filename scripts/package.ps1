@@ -69,6 +69,16 @@ function Get-Output {
     }
 }
 
+# A StageTour.dll with only the names that are used here, and no code.
+function Build-Bindings {
+    $dll = Join-Path $managed 'StageTour.dll'
+    New-Item -ItemType Directory -Force $managed | Out-Null
+    & cargo run --release --config $short -p patchbay-bindgen --example reference -- `
+        build (Join-Path $root 'managed\StageTour.txt') $dll | Out-Host
+    if ($LASTEXITCODE -ne 0) { throw 'StageTour.dll cannot be made. The reason is above.' }
+    $dll
+}
+
 # Returns the folder with the result. Everything the compiler writes stays out of the sources.
 function Build-Project([string] $project, [string[]] $options) {
     $name = [IO.Path]::GetFileNameWithoutExtension($project)
@@ -85,16 +95,6 @@ function Build-Crates([string[]] $names) {
     $packages = $names | ForEach-Object { '-p', $_ }
     & cargo build --release --config $short @packages
     if ($LASTEXITCODE -ne 0) { throw "$($names -join ', ') cannot be compiled. The reason is above." }
-}
-
-# A StageTour.dll with only the names that are used here, and no code.
-function Build-Bindings {
-    $dll = Join-Path $managed 'StageTour.dll'
-    New-Item -ItemType Directory -Force $managed | Out-Null
-    & cargo run --release --config $short -p patchbay-bindgen --example reference -- `
-        build (Join-Path $root 'managed\StageTour.txt') $dll | Out-Host
-    if ($LASTEXITCODE -ne 0) { throw 'StageTour.dll cannot be made. The reason is above.' }
-    $dll
 }
 
 # Where in the file something is that has this address in memory.
