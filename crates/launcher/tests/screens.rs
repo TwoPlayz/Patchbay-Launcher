@@ -124,6 +124,8 @@ impl Player {
             std::thread::sleep(Duration::from_millis(20));
             self.harness.step();
         }
+        // The first frame of a dialog only finds its size, and nothing in it can be clicked yet.
+        self.harness.step();
     }
 
     fn sees(&self, text: &str) -> bool {

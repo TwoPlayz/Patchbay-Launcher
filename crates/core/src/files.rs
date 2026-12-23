@@ -3,9 +3,10 @@
 use crate::diagnostic::{Diagnostic, codes};
 use crate::task::Task;
 use sha2::{Digest, Sha256};
-use std::fs::{self, File};
+use std::fs::{self, File, Metadata};
 use std::io::{self, Read, Write};
 use std::path::{Path, PathBuf};
+use std::time::Duration;
 
 const CHUNK: usize = 256 * 1024;
 
@@ -55,6 +56,11 @@ pub fn write_atomic(path: &Path, content: &[u8]) -> Result<(), Diagnostic> {
     })
 }
 
+/// How the name of a [`WorkFolder`] begins.
+const WORK: &str = ".work-";
+/// Nobody works on one folder for so long.
+const INTERRUPTED: Duration = Duration::from_secs(24 * 60 * 60);
+
 /// A folder for work in progress. It is removed when dropped, unless it was moved into place.
 pub struct WorkFolder {
     path: PathBuf,
@@ -64,7 +70,8 @@ pub struct WorkFolder {
 impl WorkFolder {
     /// Created inside `parent`, so that moving it to its final place never crosses drives.
     pub fn new(parent: &Path) -> Result<Self, Diagnostic> {
-        let path = parent.join(format!(".work-{}", random_name()?));
+        forget_interrupted(parent, INTERRUPTED);
+        let path = parent.join(format!("{WORK}{}", random_name()?));
         create_folder(&path)?;
         Ok(Self { path, kept: false })
     }
@@ -90,6 +97,21 @@ impl Drop for WorkFolder {
     fn drop(&mut self) {
         if !self.kept {
             let _ = fs::remove_dir_all(&self.path);
+        }
+    }
+}
+
+/// Deletes the work folders of programs that were ended before they could do it themselves.
+fn forget_interrupted(parent: &Path, age: Duration) {
+    for entry in fs::read_dir(parent).into_iter().flatten().flatten() {
+        let name = entry.file_name();
+        let number = name.to_str().and_then(|name| name.strip_prefix(WORK));
+        let is_ours = number.is_some_and(|number| from_hex::<8>(number).is_some());
+        let changed = entry.metadata().ok().filter(Metadata::is_dir);
+        let changed = changed.and_then(|about| about.modified().ok());
+        let is_old = changed.is_some_and(|time| time.elapsed().is_ok_and(|since| since >= age));
+        if is_ours && is_old {
+            let _ = fs::remove_dir_all(entry.path());
         }
     }
 }
@@ -249,5 +271,22 @@ mod tests {
             fs::read(folder.path().join("done").join("a")).unwrap(),
             b"x"
         );
+    }
+
+    #[test]
+    fn interrupted_work_disappears_later() {
+        let folder = tempfile::tempdir().unwrap();
+        let interrupted = folder.path().join(".work-c95a396fd86c4f23");
+        let others = [".work-of-somebody", "c95a396fd86c4f23", "0.1.1"];
+        let others = others.map(|name| folder.path().join(name));
+        for path in others.iter().chain([&interrupted]) {
+            write_atomic(&path.join("a"), b"x").unwrap();
+        }
+        drop(WorkFolder::new(folder.path()).unwrap());
+        assert!(interrupted.exists(), "somebody may still work there");
+        forget_interrupted(folder.path(), Duration::ZERO);
+        assert!(!interrupted.exists());
+        assert_eq!(others.map(|path| path.join("a").exists()), [true; 3]);
+        forget_interrupted(&folder.path().join("nothing"), Duration::ZERO);
     }
 }
