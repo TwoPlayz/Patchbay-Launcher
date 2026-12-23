@@ -5,6 +5,8 @@
 //! own, together with what is outside of all of them. `// harm: text` is what `signs_of_harm` has to say about
 //! it; without that line it must not accuse anybody.
 
+// Without the path, rustfmt would look into tests/fixtures.
+#[path = "support"]
 mod support {
     pub mod game;
     pub mod sdk;
@@ -29,7 +31,10 @@ struct Case {
 }
 
 fn cases(text: &str) -> Vec<Case> {
-    let mut names: Vec<&str> = text.lines().filter_map(|line| line.strip_prefix("#if ")).collect();
+    let mut names: Vec<&str> = text
+        .lines()
+        .filter_map(|line| line.strip_prefix("#if "))
+        .collect();
     if names.is_empty() {
         names.push("");
     }
@@ -37,7 +42,11 @@ fn cases(text: &str) -> Vec<Case> {
 }
 
 fn case(text: &str, name: &str) -> Case {
-    let mut case = Case { name: name.to_owned(), side: "client".to_owned(), ..Case::default() };
+    let mut case = Case {
+        name: name.to_owned(),
+        side: "client".to_owned(),
+        ..Case::default()
+    };
     let mut region = "";
     for (index, line) in text.lines().enumerate() {
         match line.strip_prefix("#if ") {
@@ -50,7 +59,11 @@ fn case(text: &str, name: &str) -> Case {
         }
         let trimmed = line.trim();
         if let Some((_, codes)) = line.split_once("//~ ") {
-            case.expected.extend(codes.split_whitespace().map(|code| (code.to_owned(), index + 1)));
+            case.expected.extend(
+                codes
+                    .split_whitespace()
+                    .map(|code| (code.to_owned(), index + 1)),
+            );
         } else if let Some(code) = trimmed.strip_prefix("// expect: ") {
             case.expected.push((code.to_owned(), 0));
         } else if let Some(side) = trimmed.strip_prefix("// side: ") {
@@ -91,20 +104,41 @@ fn check(file: &str, case: &Case) -> Result<(), String> {
     if !case.has_entry {
         sources.push(fixtures().join("shared/Entry.cs"));
     }
-    let name =
-        format!("{}{}", file.trim_end_matches(".cs"), if case.name.is_empty() { "" } else { "_" }) + &case.name;
+    let name = format!(
+        "{}{}",
+        file.trim_end_matches(".cs"),
+        if case.name.is_empty() { "" } else { "_" }
+    ) + &case.name;
     let mut compiler = WORLD.compiler();
     compiler.options = vec![
         "/unsafe".to_owned(),
-        format!("/define:{}", if case.name.is_empty() { "NONE_OF_THEM" } else { &case.name }),
+        format!(
+            "/define:{}",
+            if case.name.is_empty() {
+                "NONE_OF_THEM"
+            } else {
+                &case.name
+            }
+        ),
     ];
     if case.is_optimized {
         compiler.options.push("/optimize+".to_owned());
     }
-    let dll = compiler.compile(&name, if case.is_optimized { "release" } else { "debug" }, &sources);
+    let dll = compiler.compile(
+        &name,
+        if case.is_optimized {
+            "release"
+        } else {
+            "debug"
+        },
+        &sources,
+    );
 
     let side = format!("side = \"{}\"", case.side);
-    let hosts = case.hosts.as_ref().map(|hosts| format!("\n\n[internet]\nhosts = [{hosts}]"));
+    let hosts = case
+        .hosts
+        .as_ref()
+        .map(|hosts| format!("\n\n[internet]\nhosts = [{hosts}]"));
     let rest = format!("abilities = []{}", hosts.unwrap_or_default());
     let manifest = manifest("tester.fixture", &[&format!("{name}.dll")], &side, &rest);
     let subject = patchbay_check::Mod::new(manifest, vec![load(&dll)]).with_sources(fixtures());
@@ -115,7 +149,10 @@ fn check(file: &str, case: &Case) -> Result<(), String> {
         .diagnostics
         .iter()
         .map(|problem| {
-            format!("    {} {} {:?} {:?}", problem.code.id, problem.message, problem.notes, problem.help)
+            format!(
+                "    {} {} {:?} {:?}",
+                problem.code.id, problem.message, problem.notes, problem.help
+            )
         })
         .collect();
     if found != case.expected {
@@ -133,7 +170,10 @@ fn check(file: &str, case: &Case) -> Result<(), String> {
         None => harm.is_empty(),
     };
     if !is_right {
-        return Err(format!("{file} {}: expected harm {:?}, found {harm:?}", case.name, case.harm));
+        return Err(format!(
+            "{file} {}: expected harm {:?}, found {harm:?}",
+            case.name, case.harm
+        ));
     }
     Ok(())
 }
@@ -148,7 +188,15 @@ fn every_fixture_gets_exactly_the_expected_diagnostics() {
             let text = std::fs::read_to_string(&path).unwrap();
             // Authors ship both, and the IL differs.
             for is_optimized in [false, true] {
-                work.extend(cases(&text).into_iter().map(|case| (file.clone(), Case { is_optimized, ..case })));
+                work.extend(cases(&text).into_iter().map(|case| {
+                    (
+                        file.clone(),
+                        Case {
+                            is_optimized,
+                            ..case
+                        },
+                    )
+                }));
             }
         }
     }
@@ -160,17 +208,28 @@ fn every_fixture_gets_exactly_the_expected_diagnostics() {
     std::thread::scope(|scope| {
         for _ in 0..12 {
             scope.spawn(|| {
-                while let Some((file, case)) = work.get(next.fetch_add(1, std::sync::atomic::Ordering::Relaxed)) {
+                while let Some((file, case)) =
+                    work.get(next.fetch_add(1, std::sync::atomic::Ordering::Relaxed))
+                {
                     let result = std::panic::catch_unwind(|| check(file, case));
                     match result {
                         Ok(Ok(())) => {}
                         Ok(Err(problem)) => problems.lock().unwrap().push(problem),
-                        Err(_) => problems.lock().unwrap().push(format!("{file} {}: see above", case.name)),
+                        Err(_) => problems
+                            .lock()
+                            .unwrap()
+                            .push(format!("{file} {}: see above", case.name)),
                     }
                 }
             });
         }
     });
     let problems = problems.into_inner().unwrap();
-    assert!(problems.is_empty(), "{} of {} fixtures:\n{}", problems.len(), work.len(), problems.join("\n"));
+    assert!(
+        problems.is_empty(),
+        "{} of {} fixtures:\n{}",
+        problems.len(),
+        work.len(),
+        problems.join("\n")
+    );
 }
