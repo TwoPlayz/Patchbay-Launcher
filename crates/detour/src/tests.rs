@@ -426,3 +426,31 @@ fn survives_hooking_while_other_threads_run_the_function() {
     });
     assert_eq!(unsafe { pb_test_rip(1) }, 41);
 }
+
+/// Threads are suspended wherever they are, so one of them often holds the lock of the heap. If this
+/// stops and never ends, something was allocated or freed before they went on.
+#[test]
+fn survives_hooking_while_other_threads_use_the_heap() {
+    let _turn = turn();
+    let stop = AtomicBool::new(false);
+    std::thread::scope(|scope| {
+        for worker in 0..6 {
+            let stop = &stop;
+            scope.spawn(move || {
+                let mut size = 1000 + worker;
+                while !stop.load(Ordering::Relaxed) {
+                    // Many different sizes, because Windows needs no lock for one that is used often.
+                    size = size * 31 % 60_013;
+                    std::hint::black_box(vec![0u8; size + 1]);
+                }
+            });
+        }
+        let mut engine = engine();
+        for _ in 0..500 {
+            let hook = hook(&mut engine, pb_test_rip as *const c_void, Probe::leak(10)).unwrap();
+            unsafe { engine.remove(&hook) }.unwrap();
+        }
+        stop.store(true, Ordering::Relaxed);
+    });
+    assert_eq!(unsafe { pb_test_rip(1) }, 41);
+}

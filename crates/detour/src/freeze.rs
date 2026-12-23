@@ -60,10 +60,10 @@ impl Suspended {
         range: core::ops::Range<usize>,
         forward: &dyn Fn(usize) -> Option<usize>,
     ) -> Self {
-        // Collect first: once threads are suspended nothing may allocate, because one of them could
-        // be holding the heap lock.
+        // Collect first: once threads are suspended nothing may allocate or free, because one of them
+        // could be holding the heap lock. So the context is not in a box either.
         let mut threads = open_other_threads();
-        let mut context: Box<AlignedContext> = Box::new(unsafe { core::mem::zeroed() });
+        let mut context: AlignedContext = unsafe { core::mem::zeroed() };
         threads.retain(|&thread| {
             let suspended = unsafe { SuspendThread(thread) } != u32::MAX;
             if !suspended {
