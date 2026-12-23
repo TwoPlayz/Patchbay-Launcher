@@ -1,0 +1,105 @@
+# Makes a release after a push to main that raises the version in Cargo.toml, if docs/releases has a
+# file that says what is new. After every other push the first job ends and the others do not start.
+# docs/RELEASING.md describes it.
+#
+# The job that compiles may only read. The one that may write runs nothing from this repository. No job
+# uses a cache, so nothing that a pull request has made can get into a release.
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One after the other. The second of two runs finds the release of the first one and ends.
+concurrency:
+  group: release
+
+jobs:
+  decide:
+    # Somebody could start it by hand on another branch.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      # Empty if there is nothing to release.
+      version: ${{ steps.decide.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: decide
+        shell: pwsh
+        run: |
+          $cargo = Get-Content -LiteralPath Cargo.toml -Raw
+          $version = [regex]::Match($cargo, '(?m)^version = "([0-9A-Za-z.+-]+)"').Groups[1].Value
+          if (-not $version) { throw 'Cargo.toml has no version.' }
+          # The whole list, because a question for one release has the same answer if GitHub has a problem.
+          $released = gh release list --repo $env:GITHUB_REPOSITORY --limit 1000 --json tagName --jq '.[].tagName'
+          if ($LASTEXITCODE) { throw 'GitHub does not say which releases there are.' }
+          if ($released -ccontains "v$version") {
+              "Patchbay $version is released already."
+          } elseif (-not (Test-Path -LiteralPath "docs/releases/$version.md")) {
+              "Patchbay $version is not released yet, and docs/releases/$version.md does not say what is new."
+          } else {
+              "Patchbay $version will be released."
+              "version=$version" >> $env:GITHUB_OUTPUT
+          }
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  build:
+    needs: decide
+    if: needs.decide.outputs.version != ''
+    runs-on: windows-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        # The scripts are made for the PowerShell that every Windows has.
+        shell: powershell
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: scripts\setup.ps1 -Yes
+      # The script that collects the licenses wants to have all libraries.
+      - run: cargo fetch --locked --target x86_64-pc-windows-msvc
+      - run: cargo test --workspace --locked
+      - run: .dotnet\dotnet.exe run --project managed\Patchbay.Tests
+      - run: scripts\release.ps1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release
+          path: |
+            .dev/release/Patchbay.exe
+            .dev/release/Patchbay-Dev.zip
+          # It takes everything in .dev for hidden.
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: [decide, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/releases
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+          path: release
+      - run: >
+          gh release create "v$VERSION" release/Patchbay.exe release/Patchbay-Dev.zip
+          --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA"
+          --title "Patchbay $VERSION" --notes-file "docs/releases/$VERSION.md"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.decide.outputs.version }}
