@@ -6,7 +6,7 @@ use patchbay_core::files::write_atomic;
 use patchbay_core::home::Settings;
 use patchbay_core::instance::Change;
 use patchbay_gameapi::{Build, GameApi};
-use patchbay_launcher::backend::{Backend, RegistryAddress};
+use patchbay_launcher::backend::{Backend, RegistryAddress, VERSION};
 use patchbay_launcher::demo;
 use patchbay_launcher::prepare::{Analyse, Prepare, Target};
 use patchbay_plan::{CodeFile, FORMAT, ModEntry, Mode, Plan, Play};
@@ -333,7 +333,7 @@ fn missing_files_of_patchbay_are_one_problem_with_a_way_out() {
     let folder = TempDir::new().unwrap();
     let backend = demo(folder.path());
     let game = backend.find_game(None, Task::quiet()).unwrap().game.folder;
-    std::fs::remove_dir_all(backend.home.components("0.1.0")).unwrap();
+    std::fs::remove_dir_all(backend.home.components(VERSION)).unwrap();
     let mut found = backend.examine("main", None, None, Task::quiet()).problems;
     found.retain(|problem| problem.code == &codes::COMPONENTS_MISSING);
     assert_eq!(found.len(), 1, "{found:?}");

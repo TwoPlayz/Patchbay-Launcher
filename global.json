@@ -1,6 +1,6 @@
 {
   "sdk": {
-    "version": "10.0.400",
+    "version": "10.0.405",
     "rollForward": "latestFeature",
     "paths": [".dotnet", "$host$"],
     "errorMessage": "Patchbay needs the .NET 10 SDK. Run scripts/setup.ps1 to install a private copy into .dotnet."

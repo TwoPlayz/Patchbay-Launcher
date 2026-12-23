@@ -1,0 +1,755 @@
+// What Patchbay.Game and the example mods use of the game, for computers that do not have it: names
+// only, no code. Made by scripts/reference.ps1. docs/RELEASING.md says when to make it again.
+
+build 0efd7202b22a986c7103704a353b9224019a9eba2d4b7d3122aab48fab98aa36 e9e01f31ca0af259d01011807e8199a9ab757457d3edd4d28ba2226db2b2c72d
+
+class Cysharp.Threading.Tasks.UniTask : Patchbay.Interop.Il2CppStruct
+    Cysharp.Threading.Tasks.UniTask+Awaiter GetAwaiter()
+
+class Cysharp.Threading.Tasks.UniTask+Awaiter : Patchbay.Interop.Il2CppStruct
+    bool IsCompleted { get; }
+    void GetResult()
+
+class Cysharp.Threading.Tasks.UniTask_1`1 : Patchbay.Interop.Il2CppStruct
+    Cysharp.Threading.Tasks.UniTask_1`1+Awaiter<T0> GetAwaiter()
+    static Cysharp.Threading.Tasks.UniTask op_Implicit(Cysharp.Threading.Tasks.UniTask_1`1<T0> self)
+
+class Cysharp.Threading.Tasks.UniTask_1`1+Awaiter : Patchbay.Interop.Il2CppStruct
+    bool IsCompleted { get; }
+    T0 GetResult()
+
+class Gilzoide.FlexUi.FlexLayout : UnityEngine.MonoBehaviour
+    Gilzoide.FlexUi.Yoga.YGValue Width { set; }
+    Gilzoide.FlexUi.Yoga.YGValue Height { get; set; }
+    Gilzoide.FlexUi.Yoga.YGValue PaddingLeft { set; }
+    Gilzoide.FlexUi.Yoga.YGValue PaddingRight { set; }
+    float GapRow { get; set; }
+    void RefreshRootLayout()
+
+enum Gilzoide.FlexUi.Yoga.Unit : int
+    Point = 1
+
+struct Gilzoide.FlexUi.Yoga.YGValue size 8
+    float Value at 0
+    Gilzoide.FlexUi.Yoga.Unit Unit at 4
+    static Gilzoide.FlexUi.Yoga.YGValue Auto { get; }
+    static Gilzoide.FlexUi.Yoga.YGValue op_Implicit(float value)
+
+class Il2CppSystem.Action_1`1 : Patchbay.Interop.Il2CppDelegate
+    void Invoke(T0)
+    static Il2CppSystem.Action_1`1<T0> op_Implicit(System.Action`1<T0> handler)
+
+class Il2CppSystem.Collections.Generic.IReadOnlyList_1`1 : Patchbay.Interop.Il2CppObject
+
+class Il2CppSystem.Collections.Generic.List_1`1 : Patchbay.Interop.Il2CppObject
+    int Count { get; }
+    T0 Item[int] { get; }
+
+class Il2CppSystem.Collections.Generic.Queue_1`1 : Patchbay.Interop.Il2CppObject
+    int Count { get; }
+    T0 Dequeue()
+
+class Il2CppSystem.Func_1`1 : Patchbay.Interop.Il2CppDelegate
+    T0 Invoke()
+    static Il2CppSystem.Func_1`1<T0> op_Implicit(System.Func`1<T0> handler)
+
+struct Il2CppSystem.Guid size 16
+    static Il2CppSystem.Guid Parse(string)
+    static bool op_Equality(Il2CppSystem.Guid a, Il2CppSystem.Guid b)
+    static bool op_Inequality(Il2CppSystem.Guid a, Il2CppSystem.Guid b)
+
+class Il2CppSystem.Threading.CancellationToken : Patchbay.Interop.Il2CppStruct
+    static bool op_Equality(Il2CppSystem.Threading.CancellationToken left, Il2CppSystem.Threading.CancellationToken right)
+    static bool op_Inequality(Il2CppSystem.Threading.CancellationToken left, Il2CppSystem.Threading.CancellationToken right)
+
+class Il2CppSystem.Threading.CancellationTokenSource : Patchbay.Interop.Il2CppObject
+    Il2CppSystem.Threading.CancellationToken Token { get; }
+    .ctor(struct Patchbay.Interop.ObjectPointer)
+    .ctor()
+    void Cancel()
+    void Cancel(bool)
+
+class RebirthApiClient.Core.Result : Patchbay.Interop.Il2CppStruct
+
+class RebirthApiClient.Unity.RebirthApiManager : Patchbay.Interop.Il2CppObject
+    bool IsLoggedIn { get; }
+
+class RebirthClient.Common.GlobalVariables : UnityEngine.MonoBehaviour
+    static RebirthClient.Common.Loading.LoadingManager LoadingManager { get; }
+    static RebirthClient.Common.Players.PlayerContainer Players { get; }
+    static RebirthApiClient.Unity.RebirthApiManager GameServer { get; }
+    static RebirthClient.Common.Players.Network.SocialManager Social { get; }
+
+class RebirthClient.Common.Integration.Multiplayer.PlatformRoomJoinUtils : Patchbay.Interop.Il2CppObject
+    static bool TryGetAdvertisedPayload(out string)
+
+class RebirthClient.Common.Loading.LoadingManager : Patchbay.Interop.Il2CppObject
+    RebirthClient.Common.Loading.SceneIndex CurrentScene { get; }
+    bool IsLoading { get; }
+
+class RebirthClient.Common.Loading.LoadingScreen : UnityEngine.MonoBehaviour
+    TMPro.TMP_Text _statusText { get; }
+    void UpdateStatusText(string, bool isInitialLoad)
+
+enum RebirthClient.Common.Loading.SceneIndex : int
+    Menu = 1
+    Gameplay = 2
+
+class RebirthClient.Common.Localization.LocalizeText : UnityEngine.MonoBehaviour
+    void SetTextDirectly(string text)
+
+class RebirthClient.Common.Menu.AsyncButtonNavigatable : RebirthClient.Common.Menu.Navigatable
+    UnityEngine.Events.UnityEvent_1`1<RebirthClient.Common.Menu.AsyncButtonNavigatable+Context> _onSubmitAsync { set; }
+    UnityEngine.Events.UnityEvent _onSelected { get; set; }
+    void AddOnSubmitAsyncListener(UnityEngine.Events.UnityAction_1`1<RebirthClient.Common.Menu.AsyncButtonNavigatable+Context>)
+    void AddOnSelectedListener(UnityEngine.Events.UnityAction)
+
+class RebirthClient.Common.Menu.AsyncButtonNavigatable+Context : Patchbay.Interop.Il2CppObject
+
+class RebirthClient.Common.Menu.ButtonNavigatable : RebirthClient.Common.Menu.Navigatable
+    UnityEngine.UI.Button+ButtonClickedEvent _onSubmit { set; }
+    UnityEngine.Events.UnityEvent _onSelected { set; }
+    void AddOnSubmitListener(UnityEngine.Events.UnityAction)
+    void AddOnSelectedListener(UnityEngine.Events.UnityAction)
+
+class RebirthClient.Common.Menu.Dialogs.Dialog : UnityEngine.MonoBehaviour
+    TMPro.TextMeshProUGUI _headerText { get; }
+    TMPro.TextMeshProUGUI _descriptionText { get; }
+    void Dismiss()
+
+class RebirthClient.Common.Menu.Dialogs.DialogManager : UnityEngine.MonoBehaviour
+    bool IsDialogOpen { get; }
+    RebirthClient.Common.Menu.Dialogs.SimpleDialog SpawnSimpleDialog(string, string)
+    RebirthClient.Common.Menu.Dialogs.SimpleDialog SpawnSimpleDialog(string, string, string, Il2CppSystem.Action_1`1<RebirthClient.Common.Menu.Dialogs.Dialog>)
+    RebirthClient.Common.Menu.Dialogs.TwoButtonDialog SpawnTwoButtonDialog(string, string, string, Il2CppSystem.Action_1`1<RebirthClient.Common.Menu.Dialogs.Dialog>, string, Il2CppSystem.Action_1`1<RebirthClient.Common.Menu.Dialogs.Dialog>)
+    RebirthClient.Common.Menu.Dialogs.TextEntryDialog SpawnTextEntryDialog(string, string, string, string, Il2CppSystem.Action_1`1<RebirthClient.Common.Menu.Dialogs.TextEntryDialog>, string, Il2CppSystem.Action_1`1<RebirthClient.Common.Menu.Dialogs.TextEntryDialog>)
+
+class RebirthClient.Common.Menu.Dialogs.SimpleDialog : RebirthClient.Common.Menu.Dialogs.Dialog
+
+class RebirthClient.Common.Menu.Dialogs.TextEntryDialog : RebirthClient.Common.Menu.Dialogs.Dialog
+    TMPro.TMP_InputField InputField { get; }
+
+class RebirthClient.Common.Menu.Dialogs.TwoButtonDialog : RebirthClient.Common.Menu.Dialogs.Dialog
+
+class RebirthClient.Common.Menu.HierarchicalNavGroup : RebirthClient.Common.Menu.NavGroup
+    void SetHierarchyDirty()
+
+class RebirthClient.Common.Menu.MenuManager : UnityEngine.MonoBehaviour
+    RebirthClient.Common.Menu.Pages.PageManager PageManager { get; }
+    RebirthClient.Common.Menu.Dialogs.DialogManager DialogManager { get; }
+    void Start()
+
+class RebirthClient.Common.Menu.NavGroup : UnityEngine.MonoBehaviour
+    bool SelectOnStart { set; }
+    bool HideStandardNavbarEntries { get; set; }
+    string NavbarGreenKey { get; set; }
+    bool Focused { get; }
+    bool IsEmpty { get; }
+    string _onRedKey { get; set; }
+    UnityEngine.Events.UnityEvent _onRed { get; set; }
+    void Focus()
+    void AddOnRedListenerAndKey(UnityEngine.Events.UnityAction, string key)
+
+class RebirthClient.Common.Menu.NavScroller : UnityEngine.MonoBehaviour
+    bool _scrollToSelectionCenter { set; }
+
+class RebirthClient.Common.Menu.Navigatable : UnityEngine.MonoBehaviour
+    bool Locked { get; }
+    void SetLocked(bool)
+
+class RebirthClient.Common.Menu.NotificationData : Patchbay.Interop.Il2CppStruct
+    string LocalizedHeader { set; }
+    string LocalizedDescription { set; }
+    .ctor(struct Patchbay.Interop.ObjectPointer)
+    .ctor()
+
+class RebirthClient.Common.Menu.NotificationManager : UnityEngine.MonoBehaviour
+    int _direction { get; }
+    static Il2CppSystem.Collections.Generic.Queue_1`1<RebirthClient.Common.Menu.NotificationData> _notificationsQueue { get; }
+    bool _isWaitingToGoOffScreen { get; }
+    void QueueNotification(in RebirthClient.Common.Menu.NotificationData)
+    void ProcessNextQueuedNotification()
+
+class RebirthClient.Common.Menu.Pages.Page : UnityEngine.MonoBehaviour
+    RebirthClient.Common.Menu.Pages.PageConfig PageConfig { get; set; }
+    bool IsCurrentPage { get; }
+    RebirthClient.Common.Menu.Pages.PageManager PageManager { get; }
+    UnityEngine.Events.UnityEvent _onRed { get; set; }
+    void PlaySubmitSound()
+    void PlayBackSound()
+
+class RebirthClient.Common.Menu.Pages.PageConfig : UnityEngine.Object
+    bool PreventPlayerMenuOpening { set; }
+    bool IgnoreWhenSaving { set; }
+
+class RebirthClient.Common.Menu.Pages.PageManager : UnityEngine.MonoBehaviour
+    RebirthClient.Common.Menu.Pages.PageConfig CurrentPageConfig { get; }
+    RebirthClient.Common.Menu.Pages.Page CurrentPage { get; }
+    bool Transitioning { get; }
+    int PageDepth { get; }
+    void Awake()
+    void PushPage(RebirthClient.Common.Menu.Pages.PageConfig)
+    void PopPage()
+
+class RebirthClient.Common.Menu.PremiumButtonNavigatable : RebirthClient.Common.Menu.AsyncButtonNavigatable
+
+class RebirthClient.Common.Menu.Settings.CarouselField : RebirthClient.Common.Menu.Navigatable
+    int Value { get; }
+    bool _disableLocalization { set; }
+    UnityEngine.Events.UnityEvent_1`1<int> _onValueChanged { set; }
+    void Initialize(int value, Il2CppSystem.Collections.Generic.IReadOnlyList_1`1<string>, string)
+    void AddListener(UnityEngine.Events.UnityAction_1`1<int>)
+    void SetValueWithoutNotify(int value)
+
+class RebirthClient.Common.Menu.SliderField : RebirthClient.Common.Menu.Navigatable
+    double Value { get; }
+    TMPro.TMP_Text _valueText { get; }
+    UnityEngine.Events.UnityEvent_1`1<double> _onValueChanged { set; }
+    void Initialize(double value)
+    void Initialize(double value, UnityEngine.Events.UnityAction_1`1<double>, struct System.Nullable`1<double>, struct System.Nullable`1<double>, struct System.Nullable`1<double>, struct System.Nullable`1<int>, struct System.Nullable`1<bool>, string, struct System.Nullable`1<bool>)
+    void Initialize(float value, UnityEngine.Events.UnityAction_1`1<float>, struct System.Nullable`1<float>, struct System.Nullable`1<float>, struct System.Nullable`1<float>, struct System.Nullable`1<int>, struct System.Nullable`1<bool>, string, struct System.Nullable`1<bool>)
+    void Initialize(int value, UnityEngine.Events.UnityAction_1`1<int>, struct System.Nullable`1<int>, struct System.Nullable`1<int>, struct System.Nullable`1<int>, struct System.Nullable`1<int>, string)
+    void SetValueWithoutNotify(double value)
+    void SetValueWithoutNotify(float value)
+    void SetValueWithoutNotify(int value)
+
+class RebirthClient.Common.Menu.ToggleField : RebirthClient.Common.Menu.Navigatable
+    bool Value { get; }
+    UnityEngine.Events.UnityEvent_1`1<bool> _onValueChanged { set; }
+    void Initialize(bool value, UnityEngine.Events.UnityAction_1`1<bool>)
+    void SetValueWithoutNotify(bool value)
+
+enum RebirthClient.Common.Players.Network.PlatformEventTransition : int
+    ToPrivateParty = 1
+
+class RebirthClient.Common.Players.Network.SocialManager : Patchbay.Interop.Il2CppObject
+    int RoomMemberCount { get; }
+    bool IsInRoom { get; }
+    bool _deferPlatformInvites { get; }
+    void ReportServerError(RebirthApiClient.Core.Result result)
+    Cysharp.Threading.Tasks.UniTask_1`1<bool> EnsureRoom(Il2CppSystem.Threading.CancellationToken)
+    Cysharp.Threading.Tasks.UniTask LeaveRoom()
+    Cysharp.Threading.Tasks.UniTask_1`1<bool> JoinRoomWithKey(Il2CppSystem.Guid roomId, string joinKey, bool, Il2CppSystem.Threading.CancellationToken, Il2CppSystem.Func_1`1<Cysharp.Threading.Tasks.UniTask>)
+    void ApplyJoinedRoomState()
+    void RequestPlatformEventTransition(RebirthClient.Common.Players.Network.PlatformEventTransition)
+    void OnPlatformInviteAccepted(Il2CppSystem.Guid roomId, string joinKey)
+
+class RebirthClient.Common.Players.Player : Patchbay.Interop.Il2CppObject
+
+class RebirthClient.Common.Players.PlayerContainer : Patchbay.Interop.Il2CppObject
+    int TryGetPlayerIndex(RebirthClient.Common.Players.Player player)
+
+class RebirthClient.Common.Visuals.Highway.HighwayColorConfig : UnityEngine.Object
+    UnityEngine.Color Red { get; set; }
+    UnityEngine.Color Orange { get; set; }
+    UnityEngine.Color Yellow { get; set; }
+    UnityEngine.Color Green { get; set; }
+    UnityEngine.Color Blue { get; set; }
+
+class RebirthClient.Common.Visuals.Highway.HighwayConfigSource : UnityEngine.Object
+    RebirthClient.Common.Visuals.Highway.HighwayColorConfig _colors { get; }
+
+class RebirthClient.Common.Visuals.Highway.HighwayExtensions : Patchbay.Interop.Il2CppObject
+    nameof InstantiateHighway
+
+class RebirthClient.Gameplay.Controllers.FiveFretController : RebirthClient.Gameplay.Controllers.PlayerController
+    RebirthCommon.Engine.Interfaces.IEngineControl EngineControl { get; }
+    RebirthCommon.Engine.Engine_3`3<RebirthCommon.Engine.Guitar.GuitarNoteGroup, RebirthCommon.Engine.Guitar.GuitarTrack, RebirthCommon.Engine.Events.GuitarEngineEvents> _engine { get; }
+
+class RebirthClient.Gameplay.Controllers.FourLaneDrumsController : RebirthClient.Gameplay.Controllers.PlayerController
+    RebirthCommon.Engine.Interfaces.IEngineControl EngineControl { get; }
+    RebirthCommon.Engine.Engine_3`3<RebirthCommon.Engine.Drums.DrumNoteGroup, RebirthCommon.Engine.Drums.DrumTrack, RebirthCommon.Engine.Events.DrumsEngineEvents> _engine { get; }
+
+class RebirthClient.Gameplay.Controllers.PadController : RebirthClient.Gameplay.Controllers.PlayerController
+    RebirthCommon.Engine.Interfaces.IEngineControl EngineControl { get; }
+    RebirthCommon.Engine.Engine_3`3<RebirthCommon.Engine.GamePad.PadNoteGroup, RebirthCommon.Engine.GamePad.PadTrack, RebirthCommon.Engine.Events.PadEngineEvents> _engine { get; }
+
+class RebirthClient.Gameplay.Controllers.PlayerController : UnityEngine.MonoBehaviour
+    RebirthCommon.Engine.Interfaces.IEngineControl EngineControl { get; }
+    RebirthClient.Common.Players.Player Player { get; }
+    RebirthCommon.Info.InstrumentSelection Part { get; }
+
+class RebirthClient.Gameplay.Controllers.VocalsController : RebirthClient.Gameplay.Controllers.PlayerController
+    RebirthCommon.Engine.Interfaces.IEngineControl EngineControl { get; }
+    RebirthCommon.Engine.Engine_3`3<RebirthCommon.Engine.Vocals.VocalEngineNote, RebirthCommon.Engine.Vocals.VocalsEngineTrack, RebirthCommon.Engine.Events.VocalsEngineEvents> _engine { get; }
+
+class RebirthClient.Gameplay.GameplayManager : UnityEngine.MonoBehaviour
+    RebirthCommon.Parsing.Microseconds SongTime { get; }
+    RebirthCommon.Parsing.Microseconds EndTime { get; }
+    int SongSpeedPercentage { get; }
+    bool Paused { get; }
+    RebirthCommon.Info.GameplayType GameplayType { get; }
+    RebirthCommon.Info.GameplayMode GameplayMode { get; }
+    RebirthCommon.Song.SongEntry SongEntry { get; }
+    int BandNotesHit { get; }
+    int BandTotalNotes { get; }
+    int BandScore { get; }
+    int BandStreak { get; }
+    float BandAccuracy { get; }
+    float BandHealth { get; }
+    float BandStars { get; }
+    Il2CppSystem.Collections.Generic.List_1`1<RebirthClient.Gameplay.Controllers.PlayerController> _controllers { get; }
+    bool _songStarted { get; }
+    bool _songEndHandled { get; }
+    void Awake()
+    void OnDestroy()
+    void FinishSong()
+
+class RebirthClient.Menu.CreatePartyMenu.CreatePartyMenu : UnityEngine.MonoBehaviour
+    UnityEngine.GameObject _loggedInState { get; }
+    void Awake()
+    static bool IsInPrivateParty()
+
+class RebirthClient.Menu.CreatePartyMenu.CreatePrivateParty : UnityEngine.MonoBehaviour
+    UnityEngine.Transform _partyListContainer { get; }
+    RebirthClient.Common.Menu.Pages.Page _currentPage { get; }
+    TMPro.TextMeshProUGUI _gameTipText { get; }
+    void OnDisable()
+    void InviteMoreFriends()
+    void RefreshGameTip()
+    void UpdatePartyType(int)
+
+class RebirthClient.Menu.FriendsMenu.FriendListMenu : UnityEngine.MonoBehaviour
+    void LeaveIfAlone()
+
+class RebirthClient.Menu.MainMenu.MainMenu : UnityEngine.MonoBehaviour
+    UnityEngine.CanvasGroup _mainSubMenu { get; }
+    Patchbay.Interop.Il2CppArray`1<UnityEngine.CanvasGroup> _allPreviews { get; set; }
+    void Awake()
+    void ShowPreview(UnityEngine.CanvasGroup preview)
+    void PushPartyMenu()
+
+class RebirthClient.Menu.SettingsMenu.SettingsMenu : UnityEngine.MonoBehaviour
+    UnityEngine.GameObject _generalSettingsTab { get; }
+    UnityEngine.GameObject _audioSettingsTab { get; }
+    UnityEngine.GameObject _graphicsSettingsTab { get; }
+    UnityEngine.GameObject _accountSettingsTab { get; }
+    UnityEngine.GameObject _creditsTab { get; }
+
+class RebirthClient.Menu.SplashScreen.SplashScreen : UnityEngine.MonoBehaviour
+    bool _viewingLegal { get; }
+
+class RebirthClient.WaitingForHostUnreadyScreen : UnityEngine.MonoBehaviour
+
+struct RebirthCommon.Engine.Drums.DrumNoteGroup size 12
+
+class RebirthCommon.Engine.Drums.DrumTrack : Patchbay.Interop.Il2CppObject
+
+class RebirthCommon.Engine.EngineConfig : Patchbay.Interop.Il2CppObject
+    bool IsBot { get; }
+    bool IsRemotePlayer { get; }
+    bool IsReplay { get; }
+
+class RebirthCommon.Engine.Engine_3`3 : Patchbay.Interop.Il2CppObject
+    T2 Events { get; }
+
+class RebirthCommon.Engine.Events.DrumsEngineEvents : RebirthCommon.Engine.Events.EngineEvents_1`1<RebirthCommon.Engine.Drums.DrumNoteGroup>
+
+class RebirthCommon.Engine.Events.EngineEvents_1`1 : Patchbay.Interop.Il2CppObject
+    event RebirthCommon.Engine.Events.EngineEvents_1`1+NoteHitEvent+Handler<T0> OnNoteHit
+    event RebirthCommon.Engine.Events.EngineEvents_1`1+NoteMissEvent+Handler<T0> OnNoteMiss
+    event System.Action`4<int, bool, bool, bool> OnStreakBreak
+
+class RebirthCommon.Engine.Events.EngineEvents_1`1+NoteHitEvent : Patchbay.Interop.Il2CppDelegate
+    void Invoke(in T0 note, int, RebirthCommon.Engine.JudgementResult judgement, int)
+    static RebirthCommon.Engine.Events.EngineEvents_1`1+NoteHitEvent<T0> op_Implicit(RebirthCommon.Engine.Events.EngineEvents_1`1+NoteHitEvent+Handler<T0> handler)
+
+delegate RebirthCommon.Engine.Events.EngineEvents_1`1+NoteHitEvent+Handler
+    void Invoke(in T0 note, int, RebirthCommon.Engine.JudgementResult judgement, int)
+
+class RebirthCommon.Engine.Events.EngineEvents_1`1+NoteMissEvent : Patchbay.Interop.Il2CppDelegate
+    void Invoke(in T0 note, int)
+    static RebirthCommon.Engine.Events.EngineEvents_1`1+NoteMissEvent<T0> op_Implicit(RebirthCommon.Engine.Events.EngineEvents_1`1+NoteMissEvent+Handler<T0> handler)
+
+delegate RebirthCommon.Engine.Events.EngineEvents_1`1+NoteMissEvent+Handler
+    void Invoke(in T0 note, int)
+
+class RebirthCommon.Engine.Events.GuitarEngineEvents : RebirthCommon.Engine.Events.EngineEvents_1`1<RebirthCommon.Engine.Guitar.GuitarNoteGroup>
+
+class RebirthCommon.Engine.Events.PadEngineEvents : RebirthCommon.Engine.Events.EngineEvents_1`1<RebirthCommon.Engine.GamePad.PadNoteGroup>
+
+class RebirthCommon.Engine.Events.VocalsEngineEvents : RebirthCommon.Engine.Events.EngineEvents_1`1<RebirthCommon.Engine.Vocals.VocalEngineNote>
+    event System.Action`2<RebirthCommon.Engine.Vocals.VocalEngineLyricPhrase, RebirthCommon.Engine.JudgementResult> OnPhraseHitEvent
+    event System.Action`1<RebirthCommon.Engine.Vocals.VocalEngineLyricPhrase> OnPhraseMissEvent
+
+struct RebirthCommon.Engine.GamePad.PadNoteGroup size 20
+
+class RebirthCommon.Engine.GamePad.PadTrack : Patchbay.Interop.Il2CppObject
+
+struct RebirthCommon.Engine.Guitar.GuitarNoteGroup size 16
+
+class RebirthCommon.Engine.Guitar.GuitarTrack : Patchbay.Interop.Il2CppObject
+
+class RebirthCommon.Engine.Interfaces.IEngineControl : Patchbay.Interop.Il2CppObject
+    RebirthCommon.Engine.EngineConfig GetConfig()
+
+enum RebirthCommon.Engine.JudgementResult : int
+    Miss = 0
+    Okay = 1
+    Good = 2
+    Great = 3
+    Perfect = 4
+    Max = 5
+
+class RebirthCommon.Engine.Vocals.VocalEngineLyricPhrase : Patchbay.Interop.Il2CppObject
+
+struct RebirthCommon.Engine.Vocals.VocalEngineNote size 32
+
+class RebirthCommon.Engine.Vocals.VocalsEngineTrack : Patchbay.Interop.Il2CppObject
+
+enum RebirthCommon.Info.Difficulty : byte
+    Beginner = 0
+    Easy = 1
+    Medium = 2
+    Hard = 3
+    Expert = 4
+    ExpertPlus = 5
+
+enum RebirthCommon.Info.GameplayMode : byte
+    Judgements = 1
+
+enum RebirthCommon.Info.GameplayType : byte
+    Quickplay = 0
+    Practice = 1
+    Campaign = 2
+    Karaoke = 3
+
+enum RebirthCommon.Info.Instrument : byte
+    FiveFretGuitar = 0
+    FiveFretRhythm = 2
+    FourLaneDrums = 20
+    ProDrums = 21
+    FourLanePad = 30
+    FiveLanePad = 31
+    Vocals = 50
+    Harmony = 51
+
+struct RebirthCommon.Info.InstrumentSelection size 16
+    RebirthCommon.Info.Instrument Instrument { get; }
+    RebirthCommon.Info.Difficulty Difficulty { get; }
+
+struct RebirthCommon.Parsing.Microseconds size 8
+    long Value { get; }
+    static bool op_Equality(RebirthCommon.Parsing.Microseconds left, RebirthCommon.Parsing.Microseconds right)
+    static bool op_Inequality(RebirthCommon.Parsing.Microseconds left, RebirthCommon.Parsing.Microseconds right)
+    static bool op_LessThan(RebirthCommon.Parsing.Microseconds left, RebirthCommon.Parsing.Microseconds right)
+    static bool op_GreaterThan(RebirthCommon.Parsing.Microseconds left, RebirthCommon.Parsing.Microseconds right)
+    static bool op_GreaterThanOrEqual(RebirthCommon.Parsing.Microseconds left, RebirthCommon.Parsing.Microseconds right)
+    static bool op_LessThanOrEqual(RebirthCommon.Parsing.Microseconds left, RebirthCommon.Parsing.Microseconds right)
+    static RebirthCommon.Parsing.Microseconds op_Addition(RebirthCommon.Parsing.Microseconds left, RebirthCommon.Parsing.Microseconds right)
+    static RebirthCommon.Parsing.Microseconds op_Subtraction(RebirthCommon.Parsing.Microseconds left, RebirthCommon.Parsing.Microseconds right)
+    static RebirthCommon.Parsing.Microseconds op_Addition(RebirthCommon.Parsing.Microseconds left, long right)
+    static RebirthCommon.Parsing.Microseconds op_Subtraction(RebirthCommon.Parsing.Microseconds left, long right)
+    static RebirthCommon.Parsing.Microseconds op_Multiply(RebirthCommon.Parsing.Microseconds microseconds, double)
+    static RebirthCommon.Parsing.Microseconds op_Multiply(double, RebirthCommon.Parsing.Microseconds microseconds)
+    static RebirthCommon.Parsing.Microseconds op_Division(RebirthCommon.Parsing.Microseconds left, double)
+    static double op_Division(RebirthCommon.Parsing.Microseconds value, RebirthCommon.Parsing.Microseconds)
+    static RebirthCommon.Parsing.Microseconds op_UnaryNegation(RebirthCommon.Parsing.Microseconds value)
+    static RebirthCommon.Parsing.Microseconds op_UnaryPlus(RebirthCommon.Parsing.Microseconds value)
+    static RebirthCommon.Parsing.Microseconds op_Increment(RebirthCommon.Parsing.Microseconds value)
+    static RebirthCommon.Parsing.Microseconds op_Decrement(RebirthCommon.Parsing.Microseconds value)
+
+class RebirthCommon.Song.SongEntry : Patchbay.Interop.Il2CppObject
+    string Id { get; }
+    RebirthCommon.Song.SongInfo Song { get; }
+
+class RebirthCommon.Song.SongInfo : Patchbay.Interop.Il2CppStruct
+    RebirthCommon.Song.StringGroup Name { get; }
+    Patchbay.Interop.Il2CppArray`1<RebirthCommon.Song.StringGroup> Artist { get; }
+    RebirthCommon.Song.StringGroup Album { get; }
+    Patchbay.Interop.Il2CppArray`1<string> Genre { get; }
+    int Year { get; }
+    long SongLength { get; }
+
+class RebirthCommon.Song.StringGroup : Patchbay.Interop.Il2CppStruct
+    string Original { get; }
+    static string op_Implicit(in RebirthCommon.Song.StringGroup)
+    static bool op_Inequality(RebirthCommon.Song.StringGroup left, RebirthCommon.Song.StringGroup right)
+    static bool op_Equality(RebirthCommon.Song.StringGroup left, RebirthCommon.Song.StringGroup right)
+
+class TMPro.TMP_InputField : UnityEngine.MonoBehaviour
+    string text { get; set; }
+    int characterLimit { set; }
+
+class TMPro.TMP_Text : UnityEngine.UI.Graphic
+    string text { set; }
+    UnityEngine.Color color { set; }
+    float fontSize { get; set; }
+    bool enableAutoSizing { get; set; }
+    float fontSizeMin { set; }
+    float fontSizeMax { set; }
+    TMPro.TextWrappingModes textWrappingMode { set; }
+    TMPro.TextOverflowModes overflowMode { set; }
+    UnityEngine.Transform transform { get; }
+    UnityEngine.RectTransform rectTransform { get; }
+
+class TMPro.TextMeshProUGUI : TMPro.TMP_Text
+
+enum TMPro.TextOverflowModes : int
+    Ellipsis = 1
+
+enum TMPro.TextWrappingModes : int
+    Normal = 1
+
+class UnityEngine.Behaviour : UnityEngine.Component
+    bool isActiveAndEnabled { get; }
+
+class UnityEngine.CanvasGroup : UnityEngine.Behaviour
+
+struct UnityEngine.Color size 16
+    float r at 0
+    float g at 4
+    float b at 8
+    static UnityEngine.Color white { get; }
+    .ctor(float r, float g, float b, float a)
+    .ctor(float r, float g, float b)
+    static UnityEngine.Color op_Addition(UnityEngine.Color a, UnityEngine.Color b)
+    static UnityEngine.Color op_Subtraction(UnityEngine.Color a, UnityEngine.Color b)
+    static UnityEngine.Color op_Multiply(UnityEngine.Color a, UnityEngine.Color b)
+    static UnityEngine.Color op_Multiply(UnityEngine.Color a, float b)
+    static UnityEngine.Color op_Multiply(float b, UnityEngine.Color a)
+    static bool op_Equality(UnityEngine.Color, UnityEngine.Color)
+    static bool op_Inequality(UnityEngine.Color, UnityEngine.Color)
+    static UnityEngine.Color Lerp(UnityEngine.Color a, UnityEngine.Color b, float t)
+
+struct UnityEngine.Color32 size 4
+    byte r at 0
+    byte g at 1
+    byte b at 2
+    byte a at 3
+    static UnityEngine.Color32 op_Implicit(UnityEngine.Color c)
+    static UnityEngine.Color op_Implicit(UnityEngine.Color32 c)
+
+class UnityEngine.Component : UnityEngine.Object
+    UnityEngine.Transform transform { get; }
+    UnityEngine.GameObject gameObject { get; }
+    M0 GetComponent<M0>()
+    UnityEngine.Component GetComponent(string)
+    M0 GetComponentInChildren<M0>(bool)
+    M0 GetComponentInChildren<M0>()
+    Patchbay.Interop.Il2CppArray`1<M0> GetComponentsInChildren<M0>(bool)
+    void GetComponentsInChildren<M0>(bool, Il2CppSystem.Collections.Generic.List_1`1<M0> result)
+    Patchbay.Interop.Il2CppArray`1<M0> GetComponentsInChildren<M0>()
+    void GetComponentsInChildren<M0>(Il2CppSystem.Collections.Generic.List_1`1<M0> results)
+
+class UnityEngine.Events.ArgumentCache : Patchbay.Interop.Il2CppObject
+    UnityEngine.Object unityObjectArgument { get; }
+
+class UnityEngine.Events.PersistentCall : Patchbay.Interop.Il2CppObject
+    UnityEngine.Events.ArgumentCache arguments { get; }
+
+class UnityEngine.Events.PersistentCallGroup : Patchbay.Interop.Il2CppObject
+    Il2CppSystem.Collections.Generic.List_1`1<UnityEngine.Events.PersistentCall> m_Calls { get; }
+
+class UnityEngine.Events.UnityAction : Patchbay.Interop.Il2CppDelegate
+    void Invoke()
+    static UnityEngine.Events.UnityAction op_Implicit(System.Action handler)
+
+class UnityEngine.Events.UnityAction_1`1 : Patchbay.Interop.Il2CppDelegate
+    void Invoke(T0)
+    static UnityEngine.Events.UnityAction_1`1<T0> op_Implicit(System.Action`1<T0> handler)
+
+class UnityEngine.Events.UnityEvent : UnityEngine.Events.UnityEventBase
+    .ctor(struct Patchbay.Interop.ObjectPointer)
+    .ctor()
+    void AddListener(UnityEngine.Events.UnityAction)
+    void Invoke()
+
+class UnityEngine.Events.UnityEventBase : Patchbay.Interop.Il2CppObject
+    UnityEngine.Events.PersistentCallGroup m_PersistentCalls { get; }
+
+class UnityEngine.Events.UnityEvent_1`1 : UnityEngine.Events.UnityEventBase
+    .ctor(struct Patchbay.Interop.ObjectPointer)
+    .ctor()
+    void Invoke(T0)
+
+enum UnityEngine.FilterMode : int
+    Trilinear = 2
+
+enum UnityEngine.FindObjectsInactive : int
+    Include = 1
+
+class UnityEngine.GUIUtility : Patchbay.Interop.Il2CppObject
+    static string systemCopyBuffer { get; set; }
+
+class UnityEngine.GameObject : UnityEngine.Object
+    UnityEngine.Transform transform { get; }
+    .ctor(struct Patchbay.Interop.ObjectPointer)
+    M0 GetComponent<M0>()
+    UnityEngine.Component GetComponent(string)
+    M0 GetComponentInChildren<M0>()
+    M0 GetComponentInChildren<M0>(bool)
+    Patchbay.Interop.Il2CppArray`1<M0> GetComponents<M0>()
+    void GetComponents<M0>(Il2CppSystem.Collections.Generic.List_1`1<M0> results)
+    Patchbay.Interop.Il2CppArray`1<M0> GetComponentsInChildren<M0>(bool)
+    void GetComponentsInChildren<M0>(bool, Il2CppSystem.Collections.Generic.List_1`1<M0> results)
+    Patchbay.Interop.Il2CppArray`1<M0> GetComponentsInChildren<M0>()
+    void GetComponentsInChildren<M0>(Il2CppSystem.Collections.Generic.List_1`1<M0> results)
+    M0 AddComponent<M0>()
+    void SetActive(bool value)
+    .ctor(string name)
+    .ctor()
+
+class UnityEngine.Graphics : Patchbay.Interop.Il2CppObject
+    static void Blit(UnityEngine.Texture source, UnityEngine.RenderTexture)
+    static void Blit(UnityEngine.Texture source, UnityEngine.RenderTexture, UnityEngine.Vector2 scale, UnityEngine.Vector2)
+    static void Blit(UnityEngine.Texture source, UnityEngine.RenderTexture, UnityEngine.Material, int)
+    static void Blit(UnityEngine.Texture source, UnityEngine.RenderTexture, UnityEngine.Material)
+    static void Blit(UnityEngine.Texture source, UnityEngine.Material, int)
+    static void Blit(UnityEngine.Texture source, UnityEngine.Material)
+
+enum UnityEngine.HideFlags : int
+    None = 0
+    DontUnloadUnusedAsset = 32
+
+class UnityEngine.Material : UnityEngine.Object
+    void SetTexture(string name, UnityEngine.Texture value)
+    void SetTexture(int, UnityEngine.Texture value)
+    UnityEngine.Texture GetTexture(string name)
+    UnityEngine.Texture GetTexture(int)
+
+class UnityEngine.MonoBehaviour : UnityEngine.Behaviour
+    void Invoke(string, float time)
+
+class UnityEngine.Object : Patchbay.Interop.Il2CppObject
+    string name { get; set; }
+    UnityEngine.HideFlags hideFlags { set; }
+    static bool op_Implicit(UnityEngine.Object)
+    static UnityEngine.Object Instantiate(UnityEngine.Object original)
+    static UnityEngine.Object Instantiate(UnityEngine.Object original, UnityEngine.Transform parent)
+    static UnityEngine.Object Instantiate(UnityEngine.Object original, UnityEngine.Transform parent, bool)
+    static M0 Instantiate<M0>(M0 original)
+    static M0 Instantiate<M0>(M0 original, UnityEngine.Transform parent)
+    static M0 Instantiate<M0>(M0 original, UnityEngine.Transform parent, bool)
+    static void DestroyImmediate(UnityEngine.Object, bool)
+    static void DestroyImmediate(UnityEngine.Object)
+    static M0 FindFirstObjectByType<M0>()
+    static M0 FindFirstObjectByType<M0>(UnityEngine.FindObjectsInactive)
+    static bool op_Equality(UnityEngine.Object x, UnityEngine.Object y)
+    static bool op_Inequality(UnityEngine.Object x, UnityEngine.Object y)
+
+struct UnityEngine.Rect size 16
+    UnityEngine.Vector2 size { get; }
+    .ctor(float x, float y, float width, float height)
+    .ctor(UnityEngine.Vector2, UnityEngine.Vector2 size)
+    .ctor(UnityEngine.Rect source)
+    static bool op_Inequality(UnityEngine.Rect, UnityEngine.Rect)
+    static bool op_Equality(UnityEngine.Rect, UnityEngine.Rect)
+
+class UnityEngine.RectTransform : UnityEngine.Transform
+    UnityEngine.Rect rect { get; }
+    UnityEngine.Vector2 anchorMin { set; }
+    UnityEngine.Vector2 anchorMax { set; }
+    UnityEngine.Vector2 anchoredPosition { get; set; }
+    UnityEngine.Vector2 sizeDelta { get; set; }
+    UnityEngine.Vector2 pivot { set; }
+    UnityEngine.Vector2 offsetMin { set; }
+    UnityEngine.Vector2 offsetMax { set; }
+
+class UnityEngine.RenderTexture : UnityEngine.Texture
+    int width { get; }
+    int height { get; }
+    static UnityEngine.RenderTexture active { get; set; }
+    static void ReleaseTemporary(UnityEngine.RenderTexture)
+    static UnityEngine.RenderTexture GetTemporary(int width, int height, int, UnityEngine.RenderTextureFormat, UnityEngine.RenderTextureReadWrite, int)
+    static UnityEngine.RenderTexture GetTemporary(int width, int height, int, UnityEngine.RenderTextureFormat, UnityEngine.RenderTextureReadWrite)
+    static UnityEngine.RenderTexture GetTemporary(int width, int height, int, UnityEngine.RenderTextureFormat)
+    static UnityEngine.RenderTexture GetTemporary(int width, int height, int)
+    static UnityEngine.RenderTexture GetTemporary(int width, int height)
+
+enum UnityEngine.RenderTextureFormat : int
+    ARGB32 = 0
+
+enum UnityEngine.RenderTextureReadWrite : int
+    sRGB = 2
+
+class UnityEngine.Resources : Patchbay.Interop.Il2CppObject
+    static Patchbay.Interop.Il2CppArray`1<M0> FindObjectsOfTypeAll<M0>()
+
+class UnityEngine.Sprite : UnityEngine.Object
+    static UnityEngine.Sprite Create(UnityEngine.Rect rect, UnityEngine.Vector2 pivot, float, UnityEngine.Texture2D texture)
+    static UnityEngine.Sprite Create(UnityEngine.Rect rect, UnityEngine.Vector2 pivot, float)
+    static UnityEngine.Sprite Create(UnityEngine.Texture2D texture, UnityEngine.Rect rect, UnityEngine.Vector2 pivot, float, uint)
+    static UnityEngine.Sprite Create(UnityEngine.Texture2D texture, UnityEngine.Rect rect, UnityEngine.Vector2 pivot, float)
+    static UnityEngine.Sprite Create(UnityEngine.Texture2D texture, UnityEngine.Rect rect, UnityEngine.Vector2 pivot)
+
+class UnityEngine.Texture : UnityEngine.Object
+    int width { get; }
+    int height { get; }
+    UnityEngine.TextureWrapMode wrapMode { set; }
+    UnityEngine.FilterMode filterMode { set; }
+
+class UnityEngine.Texture2D : UnityEngine.Texture
+    .ctor(struct Patchbay.Interop.ObjectPointer)
+    Patchbay.Interop.Il2CppArray`1<UnityEngine.Color32> GetPixels32(int)
+    Patchbay.Interop.Il2CppArray`1<UnityEngine.Color32> GetPixels32()
+    .ctor(int width, int height, UnityEngine.TextureFormat, int, bool)
+    .ctor(int width, int height, UnityEngine.TextureFormat, int, bool, bool)
+    .ctor(int width, int height, UnityEngine.TextureFormat, int, bool, bool, bool, string)
+    .ctor(int width, int height, UnityEngine.TextureFormat, bool, bool)
+    .ctor(int width, int height, UnityEngine.TextureFormat, bool, bool, bool)
+    .ctor(int width, int height, UnityEngine.TextureFormat, bool)
+    .ctor(int width, int height)
+    void Apply(bool, bool)
+    void Apply(bool)
+    void Apply()
+    void ReadPixels(UnityEngine.Rect source, int, int, bool)
+    void ReadPixels(UnityEngine.Rect source, int, int)
+    void SetPixels32(Patchbay.Interop.Il2CppArray`1<UnityEngine.Color32> colors, int)
+    void SetPixels32(Patchbay.Interop.Il2CppArray`1<UnityEngine.Color32> colors)
+    void SetPixels32(int x, int y, int, int, Patchbay.Interop.Il2CppArray`1<UnityEngine.Color32> colors, int)
+    void SetPixels32(int x, int y, int, int, Patchbay.Interop.Il2CppArray`1<UnityEngine.Color32> colors)
+
+enum UnityEngine.TextureFormat : int
+    RGBA32 = 4
+
+enum UnityEngine.TextureWrapMode : int
+    Clamp = 1
+
+class UnityEngine.Time : Patchbay.Interop.Il2CppObject
+    static float unscaledDeltaTime { get; }
+
+class UnityEngine.Transform : UnityEngine.Component
+    UnityEngine.Transform parent { get; }
+    int childCount { get; }
+    void SetParent(UnityEngine.Transform p)
+    void SetParent(UnityEngine.Transform parent, bool)
+    void SetAsFirstSibling()
+    void SetSiblingIndex(int index)
+    int GetSiblingIndex()
+    UnityEngine.Transform Find(string n)
+    UnityEngine.Transform GetChild(int index)
+
+class UnityEngine.UI.Button : UnityEngine.MonoBehaviour
+
+class UnityEngine.UI.Button+ButtonClickedEvent : UnityEngine.Events.UnityEvent
+    .ctor(struct Patchbay.Interop.ObjectPointer)
+    .ctor()
+
+class UnityEngine.UI.Graphic : UnityEngine.MonoBehaviour
+    UnityEngine.Color color { set; }
+    bool raycastTarget { set; }
+    UnityEngine.RectTransform rectTransform { get; }
+
+class UnityEngine.UI.Image : UnityEngine.UI.Graphic
+    UnityEngine.Sprite sprite { set; }
+    bool preserveAspect { set; }
+
+class UnityEngine.UI.LayoutElement : UnityEngine.MonoBehaviour
+    bool ignoreLayout { set; }
+
+struct UnityEngine.Vector2 size 8
+    float x at 0
+    float y at 4
+    static UnityEngine.Vector2 zero { get; }
+    .ctor(float x, float y)
+    static UnityEngine.Vector2 op_Addition(UnityEngine.Vector2 a, UnityEngine.Vector2 b)
+    static UnityEngine.Vector2 op_Subtraction(UnityEngine.Vector2 a, UnityEngine.Vector2 b)
+    static UnityEngine.Vector2 op_Multiply(UnityEngine.Vector2 a, UnityEngine.Vector2 b)
+    static UnityEngine.Vector2 op_Division(UnityEngine.Vector2 a, UnityEngine.Vector2 b)
+    static UnityEngine.Vector2 op_UnaryNegation(UnityEngine.Vector2 a)
+    static UnityEngine.Vector2 op_Multiply(UnityEngine.Vector2 a, float)
+    static UnityEngine.Vector2 op_Multiply(float, UnityEngine.Vector2 a)
+    static UnityEngine.Vector2 op_Division(UnityEngine.Vector2 a, float)
+    static bool op_Equality(UnityEngine.Vector2, UnityEngine.Vector2)
+    static bool op_Inequality(UnityEngine.Vector2, UnityEngine.Vector2)

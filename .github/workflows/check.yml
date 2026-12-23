@@ -1,0 +1,51 @@
+# Compiles and tests every change on a computer that does not have the game. Pull requests can bring any
+# code, so this has no secrets and may only read.
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    # The scripts are made for the PowerShell that every Windows has.
+    shell: powershell
+
+jobs:
+  tests:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: scripts\setup.ps1 -Yes
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      # Some tests need the index of the game. They pass without it, but print "skipped".
+      - run: cargo test --workspace --locked -- --show-output
+      # These take a while, so they only run when asked. The other two that are ignored need the game.
+      - run: cargo test --locked -p patchbay-clr --test dotnet -- --ignored
+      - run: cargo test --locked -p patchbay-bindgen --test dotnet -- --ignored --skip real_game
+      - run: .dotnet\dotnet.exe run --project managed\Patchbay.Tests
+
+  # What a release does, except that nobody gets it. It compiles all .NET projects too.
+  package:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: scripts\setup.ps1 -Yes
+      # The script that collects the licenses wants to have all libraries.
+      - run: cargo fetch --locked --target x86_64-pc-windows-msvc
+      - run: scripts\release.ps1

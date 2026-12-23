@@ -80,7 +80,10 @@ pub fn signs_of_harm(subject: &Mod, problems: &[Diagnostic]) -> Vec<String> {
     for dll in &subject.dlls {
         for import in dll.assembly.methods().filter_map(|method| method.pinvoke()) {
             let name = import.entry_point;
-            if INJECTION.iter().any(|known| known.eq_ignore_ascii_case(name)) {
+            if INJECTION
+                .iter()
+                .any(|known| known.eq_ignore_ascii_case(name))
+            {
                 found.push(format!("uses `{name}`, which attacks other programs"));
             }
         }

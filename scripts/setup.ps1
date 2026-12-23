@@ -16,8 +16,8 @@ What is there already is not downloaded again, so the script can be run as often
 Does not ask before the download.
 
 .PARAMETER Build
-Compiles all crates, the mod runtime and the files for authors. Patchbay.Game is only compiled if
-.dev\StageTour.dll is there. "patchbay bindings" makes this file from the installed game, see README.md.
+Compiles all crates, the mod runtime, the mod API and the files for authors. Patchbay.Game uses
+.dev\StageTour.dll if you have made it from the installed game, see README.md. The game is not needed.
 
 .EXAMPLE
 powershell -ExecutionPolicy Bypass -File scripts\setup.ps1 -Build
@@ -172,11 +172,13 @@ try {
         Build-Project 'managed\Patchbay.Runtime\Patchbay.Runtime.csproj'
         Build-Project 'sdk\Patchbay.Sdk.Generator\Patchbay.Sdk.Generator.csproj'
         $bindings = Join-Path $root '.dev\StageTour.dll'
-        if (Test-Path -LiteralPath $bindings) {
-            Build-Project 'managed\Patchbay.Game\Patchbay.Game.csproj' "-p:StageTour=$bindings"
-        } else {
-            Write-Host "Patchbay.Game was left out, because there is no $bindings. README.md says how to make it."
+        if (-not (Test-Path -LiteralPath $bindings)) {
+            $bindings = Join-Path $managed 'StageTour.dll'
+            Invoke-Program cargo 'run', '-p', 'patchbay-bindgen', '--example', 'reference', '--', 'build',
+                (Join-Path $root 'managed\StageTour.txt'), $bindings
+            if ($LASTEXITCODE -ne 0) { throw 'StageTour.dll cannot be made. The reason is above.' }
         }
+        Build-Project 'managed\Patchbay.Game\Patchbay.Game.csproj' "-p:StageTour=$bindings"
         Write-Host "`nEverything is in $output. scripts\package.ps1 makes the program for players." -ForegroundColor Green
     } elseif (-not $problem) {
         Write-Host "`nReady. Use -Build to compile everything, or cargo and dotnet as usual." -ForegroundColor Green

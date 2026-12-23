@@ -40,6 +40,7 @@ code and document disagree, one of them has a bug.
 | `managed/Patchbay` | `Patchbay.dll`: mod API and interop |
 | `managed/Patchbay.Runtime` | loads mods, dispatches events and patches |
 | `managed/Patchbay.Game` | game-specific API built on the bindings: songs, gameplay events, UI |
+| `managed/StageTour.txt` | what it uses of the bindings, to compile it on computers without the game |
 | `scripts/package.ps1` | builds all of it in release mode into `dist\Patchbay` or `-Target` |
 | `scripts/release.ps1` | makes the two files of a release from that: `Patchbay.exe` and `Patchbay-Dev.zip`, the rest |
 
@@ -76,7 +77,7 @@ Windows has itself, as one piece: 25 MB, where a zip file has 35. `crates/core/s
 all three. Everything else needs all components.
 
 No binary needs the Visual C++ runtime. Nothing of the game is in the package: the script compiles
-`Patchbay.Game.dll` against the bindings on the author's computer, but refuses to pack them. It also
+`Patchbay.Game.dll` against `managed/StageTour.txt`, which has names only, and refuses to pack bindings. It also
 refuses programs and DLLs with the path of the author's user folder, which contains the account name. The
 packed debug information of the .NET DLLs is unpacked for that. All of this is checked before the files go into the
 archive, and the DLLs of the examples before they are packed. The programs are not signed yet.
@@ -745,6 +746,14 @@ away. Friends who accept an invitation of Steam in the menu see the same page.
 The assembly is in the plan's `shared` list. The runtime calls `Patchbay.Internal.ModsMenu.Start`
 after the mods are loaded, and goes on without the menu if that fails. It is built against the
 bindings of a game (`-p:StageTour=<file>`, by default `.dev/StageTour.dll`).
+
+Packages are made without the game. `crates/bindgen/examples/reference` turns `managed/StageTour.txt` into a
+`StageTour.dll` that is only good for compiling: the types and members that `Patchbay.Game` and the example mods
+use, with their signatures, constants and struct layouts, but no code. It also has the other overloads of these
+methods and all operators, so that the compiler never quietly chooses another one than with the real bindings.
+`scripts/reference.ps1` makes the text and proves that the compiled DLLs are the same with both, byte for byte.
+The text looks like C#, but C# could not make this DLL: it has no way to name the methods of an event
+`subscribe_X`, as the bindings do.
 
 Rules learned from the game: `FinishSong` runs repeatedly, only the first call counts
 (`_songEndHandled`); `Raise*` events also fire for bots and remote players; menu objects are rebuilt

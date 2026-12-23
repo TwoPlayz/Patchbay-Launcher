@@ -2492,7 +2492,7 @@ checksum = "57c0d7b74b563b49d38dae00a0c37d4d6de9b432382b2892f0574ddcae73fd0a"
 
 [[package]]
 name = "patchbay-bindgen"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "patchbay-clr",
  "patchbay-gameapi",
@@ -2500,14 +2500,14 @@ dependencies = [
 
 [[package]]
 name = "patchbay-bootstrap"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "windows-sys 0.61.2",
 ]
 
 [[package]]
 name = "patchbay-check"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "patchbay-bindgen",
  "patchbay-clr",
@@ -2520,7 +2520,7 @@ dependencies = [
 
 [[package]]
 name = "patchbay-cli"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "clap",
  "patchbay-bindgen",
@@ -2536,14 +2536,14 @@ dependencies = [
 
 [[package]]
 name = "patchbay-clr"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "flate2",
 ]
 
 [[package]]
 name = "patchbay-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "ed25519-dalek",
  "flate2",
@@ -2565,7 +2565,7 @@ dependencies = [
 
 [[package]]
 name = "patchbay-detour"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "iced-x86",
  "windows-sys 0.61.2",
@@ -2573,7 +2573,7 @@ dependencies = [
 
 [[package]]
 name = "patchbay-gameapi"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "flate2",
  "postcard",
@@ -2582,7 +2582,7 @@ dependencies = [
 
 [[package]]
 name = "patchbay-launcher"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "eframe",
  "egui_kittest",
@@ -2604,7 +2604,7 @@ dependencies = [
 
 [[package]]
 name = "patchbay-loader"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "patchbay-detour",
  "patchbay-gameapi",
@@ -2615,7 +2615,7 @@ dependencies = [
 
 [[package]]
 name = "patchbay-plan"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -2623,7 +2623,7 @@ dependencies = [
 
 [[package]]
 name = "patchbay-registry"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "patchbay-check",
  "patchbay-core",
