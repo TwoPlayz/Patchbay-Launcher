@@ -29,10 +29,13 @@ try {
     New-Item -ItemType Directory $work | Out-Null
     Copy-Item -LiteralPath (Join-Path $Package 'tools\patchbay.exe') $work
     Copy-Item -LiteralPath (Join-Path $Package 'components') $work -Recurse
-    # Only for projects of mods.
-    $sdk = Join-Path $work 'components\sdk'
-    if (Test-Path -LiteralPath $sdk) { Remove-Item -LiteralPath $sdk -Recurse -Force }
-    Copy-Item -LiteralPath (Join-Path $Package 'THIRD-PARTY.txt') $work
+    # Only for projects of mods. The list says that they are there, so it goes too.
+    foreach ($name in 'sdk', 'contents.json') {
+        $part = Join-Path $work "components\$name"
+        if (Test-Path -LiteralPath $part) { Remove-Item -LiteralPath $part -Recurse -Force }
+    }
+    # Where people look for it.
+    Move-Item -LiteralPath (Join-Path $work 'components\THIRD-PARTY.txt') $work
     New-Item -ItemType Directory -Force (Split-Path $Target -Parent) | Out-Null
     Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
     $zip = [IO.Compression.ZipFile]::Open($Target, 'Create')

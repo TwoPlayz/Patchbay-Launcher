@@ -1,60 +1,57 @@
 <#
 .SYNOPSIS
-Makes Patchbay.zip for players, and publishes it as a release on GitHub if you ask for it.
+Makes the two files of a release.
 
 .DESCRIPTION
+    .dev\release\Patchbay.exe       for players. Everything is inside of it
+    .dev\release\Patchbay-Dev.zip   for people who make mods
+
 The version is the one in Cargo.toml, and docs\releases\<version>.md says what is new. The website and the
-links in the guides always lead to the newest release, so the file keeps its name.
+links in the guides always lead to the newest release, so the files keep their names.
 
-A new version:
-  1. raise the version in Cargo.toml and write docs\releases\<version>.md
-  2. scripts\release.ps1              builds .dev\package and .dev\release\Patchbay.zip. Try it.
-  3. commit and push
-  4. scripts\release.ps1 -Publish     puts the zip file you tried online
+This publishes nothing. .dev\package has the same files unpacked.
 
-.PARAMETER Publish
-Publishes the zip file from the last run. It builds nothing.
+.PARAMETER Bindings
+StageTour.dll, see package.ps1.
 #>
-param([switch] $Publish)
+param([string] $Bindings)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version 2
 
-$repository = 'TwoPlayz/StageTourMod'
 $registry = 'https://twoplayz.github.io/patchbay-mods/v1/'
 # Public. The secret half signs the list of mods and is not in any repository.
 $registryKey = '97b4c601de42187b621f8060559af5e8af5ffd0165d8975e7636d9805a9945ea'
 
 $root = Split-Path $PSScriptRoot -Parent
 $package = Join-Path $root '.dev\package'
-$zipFile = Join-Path $root '.dev\release\Patchbay.zip'
+$release = Join-Path $root '.dev\release'
 $version = [regex]::Match([IO.File]::ReadAllText((Join-Path $root 'Cargo.toml')), '(?m)^version = "(.+)"').Groups[1].Value
 $notes = Join-Path $root "docs\releases\$version.md"
 if (-not (Test-Path -LiteralPath $notes)) { throw "$notes is missing. It says what is new." }
 
-if ($Publish) {
-    if (-not (Test-Path -LiteralPath $zipFile)) { throw 'There is no zip file yet. Run this without -Publish first.' }
-    Push-Location -LiteralPath $root
-    try {
-        if (git status --porcelain) { throw 'Commit your changes first.' }
-        git fetch --quiet origin
-        if ((git rev-parse HEAD) -ne (git rev-parse origin/main)) { throw 'Push main first.' }
-        gh release create "v$version" $zipFile --repo $repository --target main --title "Patchbay $version" --notes-file $notes
-        if ($LASTEXITCODE) { throw 'GitHub did not accept the release.' }
-    } finally { Pop-Location }
-    return
+& (Join-Path $PSScriptRoot 'package.ps1') -Target $package -Registry $registry -RegistryKey $registryKey -Bindings $Bindings
+if ($LASTEXITCODE) { throw 'There is no package.' }
+# The package is worth having without these, a release is not.
+foreach ($part in 'tools\patchbay.exe', 'components\sdk', 'mods') {
+    if (-not (Test-Path -LiteralPath (Join-Path $package $part))) { throw "$part is missing. The reason is above." }
 }
 
-& (Join-Path $PSScriptRoot 'package.ps1') -Target $package -Registry $registry -RegistryKey $registryKey
-if ($LASTEXITCODE) { throw 'There is no package.' }
-New-Item -ItemType Directory -Force (Split-Path $zipFile -Parent) | Out-Null
-if (Test-Path -LiteralPath $zipFile) { Remove-Item -LiteralPath $zipFile }
+New-Item -ItemType Directory -Force $release | Out-Null
+$program = Join-Path $release 'Patchbay.exe'
+$zipFile = Join-Path $release 'Patchbay-Dev.zip'
+foreach ($old in $program, $zipFile) { if (Test-Path -LiteralPath $old) { Remove-Item -LiteralPath $old } }
+Copy-Item -LiteralPath (Join-Path $package 'Patchbay.exe') $program
 Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
 $zip = [IO.Compression.ZipFile]::Open($zipFile, 'Create')
 try {
     foreach ($file in Get-ChildItem -LiteralPath $package -Recurse -File) {
         $name = $file.FullName.Substring($package.Length + 1).Replace('\', '/')
+        if ($name -eq 'Patchbay.exe') { continue }
         [void] [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $file.FullName, $name, 'Optimal')
     }
 } finally { $zip.Dispose() }
-"{0}: Patchbay {1}, {2:n0} MB`nsha256 {3}" -f $zipFile, $version, ((Get-Item -LiteralPath $zipFile).Length / 1MB),
-    (Get-FileHash -LiteralPath $zipFile).Hash.ToLowerInvariant()
+"Patchbay $version"
+foreach ($file in Get-Item -LiteralPath $program, $zipFile) {
+    "{0}: {1:n1} MB`nsha256 {2}" -f $file.FullName, ($file.Length / 1MB),
+        (Get-FileHash -LiteralPath $file.FullName).Hash.ToLowerInvariant()
+}
