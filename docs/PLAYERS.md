@@ -10,18 +10,31 @@ this guide says how it is meant to work.
 
 You need Windows, Steam, and STAGE TOUR installed in Steam.
 
-1. Download `Patchbay.zip` of the [newest version](https://github.com/TwoPlayz/StageTourMod/releases/latest) and
-   unpack the whole file into a folder, for example `C:\Games\Patchbay`. Patchbay does not work from inside the
-   zip file.
-2. Open `Patchbay.exe`. Windows may say "Windows protected your PC", because Patchbay is not signed. Go on
-   only if you got the file from the page of Patchbay itself: "More info", then "Run anyway".
+1. Download `Patchbay.exe` of the
+   [newest version](https://github.com/TwoPlayz/Patchbay-Launcher/releases/latest). This one file is all you need.
+   Put it where it can stay, for example into `C:\Games`. `Patchbay-Dev.zip` is only for people who
+   [make mods](MODDING.md).
+2. Open it. See [below](#what-windows-may-say) if Windows warns you.
 3. Patchbay finds the game and shows you three short pages. On the last one, add Patchbay to the game.
 
 This puts two files next to the game: `version.dll` and `patchbay.ini`. No file of the game is changed.
+Everything else that Patchbay needs, it unpacks into its own folder `%LOCALAPPDATA%\Patchbay`, about 80 MB. Your
+mods are there too.
 
 If the game folder already has a `version.dll` from another program, Patchbay does not touch it and tells
 you. If BepInEx or MelonLoader is installed for the game, remove it first. They do not work together, and
 their mods do not work in Patchbay.
+
+### What Windows may say
+
+Patchbay is not signed, so Windows cannot tell who made it.
+
+- **"Windows protected your PC".** Go on only if you got the file from the page of Patchbay itself: click "More
+  info", then "Run anyway".
+- **A virus scanner takes a file away.** Patchbay loads mods into another program, as harmful programs do too, and
+  some scanners do not like that. Patchbay then says that files are missing. Look at the history of the scanner.
+- **"Smart App Control"** of Windows 11 can block programs that are not signed, and has no exceptions. Patchbay
+  may not work on such a computer.
 
 ## Add a mod
 
@@ -213,15 +226,14 @@ have this protection.
 
 ## If something goes wrong
 
-- **Files of Patchbay are missing.** Unpack the whole zip file again. If they go missing again, look at the
-  history of your virus scanner. Some scanners do not like programs that load mods into a game.
-- **Windows does not let Patchbay start at all.** "Smart App Control" of Windows 11 can block programs that
-  are not signed, and has no exceptions. Patchbay may not work on such a computer.
+- **Files of Patchbay are missing.** Close Patchbay and open it again. It has all its files inside and puts them
+  back. If they go missing again, look at the history of your virus scanner.
+- **Windows does not let Patchbay start at all.** See [What Windows may say](#what-windows-may-say).
 - **The game does not appear.** Look at the window of Steam for a login, an update or a question. Then click
   "Stop" in Patchbay and try again.
 - **The game starts, but without mods.** Start it from Patchbay, not from Steam. If Steam has repaired the
   game files, the `version.dll` of Patchbay may be gone. Patchbay shows this and can add it again.
-- **No mod is loaded after an update of the game.** You may need a newer Patchbay. Replace its folder, start
+- **No mod is loaded after an update of the game.** You may need a newer Patchbay. Replace `Patchbay.exe`, start
   it, and add it to the game again if it asks. Your mods and settings stay.
 - **A mod does not fit any more after an update of the game.** Look for an update of the mod, or switch it
   off until there is one.
@@ -246,7 +258,7 @@ Close the game first.
 1. In the settings, click "Remove Patchbay from the game". This deletes `version.dll` and `patchbay.ini`.
    The game folder is then as before.
 2. If you had switched on `patchbay://` links, switch them off in the settings.
-3. Close Patchbay and delete its folder.
+3. Close Patchbay and delete `Patchbay.exe`.
 4. Delete the folder `%LOCALAPPDATA%\Patchbay`. You can paste this into the address line of the Windows
    Explorer. **All your mods, their settings and their saves are in it.** Keep it if you may come back.
 
@@ -254,3 +266,8 @@ Scores you made with mods stay in the game, because the game itself has saved th
 
 If you have deleted Patchbay already, delete `version.dll` and `patchbay.ini` in the game folder by hand. In
 Steam, right-click the game and choose "Manage", "Browse local files" to find it.
+
+## Licences
+
+Patchbay contains .NET, which is by Microsoft and others, and further libraries. On the page "About", "Licences of
+the parts" shows the licences of all of them.

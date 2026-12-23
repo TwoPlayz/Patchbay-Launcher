@@ -40,22 +40,36 @@ code and document disagree, one of them has a bug.
 | `managed/Patchbay` | `Patchbay.dll`: mod API and interop |
 | `managed/Patchbay.Runtime` | loads mods, dispatches events and patches |
 | `managed/Patchbay.Game` | game-specific API built on the bindings: songs, gameplay events, UI |
-| `scripts/package.ps1` | builds all of it in release mode into `dist\Patchbay` or `-Target`, the folder players get |
+| `scripts/package.ps1` | builds all of it in release mode into `dist\Patchbay` or `-Target` |
+| `scripts/release.ps1` | makes the two files of a release from that: `Patchbay.exe` and `Patchbay-Dev.zip`, the rest |
 
 ```
-Patchbay.exe            crates/launcher. Cargo calls it patchbay-launcher.exe, because Windows cannot
-                        keep Patchbay.exe and patchbay.exe apart in one folder
-components\             loader, version.dll, runtime, mod API, dotnet\, sdk\ (for the projects of mods)
+Patchbay.exe            crates/launcher, with components\ inside of it. Cargo calls it patchbay-launcher.exe, because
+                        Windows cannot keep Patchbay.exe and patchbay.exe apart in one folder
+components\             loader, version.dll, runtime, mod API, dotnet\, sdk\ (for the projects of mods),
+                        THIRD-PARTY.txt (all licences), contents.json (which files these are)
 tools\patchbay.exe      crates/cli
-README.txt              for players: unpack it all, what Windows says about unsigned programs, how to remove it
+mods\                   the packed examples
+README.txt              for authors: where to start
 ```
 
-The launcher copies `components\` to `<home>\components\<version>\`, and again if the files differ, but
-never while the game runs. Then it also deletes the bindings of this version, because the other package
-may generate them differently. If files are missing next to the program and were never copied, it was
-started inside the zip file or a virus scanner was faster, and the launcher says so (`PB6010`).
-`tools\patchbay.exe` does the same: both use `components::bring` of `crates/core`, which looks next to the
-program and one folder above it.
+**Patchbay's own files** go to `<home>\components\<version>\`. Players get one file, so the launcher contains them as
+one archive: `scripts/package.ps1` makes it with `components::pack`, and `crates/launcher/build.rs` puts the file named
+in `PATCHBAY_COMPONENTS` into the program. Without this variable the launcher contains nothing and copies
+`components\` from the folder it is in, as `tools\patchbay.exe` always does. The archive is compressed with LZMS, which
+Windows has itself, as one piece: 25 MB, where a zip file has 35. `crates/core/src/components/archive.rs` describes it.
+
+- `components::unpack` (archive) and `components::bring` (folder, next to the program or one above it) work in a new
+  folder and move it into place at the end, so an interruption leaves the old files or none.
+- `contents.json` has the id of the archive and the size and time of every file. A look compares only these. If one is
+  missing or differs, all are brought again.
+- Both programs of a release have the same id, so they use the same files and neither replaces those of the other. That
+  is why the files for the projects of mods are in the archive too, though players do not need them.
+- Files with another id but the same version replace the old ones. Then the bindings of this version are deleted,
+  because the other build may generate them differently.
+- While the game runs, nothing is replaced.
+- If files are missing right after they were written, a virus scanner was faster, and Patchbay says so (`PB6010`). It
+  says the same if `tools\patchbay.exe` was started inside the zip file, without `components\` next to it.
 
 `Patchbay.Game.dll` is compiled against the bindings, so the first bindings are made without it:
 `patchbay bindings` is content with the loader and `version.dll` next to `patchbay.exe`, where cargo puts
@@ -64,7 +78,8 @@ all three. Everything else needs all components.
 No binary needs the Visual C++ runtime. Nothing of the game is in the package: the script compiles
 `Patchbay.Game.dll` against the bindings on the author's computer, but refuses to pack them. It also
 refuses programs and DLLs with the path of the author's user folder, which contains the account name. The
-packed debug information of the .NET DLLs is unpacked for that. The programs are not signed yet.
+packed debug information of the .NET DLLs is unpacked for that. All of this is checked before the files go into the
+archive, and the DLLs of the examples before they are packed. The programs are not signed yet.
 
 ## Start of a modded game
 
@@ -240,7 +255,7 @@ it was added, and again when Play is clicked. A refused start names only the err
 next to the instance.
 
 Nobody has to ask for an analysis. If only the bindings are missing, because another build of Patchbay came
-(`components::bring` deletes them), a look at an instance makes them again from the index (`Prepare::renew`),
+(`crates/core/src/components.rs` deletes them), a look at an instance makes them again from the index (`Prepare::renew`),
 without the game. Only a missing index needs the game, so only after an update of it. Then Play starts the game
 in index mode first, and the check comes after it.
 

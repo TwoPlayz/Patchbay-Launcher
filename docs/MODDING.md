@@ -8,15 +8,17 @@ version 0.1.
 
 ## What you need
 
-1. **Patchbay with its `tools` folder.** That is the
-   [normal download](https://github.com/TwoPlayz/StageTourMod/releases/latest). Start `Patchbay.exe` once and let it
-   add itself to the game. See [PLAYERS.md](PLAYERS.md).
+1. **Both files of the [newest version](https://github.com/TwoPlayz/Patchbay-Launcher/releases/latest).**
+   `Patchbay.exe` is the program for players. Start it once and let it add itself to the game, see
+   [PLAYERS.md](PLAYERS.md). `Patchbay-Dev.zip` has the tools for authors. Unpack the whole file into a folder, for
+   example `C:\Games\Patchbay-Dev`.
 2. **The .NET 10 SDK**, from <https://dotnet.microsoft.com/download/dotnet/10.0>. Take the SDK, not the
    Runtime.
 3. **An editor for C#**, for example Visual Studio, Rider, or VS Code with the C# Dev Kit.
 
-The commands below are for `tools\patchbay.exe`. Add the folder `tools` to your `Path`, so that you can
-write `patchbay` in every terminal. Then type:
+The commands below are for `tools\patchbay.exe` from `Patchbay-Dev.zip`. Add the folder `tools` to your `Path`, so
+that you can write `patchbay` in every terminal. Leave the folder `components` next to it. Use the same version of
+both files, and replace both when there is a new one. Then type:
 
 ```
 patchbay setup
@@ -80,7 +82,8 @@ then in the editor's list of errors. The file `Patchbay.Local.props` holds the p
 not share it.
 
 Three finished mods are in [examples](../examples): `HelloStage` uses only events and settings,
-`LoadingTips` has a patch, `HighwayColors` gives the notes other colours.
+`LoadingTips` has a patch, `HighwayColors` gives the notes other colours. To try them, take the finished files from
+the folder `mods` in `Patchbay-Dev.zip`, and drop them on the window of Patchbay.
 
 ## The manifest
 
