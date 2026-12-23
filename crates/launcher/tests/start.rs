@@ -3,9 +3,10 @@
 use patchbay_core::Task;
 use patchbay_core::diagnostic::{Diagnostic, codes};
 use patchbay_core::files::write_atomic;
+use patchbay_core::home::Settings;
 use patchbay_core::instance::Change;
 use patchbay_gameapi::{Build, GameApi};
-use patchbay_launcher::backend::Backend;
+use patchbay_launcher::backend::{Backend, RegistryAddress};
 use patchbay_launcher::demo;
 use patchbay_launcher::prepare::{Analyse, Prepare, Target};
 use patchbay_plan::{CodeFile, FORMAT, ModEntry, Mode, Plan, Play};
@@ -114,6 +115,83 @@ fn a_known_game_is_analysed_again_by_itself() {
         "the mods were checked"
     );
     assert!(!backend.platform.is_running());
+}
+
+/// Finds that the newest version of one mod does not fit the game any more.
+struct Broken;
+
+impl Prepare for Broken {
+    fn prepare(&self, target: &Target, _: &Path, _: Task) -> Result<(), Diagnostic> {
+        write_atomic(&target.home.bindings(target.build), b"bindings")
+    }
+
+    fn renew(&self, _: &Target, _: Task) -> Result<bool, Diagnostic> {
+        Ok(false)
+    }
+
+    fn check(&self, _: &Target, plan: &Plan) -> Vec<Diagnostic> {
+        let Mode::Play(play) = &plan.mode else {
+            return Vec::new();
+        };
+        let is_broken =
+            |entry: &&ModEntry| entry.name == "Practice Loop" && entry.version == "2.1.0";
+        let refuse = |entry: &ModEntry| Diagnostic::new(&codes::MOD_INCOMPATIBLE, &*entry.name);
+        play.mods.iter().filter(is_broken).map(refuse).collect()
+    }
+
+    fn look_into(&self, _: &Target, _: &Path, _: &[PathBuf]) -> Option<Vec<Diagnostic>> {
+        None
+    }
+}
+
+/// An update that nobody asked for must not keep anybody from playing.
+#[test]
+fn a_newer_version_the_game_would_not_start_with_is_taken_back() {
+    let folder = TempDir::new().unwrap();
+    let mut backend = demo(folder.path());
+    backend.prepare = Box::new(Broken);
+    let game = backend.find_game(None, Task::quiet()).unwrap();
+    backend.analyse(&game, Task::quiet()).unwrap();
+    let settings = Settings::load(&backend.home).unwrap();
+    let address = RegistryAddress::of(&settings).unwrap();
+    let catalog = backend.shop(&address, Task::quiet()).unwrap().catalog;
+    let versions = |name: &str| -> Vec<String> {
+        let instance = backend.instance(name, false).unwrap();
+        let installed = instance.installed().iter();
+        installed
+            .map(|m| format!("{} {}", m.id, m.version))
+            .collect()
+    };
+    let make_old = |name: &str, id: &str, version: &str| {
+        let instance = backend.instance(name, false).unwrap();
+        let exact = format!("={version}");
+        let change = Change::Add {
+            id: id.parse().unwrap(),
+            version: exact.parse().unwrap(),
+        };
+        let planned = backend
+            .plan(&instance, &[change], Some(&catalog), None, Task::quiet())
+            .unwrap();
+        backend
+            .apply(&planned, Some(&catalog), None, Task::quiet())
+            .unwrap();
+        let file = instance.folder().join("instance.toml");
+        let text = std::fs::read_to_string(&file).unwrap();
+        std::fs::write(&file, text.replace(&exact, "*")).unwrap();
+    };
+    make_old("practice", "mika.practice_loop", "2.0.0");
+    make_old("friday-band", "ravi.double_notes", "1.0.0");
+    let before = versions("practice");
+    assert!(before.contains(&"mika.practice_loop 2.0.0".to_owned()));
+
+    let updated = backend.update_mods(&catalog, Some(&game), Task::quiet());
+    assert_eq!(updated.mods, ["Double Notes".to_owned()].into());
+    assert!(updated.asks.is_empty());
+    assert_eq!(versions("practice"), before);
+    let band = versions("friday-band");
+    assert!(band.contains(&"ravi.double_notes 1.1.0".to_owned()));
+    let found = backend.examine("practice", None, Some(&catalog), Task::quiet());
+    assert!(found.can_start(), "{:?}", found.problems);
 }
 
 /// Only with Patchbay a player can get the mods of a party in the game.

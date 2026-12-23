@@ -5,18 +5,18 @@
 
 use crate::backend::{
     self, Backend, Details, Examined, GAME_FOLDER, InstalledMod, Library, NewerFiles, Overview,
-    RegistryAddress, SECTION, Shop,
+    RegistryAddress, SECTION, Shop, Updated,
 };
 use crate::dialogs::{Confirm, Dialog, Name, NameFor};
 use crate::focus::{self, Focus};
 use crate::images::Images;
-use crate::jobs::Jobs;
+use crate::jobs::{Job, Jobs};
 use crate::keyboard::Keyboard;
-use crate::link::{self, Link};
+use crate::link::Link;
 use crate::markdown::Document;
 use crate::pads::Pads;
 use crate::platform::Seen;
-use crate::screens::{Screen, browse, log, settings};
+use crate::screens::{Screen, browse, log};
 use crate::theme;
 use crate::watch::Watch;
 use eframe::egui::{self, Context, Key, KeyboardShortcut, Modifiers, Popup};
@@ -27,14 +27,19 @@ use patchbay_core::instance::{Change, Instances, Planned, Shared};
 use patchbay_core::launch::{self, LogEntry, Phase};
 use patchbay_core::registry::Catalog;
 use patchbay_core::{ModId, Requirement, Task, Version};
+use std::collections::BTreeSet;
 use std::num::NonZeroUsize;
 use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 const WELCOMED: &str = "welcomed";
+/// The version of Patchbay and the build of the game that were tidied up after.
+const TIDIED: &str = "tidied";
 /// After this time it is worth it to look at everything again when the player comes back.
 const LOOK_AGAIN: Duration = Duration::from_secs(20);
+/// The same for the list of mods, which comes from the internet.
+const REFRESH_AGAIN: Duration = Duration::from_secs(60 * 60);
 /// More lines than this help nobody and cost memory.
 const LOG_LIMIT: usize = 50_000;
 
@@ -83,7 +88,16 @@ pub struct App {
     examine_again: bool,
     /// The player chose other mods since the last look.
     has_new_mods: bool,
+    /// Mods may have newer versions, which nobody looked for since.
+    may_be_old: bool,
+    /// Installs newer versions right now.
+    updating: Option<Arc<Job>>,
+    /// What the player wants to do as soon as that is done.
+    waiting: Vec<Action>,
+    /// The mods the player was told about that need an answer before they are updated.
+    told: BTreeSet<String>,
     last_look: Instant,
+    last_refresh: Instant,
     /// Waits until the list of mods is there.
     link: Option<Link>,
 
@@ -103,7 +117,6 @@ pub struct App {
     pub(crate) images: Images,
     pub(crate) browse: browse::State,
     pub(crate) log_view: log::State,
-    pub(crate) form: settings::Form,
 }
 
 pub struct Page {
@@ -151,11 +164,33 @@ pub enum Action {
     SaveText(String),
     CopyText(String),
     CleanCache,
-    SaveRegistry { address: String, key: String },
     PickGameFolder,
     ForgetGameFolder,
-    RegisterLinks(bool),
     FinishWelcome { install: bool },
+}
+
+impl Action {
+    /// Whether it changes what is installed, or starts the game with it.
+    fn needs_mods(&self) -> bool {
+        matches!(
+            self,
+            Self::Play
+                | Self::Install(..)
+                | Self::Update(_)
+                | Self::UpdateAll
+                | Self::Remove(_)
+                | Self::Enable(..)
+                | Self::Repair
+                | Self::UseNewerFiles
+                | Self::AddLocal(_)
+                | Self::Apply(_)
+                | Self::Rename(..)
+                | Self::Duplicate(..)
+                | Self::DeleteInstance(_)
+                | Self::Import(_)
+                | Self::CleanCache
+        )
+    }
 }
 
 impl App {
@@ -204,7 +239,12 @@ impl App {
             is_examining: false,
             examine_again: false,
             has_new_mods: false,
+            may_be_old: false,
+            updating: None,
+            waiting: Vec::new(),
+            told: BTreeSet::new(),
             last_look: Instant::now(),
+            last_refresh: Instant::now(),
             link: None,
             session: None,
             is_running: false,
@@ -213,7 +253,6 @@ impl App {
             images: Images::default(),
             browse: browse::State::default(),
             log_view: log::State::default(),
-            form: settings::Form::new(&settings),
             settings_are_damaged: damage.is_some(),
             settings,
             backend,
@@ -287,6 +326,12 @@ impl App {
             .find(|installed| installed.locked.id == *id)
     }
 
+    /// Whether a version of a mod is on this computer, because of this or another instance.
+    pub(crate) fn is_stored(&self, id: &ModId, version: &Version) -> bool {
+        let library = self.library.as_ref();
+        library.is_some_and(|library| library.stored.contains(&(id.clone(), version.clone())))
+    }
+
     pub(crate) fn build(&self) -> Option<String> {
         self.examined
             .as_ref()?
@@ -311,7 +356,11 @@ impl App {
                 self.log.drain(..self.log.len() - LOG_LIMIT);
             }
             let has_begun = report.is_running && !self.is_running;
+            let has_ended = !report.is_running && self.is_running;
             self.is_running = report.is_running;
+            if has_ended {
+                self.after_game();
+            }
             // After the player stopped it, a report may still be on its way.
             if self.is_live()
                 && let Some(seen) = report.session
@@ -326,6 +375,12 @@ impl App {
                 self.find_running();
             }
         }
+    }
+
+    /// A party may have brought mods, and what had to wait for the end of the game is possible now.
+    fn after_game(&mut self) {
+        self.may_be_old = self.shop.is_some();
+        self.load_library();
     }
 
     /// Whether a start from here goes on.
@@ -402,6 +457,9 @@ impl App {
         if came_back && self.last_look.elapsed() > LOOK_AGAIN {
             self.load_library();
         }
+        if came_back && self.last_refresh.elapsed() > REFRESH_AGAIN {
+            self.actions.push(Action::RefreshShop);
+        }
 
         self.leave_room_for_hints(context);
         if self.welcome.is_some() {
@@ -417,20 +475,72 @@ impl App {
         self.was_typing = focus::is_typing(context);
 
         for action in std::mem::take(&mut self.actions) {
-            self.act(context, action);
+            match &self.updating {
+                Some(job) if action.needs_mods() => {
+                    job.reveal();
+                    self.waiting.push(action);
+                }
+                _ => self.act(context, action),
+            }
         }
         self.images.load(
             &mut self.jobs,
             self.shop.as_ref().map(|shop| &shop.catalog),
             context,
         );
+        self.update_mods();
         self.follow_link();
+    }
+
+    /// Whether everything about the instance is known and nobody is in the middle of something.
+    fn is_quiet(&self) -> bool {
+        let is_looking = self.is_refreshing || self.is_examining || self.is_switching;
+        self.library.is_some()
+            && self.examined.is_some()
+            && !is_looking
+            && self.updating.is_none()
+            && self.welcome.is_none()
+            && self.dialog.is_none()
+            && self.jobs.shown().is_none()
+    }
+
+    /// Gives all instances the newest versions of their mods. Nobody has to wait for it, unless they
+    /// want to change or play an instance.
+    fn update_mods(&mut self) {
+        if !self.may_be_old || !self.is_quiet() || self.is_busy() {
+            return;
+        }
+        self.may_be_old = false;
+        let Some(catalog) = self.catalog() else {
+            return;
+        };
+        let backend = self.backend.clone();
+        let game = self.examined.as_ref().and_then(|found| found.game.clone());
+        let work = move |task: Task| backend.update_mods(&catalog, game.as_ref(), task);
+        let job = self
+            .jobs
+            .start_quietly("Updating your mods", work, |app, updated| {
+                app.finish_update();
+                for text in tell_updated(&updated, &app.told) {
+                    app.notify(text);
+                }
+                app.told.extend(updated.asks);
+                if !updated.mods.is_empty() {
+                    app.load_library();
+                }
+            });
+        self.updating = Some(job);
+    }
+
+    /// What the player wanted to do meanwhile happens now.
+    fn finish_update(&mut self) {
+        self.updating = None;
+        self.actions.append(&mut self.waiting);
     }
 
     /// A link may name a mod that only the current list knows, so it waits for the first refresh.
     fn follow_link(&mut self) {
-        let is_ready = self.library.is_some() && !self.is_refreshing && self.welcome.is_none();
-        if !is_ready || self.dialog.is_some() || self.jobs.shown().is_some() {
+        if !self.is_quiet() {
             return;
         }
         if let Some(Link::Install { id, version }) = self.link.take() {
@@ -453,6 +563,7 @@ impl App {
         self.is_examining = false;
         self.is_refreshing = false;
         self.is_stopping = false;
+        self.finish_update();
         self.notify("Patchbay made a mistake and stopped what it was doing. Please try again.");
     }
 
@@ -533,6 +644,7 @@ impl App {
             return;
         };
         self.is_refreshing = true;
+        self.last_refresh = Instant::now();
         let backend = self.backend.clone();
         let load = move |task: Task| backend.shop(&address, task);
         self.jobs.start(None, load, |app, result| {
@@ -542,6 +654,7 @@ impl App {
                     app.shop = Some(Arc::new(shop));
                     app.shop_problem = None;
                     app.images.forget_failures();
+                    app.may_be_old = true;
                 }
                 Err(problem) => app.shop_problem = Some(problem),
             }
@@ -571,8 +684,12 @@ impl App {
                     .retain(|problem| problem.code != &codes::REGISTRY_UNREACHABLE);
             }
             let replaced = app.tell_newer(&examined.newer);
+            if examined.renewed {
+                app.notify("The files of Patchbay in the game folder are up to date again.");
+            }
             let before = app.examined.replace(examined);
             app.is_examining = false;
+            app.tidy();
             if replaced {
                 app.load_library();
             } else if std::mem::take(&mut app.examine_again) {
@@ -586,6 +703,21 @@ impl App {
                 }
             }
         });
+    }
+
+    /// Once after every update of Patchbay or of the game.
+    fn tidy(&mut self) {
+        let Some(build) = self.build().filter(|_| !self.is_busy()) else {
+            return;
+        };
+        let now = toml::Value::from(format!("{} {build}", backend::VERSION));
+        if self.launcher_setting(TIDIED) == Some(&now) || self.settings_are_damaged {
+            return;
+        }
+        self.set_launcher_setting(TIDIED, Some(now));
+        let backend = self.backend.clone();
+        let work = move |_: Task| backend.tidy(&build);
+        self.jobs.start(None, work, |_, ()| ());
     }
 
     /// Says which mods were replaced, if there are any.
@@ -759,6 +891,9 @@ impl App {
         };
         let work = move |task: Task| {
             let result = backend.apply(&planned, catalog.as_ref(), build.as_deref(), task);
+            if result.is_ok() {
+                backend.clean_replaced(&planned);
+            }
             (planned, result)
         };
         self.jobs
@@ -767,6 +902,8 @@ impl App {
                     Ok(()) => {
                         app.notify(describe(&planned));
                         app.has_new_mods = true;
+                        // A mod switched on again, or one of a friend, may be an older version.
+                        app.may_be_old = app.shop.is_some();
                         if is_new {
                             return app.choose_instance(name);
                         }
@@ -873,8 +1010,8 @@ impl App {
                 } else {
                     "Install"
                 };
-                let changes = vec![self.install_change(id, version)];
-                self.plan(title, changes, false, None);
+                let changes = vec![self.install_change(id.clone(), version)];
+                self.plan(title, changes, false, Some(id));
             }
             Action::Update(id) => {
                 let mut updates = self.updates();
@@ -981,7 +1118,6 @@ impl App {
                 self.notify("Copied.");
             }
             Action::CleanCache => self.clean_cache(),
-            Action::SaveRegistry { address, key } => self.save_registry(&address, &key),
             Action::PickGameFolder => self.pick(
                 || {
                     rfd::FileDialog::new()
@@ -998,7 +1134,6 @@ impl App {
                 self.set_launcher_setting(GAME_FOLDER, None);
                 self.examine();
             }
-            Action::RegisterLinks(is_on) => self.register_links(is_on),
             Action::FinishWelcome { install } => {
                 self.welcome = None;
                 self.set_launcher_setting(WELCOMED, Some(true.into()));
@@ -1055,6 +1190,7 @@ impl App {
                 return app.show_problems("The game could not be closed", vec![problem]);
             }
             app.is_running = false;
+            app.after_game();
             app.watch.session(None);
             let ended = |seen| Seen {
                 phase: Phase::Closed,
@@ -1100,7 +1236,11 @@ impl App {
         let Some(game) = self.examined.as_ref().and_then(|found| found.game.clone()) else {
             return;
         };
-        let work = move |_: Task| install::uninstall(&game.game.folder);
+        let backend = self.backend.clone();
+        let work = move |_: Task| {
+            install::uninstall(&game.game.folder)?;
+            backend.platform.open_links(false)
+        };
         self.jobs.start(
             Some("Removing Patchbay from the game".into()),
             work,
@@ -1163,55 +1303,17 @@ impl App {
     fn clean_cache(&mut self) {
         let backend = self.backend.clone();
         let work = move |_: Task| Instances::new(&backend.home).clean_cache();
-        self.jobs.start(
-            Some("Cleaning up".into()),
-            work,
-            |app, result| match result {
-                Ok(0) => app.notify("There was nothing to delete."),
-                Ok(1) => app.notify("One unused mod was deleted."),
-                Ok(number) => app.notify(format!("{number} unused mods were deleted.")),
-                Err(problem) => app.show_problems("This did not work", vec![problem]),
-            },
-        );
-    }
-
-    fn save_registry(&mut self, address: &str, key: &str) {
-        let (address, key) = (address.trim(), key.trim());
-        let new = (!address.is_empty()).then(|| RegistryAddress {
-            location: address.to_owned(),
-            keys: key
-                .split([',', ' '])
-                .filter(|key| !key.is_empty())
-                .map(str::to_owned)
-                .collect(),
-        });
-        if let Some(problem) = new.as_ref().and_then(|new| self.backend.client(new).err()) {
-            return self.show_problems("This address cannot be used", vec![problem]);
-        }
-        self.settings.registry = new.as_ref().map(|new| new.location.clone());
-        self.settings.registry_keys = new.map(|new| new.keys).unwrap_or_default();
-        self.save_settings();
-        self.form = settings::Form::new(&self.settings);
-        self.shop = None;
-        self.shop_problem = None;
-        self.notify("Saved.");
-        self.load_remembered_shop();
-    }
-
-    fn register_links(&mut self, is_on: bool) {
-        let result = match std::env::current_exe() {
-            _ if !is_on => link::scheme::unregister(),
-            Ok(program) => link::scheme::register(&program),
-            Err(error) => {
-                return self.notify(format!("Windows does not say where Patchbay is: {error}"));
-            }
-        };
-        self.form.has_links = None;
-        match result {
-            Ok(()) if is_on => self.notify("patchbay:// links open Patchbay now."),
-            Ok(()) => self.notify("patchbay:// links no longer open Patchbay."),
-            Err(problem) => self.show_problems("This did not work", vec![problem]),
-        }
+        self.jobs
+            .start(Some("Cleaning up".into()), work, |app, result| {
+                match result {
+                    Ok(0) => app.notify("There was nothing to delete."),
+                    Ok(1) => app.notify("One unused mod was deleted."),
+                    Ok(number) => app.notify(format!("{number} unused mods were deleted.")),
+                    Err(problem) => app.show_problems("This did not work", vec![problem]),
+                }
+                // The list says which mods are on this computer.
+                app.load_library();
+            });
     }
 
     pub(crate) fn ask_name(&mut self, purpose: NameFor, suggestion: &str) {
@@ -1246,6 +1348,27 @@ fn free_name(name: &str, is_taken: impl Fn(&str) -> bool) -> String {
         .expect("there are endless numbers")
 }
 
+/// Says what an update did. Of the mods that need an answer only those are named that were not `told`
+/// before.
+fn tell_updated(updated: &Updated, told: &BTreeSet<String>) -> Vec<String> {
+    let list = |names: &[&str]| match names {
+        [] => None,
+        [one] => Some((*one).to_owned()),
+        [some @ .., last] if some.len() < 3 => Some(format!("{} and {last}", some.join(", "))),
+        many => Some(format!("{} mods", many.len())),
+    };
+    let new: Vec<&str> = updated.mods.iter().map(String::as_str).collect();
+    let asks: Vec<&str> = updated.asks.difference(told).map(String::as_str).collect();
+    let new = list(&new).map(|names| format!("Updated to the newest version: {names}."));
+    let asks = list(&asks).map(|names| {
+        format!(
+            "There is a newer version of {names}, which uses more of the internet. Update it on \
+             the page with your mods if you agree."
+        )
+    });
+    new.into_iter().chain(asks).collect()
+}
+
 fn describe(planned: &Planned) -> String {
     use patchbay_core::instance::StepKind;
     let [step] = planned.steps.as_slice() else {
@@ -1265,6 +1388,25 @@ fn describe(planned: &Planned) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn an_update_is_told_in_a_few_words() {
+        let names = |names: &[&str]| names.iter().map(|name| (*name).to_owned()).collect();
+        let tell = |mods: &[&str], asks: &[&str]| {
+            let updated = Updated {
+                mods: names(mods),
+                asks: names(asks),
+            };
+            tell_updated(&updated, &names(&["Known"]))
+        };
+        assert!(tell(&[], &["Known"]).is_empty(), "nothing is said twice");
+        assert_eq!(tell(&["A"], &[]), ["Updated to the newest version: A."]);
+        let three = "Updated to the newest version: A, B and C.";
+        assert_eq!(tell(&["C", "B", "A"], &[]), [three]);
+        let many = tell(&["A", "B", "C", "D"], &["Known", "Chat"]);
+        assert_eq!(many[0], "Updated to the newest version: 4 mods.");
+        assert!(many[1].starts_with("There is a newer version of Chat, which"));
+    }
 
     #[test]
     fn a_taken_name_gets_a_number() {

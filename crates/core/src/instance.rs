@@ -180,8 +180,8 @@ impl<'a> Instances<'a> {
         Ok(())
     }
 
-    /// Deletes unpacked mods that no instance uses any more. Returns how many.
-    pub fn clean_cache(&self) -> Result<usize, Diagnostic> {
+    /// The unpacked mods some instance uses.
+    fn used(&self) -> Result<BTreeSet<String>, Diagnostic> {
         let mut used = BTreeSet::new();
         for name in self.list()? {
             // An instance we cannot read might need anything, so its error stops the cleaning.
@@ -192,6 +192,29 @@ impl<'a> Instances<'a> {
                     .map(|locked| locked.sha256),
             );
         }
+        Ok(used)
+    }
+
+    /// Deletes other versions of the mods whose files a change has brought, unless an instance uses
+    /// them. Mods that were only removed stay, so that they can be added again without a download.
+    pub fn clean_replaced(&self, planned: &Planned) -> Result<(), Diagnostic> {
+        let new = planned.steps.iter().filter(|step| step.kind.brings_files());
+        let new: BTreeSet<&ModId> = new.map(|step| &step.id).collect();
+        if new.is_empty() {
+            return Ok(());
+        }
+        let (used, cache) = (self.used()?, self.home.cache());
+        for unpacked in Unpacked::all(&cache) {
+            if new.contains(&unpacked.manifest.id) && !used.contains(&unpacked.sha256) {
+                Unpacked::remove(&cache, &unpacked.sha256)?;
+            }
+        }
+        Ok(())
+    }
+
+    /// Deletes unpacked mods that no instance uses any more. Returns how many.
+    pub fn clean_cache(&self) -> Result<usize, Diagnostic> {
+        let used = self.used()?;
         let cache = self.home.cache();
         let Ok(entries) = fs::read_dir(&cache) else {
             return Ok(0);

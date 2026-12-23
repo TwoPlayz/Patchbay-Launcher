@@ -394,6 +394,19 @@ impl Unpacked {
         }))
     }
 
+    /// Everything in the cache that can be read.
+    pub fn all(cache: &Path) -> Vec<Self> {
+        let Ok(entries) = std::fs::read_dir(cache) else {
+            return Vec::new();
+        };
+        let names = entries
+            .flatten()
+            .filter_map(|entry| entry.file_name().into_string().ok());
+        names
+            .filter_map(|name| Self::open(cache, &name).ok().flatten())
+            .collect()
+    }
+
     /// Compares every file with its hash. Finds damage and accidental changes; it is no protection
     /// against another program of the same user, which could change the list as well.
     pub fn verify(&self, task: Task) -> Result<(), Diagnostic> {

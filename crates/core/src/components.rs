@@ -4,6 +4,7 @@ use crate::diagnostic::{Diagnostic, codes};
 use crate::files::{self, WorkFolder};
 use crate::home::Home;
 use crate::launch::Components;
+use crate::version::Version;
 use std::collections::BTreeMap;
 use std::ffi::OsString;
 use std::fs;
@@ -37,6 +38,30 @@ pub fn bring(
         )),
         Some(from) if is_installed && (is_running || is_copy(from, to)) => Ok(()),
         Some(from) => replace(from, to, home),
+    }
+}
+
+/// Deletes what other versions of Patchbay left, about 100 MB each: their own files, and the
+/// bindings they made. Those for other builds of the game go as well. The index of a build stays,
+/// so that the bindings can be made again without a start of the game, which must not run now.
+/// What cannot be deleted stays until the next time.
+pub fn forget_others(home: &Home, version: &str, build: &str) {
+    let entries = |path: &Path| fs::read_dir(path).into_iter().flatten().flatten();
+    let forget = |place: &Path, keeps: Option<&str>| {
+        for entry in entries(place) {
+            let name = entry.file_name();
+            let is_old = |name: &str| Some(name) != keeps && name.parse::<Version>().is_ok();
+            if name.to_str().is_some_and(is_old) {
+                let _ = fs::remove_dir_all(entry.path());
+            }
+        }
+    };
+    if let Some(all) = home.components(version).parent() {
+        forget(all, Some(version));
+    }
+    for other in entries(&home.folder().join("games")) {
+        let is_current = other.file_name().to_str() == Some(build);
+        forget(&other.path(), is_current.then_some(version));
     }
 }
 
@@ -205,5 +230,36 @@ mod tests {
         // What was copied is enough, also for a program that was moved without its files.
         fs::remove_file(own.loader()).unwrap();
         bring(false).unwrap();
+    }
+
+    #[test]
+    fn other_versions_leave_nothing_behind() {
+        let folder = tempfile::tempdir().unwrap();
+        let home = Home::new(folder.path()).unwrap();
+        let games = folder.path().join("games");
+        let old = [
+            home.components("0.1.0").join("loader.dll"),
+            games.join("new build/0.1.0/StageTour.dll"),
+            games.join("old build/0.1.0/StageTour.dll"),
+            games.join("old build/0.1.1/StageTour.dll"),
+        ];
+        let kept = [
+            home.components("0.1.1").join("loader.dll"),
+            // Not made by any version.
+            home.components("notes").join("mine.txt"),
+            games.join("new build/0.1.1/StageTour.dll"),
+            games.join("new build/index.pbapi"),
+            games.join("old build/index.pbapi"),
+            games.join("hashes.json"),
+        ];
+        for file in old.iter().chain(&kept) {
+            files::write_atomic(file, b"one").unwrap();
+        }
+        forget_others(&home, "0.1.1", "new build");
+        assert_eq!(old.map(|file| file.exists()), [false; 4]);
+        assert_eq!(kept.map(|file| file.exists()), [true; 6]);
+        assert!(!home.components("0.1.0").exists());
+        let nothing = Home::new(folder.path().join("nothing")).unwrap();
+        forget_others(&nothing, "0.1.1", "new build");
     }
 }

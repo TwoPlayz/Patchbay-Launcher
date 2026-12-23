@@ -12,11 +12,12 @@ use patchbay_core::files::write_atomic;
 use patchbay_core::home::Settings;
 use patchbay_core::instance::{Change, Instances};
 use patchbay_core::launch::{Phase, Prepared};
+use patchbay_core::package::Unpacked;
 use patchbay_core::registry::Source;
 use patchbay_core::steam::{Game, Steam};
 use patchbay_core::{Home, ModId, Task};
 use patchbay_launcher::app::App;
-use patchbay_launcher::backend::Backend;
+use patchbay_launcher::backend::{Backend, RegistryAddress};
 use patchbay_launcher::demo;
 use patchbay_launcher::pads::{Button, Kind};
 use patchbay_launcher::platform::{Follow, Platform, Seen};
@@ -289,23 +290,66 @@ impl Player {
     }
 }
 
-/// The demo with a game that does what a test says: what is seen of it, and whether it runs.
+/// Installs a version that is not the newest one, as somebody has it who was away for a while.
+fn install_old(folder: &Path, instance: &str, id: &str, version: &str) {
+    let backend = demo::open(folder).unwrap();
+    let settings = Settings::load(&backend.home).unwrap();
+    let address = RegistryAddress::of(&settings).unwrap();
+    let shop = backend.shop(&address, Task::quiet()).unwrap();
+    let exact = format!("={version}");
+    let change = Change::Add {
+        id: id.parse().unwrap(),
+        version: exact.parse().unwrap(),
+    };
+    let catalog = Some(&shop.catalog);
+    let old = backend.instance(instance, false).unwrap();
+    let planned = backend
+        .plan(&old, &[change], catalog, None, Task::quiet())
+        .unwrap();
+    backend
+        .apply(&planned, catalog, None, Task::quiet())
+        .unwrap();
+    let file = old.folder().join("instance.toml");
+    let text = std::fs::read_to_string(&file).unwrap();
+    assert!(text.contains(&exact));
+    std::fs::write(&file, text.replace(&exact, "*")).unwrap();
+}
+
+/// Name and version of every mod on the disk.
+fn stored(folder: &Path) -> Vec<String> {
+    let all = Unpacked::all(&folder.join("home/cache"));
+    let mut all: Vec<_> = all
+        .iter()
+        .map(|unpacked| format!("{} {}", unpacked.manifest.name, unpacked.manifest.version))
+        .collect();
+    all.sort();
+    all
+}
+
+/// The demo with a game that does what a test says: what is seen of it, and whether it runs. Also
+/// whether links open Patchbay.
 #[derive(Clone)]
-struct Scripted(Arc<Mutex<(Seen, bool)>>);
+struct Scripted(Arc<Mutex<(Seen, bool)>>, Arc<Mutex<Option<bool>>>);
 
 impl Scripted {
     /// Clicks on Play in a program that waits for Steam.
     fn start(folder: &Path) -> (Self, Player) {
         drop(Player::ready(folder, SMALL, None));
-        let script = Self(Arc::new(Mutex::new((
-            Seen::new(Phase::Waiting, None),
-            false,
-        ))));
-        let mut backend = demo::open(folder).unwrap();
-        backend.platform = Box::new(ScriptedPlatform(backend.platform, script.clone()));
-        let mut player = Player::with(backend, folder, SMALL, None);
+        let script = Self::new();
+        let mut player = script.open(folder);
         script.start_again(&mut player);
         (script, player)
+    }
+
+    fn new() -> Self {
+        let state = (Seen::new(Phase::Waiting, None), false);
+        Self(Arc::new(Mutex::new(state)), Arc::default())
+    }
+
+    fn open(&self, folder: &Path) -> Player {
+        let mut backend = demo::open(folder).unwrap();
+        backend.platform = Box::new(ScriptedPlatform(backend.platform, self.clone()));
+        Player::with(backend, folder, SMALL, None)
     }
 
     fn start_again(&self, player: &mut Player) {
@@ -378,6 +422,11 @@ impl Platform for ScriptedPlatform {
 
     fn opens_windows(&self) -> bool {
         false
+    }
+
+    fn open_links(&self, is_on: bool) -> Result<(), Diagnostic> {
+        *self.1.1.lock().unwrap() = Some(is_on);
+        Ok(())
     }
 }
 
@@ -548,6 +597,164 @@ fn an_update_lists_everything_and_waits_for_the_answer() {
         player.go_to("Mods");
         assert!(player.sees(internet));
         player.shot("22b-mods-internet");
+    }
+}
+
+#[test]
+fn new_versions_come_by_themselves() {
+    let folder = TempDir::new().unwrap();
+    drop(Player::ready(folder.path(), SMALL, None));
+    // One in an instance that is not even chosen, and one that wants more than before.
+    install_old(folder.path(), "friday-band", "ravi.double_notes", "1.0.0");
+    install_old(folder.path(), "main", "otto.stream_overlay", "1.0.0");
+    let of = |name: &str| {
+        let mut stored = stored(folder.path());
+        stored.retain(|entry| entry.starts_with(name));
+        stored
+    };
+    assert_eq!(
+        of("Double Notes"),
+        ["Double Notes 1.0.0", "Double Notes 1.1.0"]
+    );
+
+    let mut player = Player::new(folder.path(), SMALL, None);
+    assert!(player.has("friday-band", "ravi.double_notes 1.1.0"));
+    assert!(player.sees("Updated to the newest version: Double Notes."));
+    assert_eq!(
+        of("Double Notes"),
+        ["Double Notes 1.1.0"],
+        "it is there once"
+    );
+    let chosen = "ann_k.neon_frets 1.1.0";
+    assert!(player.has("main", chosen), "the player wants this version");
+
+    assert!(player.has("main", "otto.stream_overlay 1.0.0"));
+    assert!(player.sees("There is a newer version of Stream Overlay, which uses more"));
+    player.shot("26-updated");
+    player.go_to("Mods");
+    player.click("Update to 1.4.0");
+    assert!(player.sees("New in this version: "), "now it is a question");
+    let update = player.harness.get_by_label_contains("Update (");
+    update.click();
+    player.settle();
+    assert!(player.has("main", "otto.stream_overlay 1.4.0"));
+    assert_eq!(of("Stream Overlay"), ["Stream Overlay 1.4.0"]);
+}
+
+#[test]
+fn a_running_game_keeps_its_mods_until_it_is_closed() {
+    let folder = TempDir::new().unwrap();
+    drop(Player::ready(folder.path(), SMALL, None));
+    install_old(folder.path(), "main", "ravi.double_notes", "1.0.0");
+    let game = folder.path().join("steam/steamapps/common/STAGE TOUR");
+    let old = b"an older patchbay_loader_start";
+    std::fs::write(game.join("version.dll"), old).unwrap();
+
+    let script = Scripted::new();
+    script.set(running(), true);
+    let mut player = script.open(folder.path());
+    player.wait_for("The game is running with your mods");
+    player.settle();
+    assert!(player.has("main", "ravi.double_notes 1.0.0"));
+    assert_eq!(std::fs::read(game.join("version.dll")).unwrap(), old);
+    assert!(!player.sees("PB6009"), "it solves itself");
+
+    script.set(Seen::new(Phase::Closed, None), false);
+    player.wait_for("Updated to the newest version: Double Notes.");
+    player.settle();
+    assert!(player.has("main", "ravi.double_notes 1.1.0"));
+    assert_ne!(std::fs::read(game.join("version.dll")).unwrap(), old);
+}
+
+/// After an update of Patchbay. Nobody has to click on anything.
+#[test]
+fn the_files_in_the_game_folder_are_renewed_without_a_question() {
+    let folder = TempDir::new().unwrap();
+    drop(Player::ready(folder.path(), SMALL, None));
+    let game = folder.path().join("steam/steamapps/common/STAGE TOUR");
+    let ours = std::fs::read(game.join("version.dll")).unwrap();
+    std::fs::write(game.join("version.dll"), "older patchbay_loader_start").unwrap();
+    let home = folder.path().join("home");
+    let old = home.join("components/0.0.9/loader.dll");
+    write_atomic(&old, b"old").unwrap();
+    let mut settings = Settings::load(&Home::new(&home).unwrap()).unwrap();
+    let launcher = settings.other["launcher"].as_table_mut().unwrap();
+    launcher.insert("tidied".to_owned(), "0.0.9 of this build".into());
+    settings.save(&Home::new(&home).unwrap()).unwrap();
+
+    let script = Scripted::new();
+    let mut player = script.open(folder.path());
+    assert_eq!(std::fs::read(game.join("version.dll")).unwrap(), ours);
+    assert!(player.sees("The files of Patchbay in the game folder are up to date again."));
+    assert!(!player.is_disabled("Play") && !player.sees("PB6009"));
+    assert!(!old.parent().unwrap().exists(), "that is 100 MB less");
+    assert_eq!(*script.1.lock().unwrap(), Some(true));
+
+    // Whoever took them out does not get them back.
+    player.go_to("Settings");
+    player.click("Remove Patchbay from the game");
+    player.click("Remove");
+    assert_eq!(*script.1.lock().unwrap(), Some(false));
+    let player = script.open(folder.path());
+    assert!(!game.join("version.dll").exists());
+    assert_eq!(*script.1.lock().unwrap(), Some(false));
+    assert!(player.sees("PB6009"));
+}
+
+#[test]
+fn a_mod_of_another_instance_is_added_with_one_click() {
+    let folder = TempDir::new().unwrap();
+    let mut player = Player::ready(folder.path(), LARGE, None);
+    let before = stored(folder.path());
+    player.open("practice");
+    player.go_to("Add mods");
+    assert!(player.sees("Install Stream Overlay"), "nobody has it");
+    player.click("On this PC");
+    assert!(!player.sees("Stream Overlay"));
+    player.shot("27-on-this-pc");
+    player.click("Add to instance Big Note Text");
+    assert!(!player.sees("Cancel"), "there is nothing to ask about");
+    assert!(player.has("practice", "kit.big_note_text 1.0.0"));
+    assert_eq!(stored(folder.path()), before, "it is shared");
+
+    // The same from its page.
+    player.open("Double Notes");
+    player.shot("28-page-add");
+    player.click("Add to instance");
+    assert!(player.has("practice", "ravi.double_notes 1.1.0"));
+    assert!(player.sees("Installed: 1.1.0"));
+    // Of a mod that was only removed there are still the files.
+    player.click("Remove");
+    player.click("Remove");
+    player.click("Add to instance");
+    assert!(player.has("practice", "ravi.double_notes 1.1.0"));
+}
+
+/// Sites on the internet are shown before every installation.
+#[test]
+fn a_mod_with_internet_is_never_added_without_a_question() {
+    let folder = TempDir::new().unwrap();
+    let mut player = Player::ready(folder.path(), LARGE, None);
+    for instance in ["main", "practice"] {
+        player.go_to("Instances");
+        player.open(instance);
+        player.go_to("Add mods");
+        player.open("Stream Overlay");
+        let is_stored = instance == "practice";
+        player.click(if is_stored {
+            "Add to instance"
+        } else {
+            "Install"
+        });
+        assert!(player.sees("It connects to irc-ws.chat.twitch.tv and api.twitch.tv."));
+        let installed = "otto.stream_overlay 1.4.0";
+        assert!(!player.has(instance, installed));
+        if is_stored {
+            break;
+        }
+        player.harness.get_by_label_contains("Install (").click();
+        player.settle();
+        assert!(player.has(instance, installed));
     }
 }
 
@@ -770,7 +977,7 @@ fn trouble_is_explained_where_it_matters() {
 }
 
 #[test]
-fn without_a_registry_the_program_asks_for_one() {
+fn without_a_registry_mods_come_from_files() {
     let folder = TempDir::new().unwrap();
     drop(Player::ready(folder.path(), SMALL, None));
     let home = Home::new(folder.path().join("home")).unwrap();
@@ -790,8 +997,7 @@ fn without_a_registry_the_program_asks_for_one() {
     player.shot("43-no-registry-mods");
     player.go_to("Add mods");
     player.shot("43-no-registry");
-    player.click("Open the settings");
-    assert!(player.sees("Where mods come from"));
+    assert!(player.sees("There is no list of mods"));
 }
 
 #[test]
@@ -1334,7 +1540,7 @@ fn a_controller_is_enough() {
         player.pad(&[Button::East]);
         assert!(player.focused().starts_with("main"));
         player.pad(&[Button::RightBumper]);
-        assert!(player.sees("Where mods come from"));
+        assert!(player.sees("Delete unused mods"));
         player.shot("78-pad-settings");
         player.pad(&[Button::LeftBumper]);
         assert!(player.focused().starts_with("main"), "{}", player.focused());

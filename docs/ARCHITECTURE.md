@@ -109,6 +109,26 @@ components\<version>\           loader, runtime, .NET          logs\   settings.
 
 `<version>` is that of Patchbay. The bindings depend on it too, because another version may generate them
 differently; the index stays, so an update of Patchbay does not start the game to look at it again.
+After an update of Patchbay or of the game, the launcher deletes the folders of other versions once
+(`components::forget_others`), and it replaces an old `version.dll` in the game folder without a question
+(`install::refresh`). It never puts one where none is: a player may have removed it.
+
+The cache is shared: an instance only names the hashes it uses. When a change brings other files of a mod, the
+versions of it that no instance uses any more are deleted (`Instances::clean_replaced`). A mod that was only
+removed stays, so that adding it again needs no download.
+
+**Updates of mods** (`Backend::update_mods`): after every refresh of the list, after every change and after the end of
+the game, the launcher plans `Update` for every mod of every instance. It holds back mods whose new version has
+other `hosts`, never touches local mods, and respects the versions the player accepts. If the check of the start finds
+something new against the result, the instance is restored. Nothing is changed while the game runs. This runs without
+blocking the window; what the player does with mods meanwhile is done afterwards.
+
+`patchbay://` links open the launcher that was started last. It writes that into the registry of the user as long as
+Patchbay is in the game, and "Remove Patchbay from the game" takes it out again. A link only opens a question.
+
+The address of the registry and its key are part of the program. For another registry, `patchbay registry use` writes
+`registry` and `registry_keys` into `settings.toml`; the launcher follows them, but has no field for them.
+
 Every session gets the bindings and `Patchbay.Game.dll`, even if no mod has code: the Mods menu in the game
 needs them.
 

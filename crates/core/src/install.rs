@@ -72,6 +72,18 @@ pub fn install(game: &Path, proxy: &Path, home: &Home) -> Result<(), Diagnostic>
     files::write_atomic(&game.join(PROXY), &content).map_err(explain_running)
 }
 
+/// Puts our files into the state [`install`] leaves them in, but only where they are already: who
+/// took them out of the game does not want them back. Returns whether anything had to be done.
+pub fn refresh(game: &Path, proxy: &Path, home: &Home) -> Result<bool, Diagnostic> {
+    let Proxy::Ours { sha256 } = find_proxy(game)? else {
+        return Ok(false);
+    };
+    if sha256 == files::sha256(&files::read(proxy)?) && names_home(game, home) {
+        return Ok(false);
+    }
+    install(game, proxy, home).map(|()| true)
+}
+
 /// Whether [`uninstall`] has something to do. Another program may have replaced our `version.dll`.
 pub fn is_present(game: &Path) -> Result<bool, Diagnostic> {
     Ok(game.join(INI).exists() || matches!(find_proxy(game)?, Proxy::Ours { .. }))
@@ -114,17 +126,21 @@ pub fn check(game: &Path, proxy: &Path, home: &Home) -> Vec<Diagnostic> {
             Ok(_) => {}
         },
     }
+    if problems.iter().all(|problem| !problem.is_error()) && !names_home(game, home) {
+        problems.push(missing("patchbay.ini names another Patchbay folder"));
+    }
+    problems
+}
+
+/// Whether our `version.dll` in the game folder looks into this Patchbay folder.
+fn names_home(game: &Path, home: &Home) -> bool {
     let ini = fs::read_to_string(game.join(INI)).unwrap_or_default();
     let configured = ini
         .lines()
         .find_map(|line| line.strip_prefix("home="))
         .map(Path::new);
     let default = Home::default_folder();
-    let is_right = configured.or(default.as_deref()) == Some(home.folder());
-    if problems.iter().all(|problem| !problem.is_error()) && !is_right {
-        problems.push(missing("patchbay.ini names another Patchbay folder"));
-    }
-    problems
+    configured.or(default.as_deref()) == Some(home.folder())
 }
 
 /// Warnings about other programs that change the game.
@@ -266,6 +282,26 @@ mod tests {
         uninstall(&game).unwrap();
         assert_eq!(names(&game), ["StageTour.exe"]);
         uninstall(&game).unwrap();
+    }
+
+    #[test]
+    fn only_files_that_are_there_are_brought_up_to_date() {
+        let (_folder, game, proxy, home) = setup();
+        let refresh = |home: &Home| refresh(&game, &proxy, home).unwrap();
+        assert!(!refresh(&home));
+        assert_eq!(names(&game), ["StageTour.exe"], "nobody asked for them");
+        fs::write(game.join(PROXY), b"MZ somebody else").unwrap();
+        assert!(!refresh(&home));
+        assert_eq!(names(&game), ["StageTour.exe", "version.dll"]);
+
+        fs::write(game.join(PROXY), b"MZ v1 patchbay_loader_start\0").unwrap();
+        assert!(refresh(&home));
+        assert_eq!(codes(&check(&game, &proxy, &home)), Vec::<&str>::new());
+        assert!(!refresh(&home), "it is right now");
+
+        let elsewhere = Home::new("C:\\elsewhere").unwrap();
+        assert!(refresh(&elsewhere));
+        assert_eq!(codes(&check(&game, &proxy, &elsewhere)), Vec::<&str>::new());
     }
 
     #[test]

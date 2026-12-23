@@ -28,8 +28,8 @@ their mods do not work in Patchbay.
 Choose an instance, which is a set of mods. At first there is only one. Then:
 
 - **From the list:** click "Manage mods" and then "Add mods", choose a mod and install it. The list comes from
-  the internet, and Patchbay knows where it is. You can enter another registry, which is what such a list is
-  called, in the settings.
+  the internet. If you have the mod already, because another instance uses it, the button says "Add to instance".
+  Then nothing is downloaded. "On this PC" shows only these mods.
 - **From a file:** click "Manage mods" and then "Add a file", or drop a `.patchbay` file on the window.
 
 Before anything is installed, you see what will change, which other mods come with it and which sites on the
@@ -39,6 +39,13 @@ that yet, for example because it has not looked at the game, it tells you, and l
 
 If a mod from a file needs another mod that is not in the list, Patchbay tells you which one. Add the file of
 that other mod first. If you have it, but it is switched off, switch it on first.
+
+**Mods from the list are always up to date.** Patchbay looks for new versions when you open it and installs them in
+all your instances. While the game runs it waits. A few things stay as they are until you decide:
+
+- a mod whose new version connects to more sites on the internet. Patchbay tells you, and "Update" asks you
+- a mod of which you chose an older version yourself, on its page under "Versions"
+- a mod whose new version your game would not start with
 
 Mods from files are not updated by themselves. Add the newer file in the same way. There is one exception: if
 Patchbay refuses a mod and there is a newer file with the same name in the same place, it uses that one and tells
@@ -63,6 +70,10 @@ one for parties and one to try things out.
 "Instances" is the first page of Patchbay. Click one to choose it. At the right you can play it, manage its mods,
 open its log, rename it, copy it, share it and delete it. Deleting also deletes the settings and saves of its
 mods. Your scores in the game stay. While the game runs with an instance, you cannot rename or delete it.
+
+Every mod is on your disk only once, also if all your instances use it. Patchbay deletes old versions by itself.
+Mods that no instance uses any more stay, so that you can add them again at once. To get rid of them, click
+"Delete unused mods" in the settings.
 
 You can share an instance as a text or a file. A friend imports it and gets the same mods. Mods that you
 added from a file, your settings and your saves are not part of it.
@@ -244,10 +255,9 @@ you post it. It can have paths with the name of your Windows account.
 Close the game first.
 
 1. In the settings, click "Remove Patchbay from the game". This deletes `version.dll` and `patchbay.ini`.
-   The game folder is then as before.
-2. If you had switched on `patchbay://` links, switch them off in the settings.
-3. Close Patchbay and delete its folder.
-4. Delete the folder `%LOCALAPPDATA%\Patchbay`. You can paste this into the address line of the Windows
+   The game folder is then as before. Links on websites do not open Patchbay any more either.
+2. Close Patchbay and delete its folder.
+3. Delete the folder `%LOCALAPPDATA%\Patchbay`. You can paste this into the address line of the Windows
    Explorer. **All your mods, their settings and their saves are in it.** Keep it if you may come back.
 
 Scores you made with mods stay in the game, because the game itself has saved them.

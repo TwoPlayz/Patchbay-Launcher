@@ -112,7 +112,8 @@ impl App {
             let Some(installed) = self.installed(id).cloned() else {
                 let is_revoked = self.revoked(id, &details.manifest.version).is_some();
                 if trust != Trust::Local && !is_revoked {
-                    let install = Button::new("Install").icon(Icon::Download).primary();
+                    let (text, icon) = self.get_words(id, &details.manifest.version);
+                    let install = Button::new(text).icon(icon).primary();
                     let install = ui.add(install);
                     focus::start(&install);
                     if install.clicked() {

@@ -25,6 +25,8 @@ pub struct Jobs {
 pub struct Job {
     /// Jobs with a title block the window and can be cancelled there.
     pub title: Option<String>,
+    /// Then the title only counts once the player has to wait for it.
+    is_hidden: AtomicBool,
     cancel: AtomicBool,
     state: Mutex<State>,
 }
@@ -43,6 +45,14 @@ impl Job {
 
     pub fn is_cancelled(&self) -> bool {
         self.cancel.load(Ordering::Relaxed)
+    }
+
+    pub fn reveal(&self) {
+        self.is_hidden.store(false, Ordering::Relaxed);
+    }
+
+    fn is_shown(&self) -> bool {
+        self.title.is_some() && !self.is_hidden.load(Ordering::Relaxed)
     }
 
     pub fn state(&self) -> State {
@@ -70,11 +80,35 @@ impl Jobs {
         work: impl FnOnce(Task) -> T + Send + 'static,
         done: impl FnOnce(&mut App, T) + Send + 'static,
     ) {
+        let is_hidden = title.is_none();
+        self.launch(title, is_hidden, work, done);
+    }
+
+    /// Nobody has to wait for it, unless somebody wants to do what is not possible meanwhile. Then
+    /// it is [revealed](Job::reveal).
+    pub fn start_quietly<T: Send + 'static>(
+        &mut self,
+        title: &str,
+        work: impl FnOnce(Task) -> T + Send + 'static,
+        done: impl FnOnce(&mut App, T) + Send + 'static,
+    ) -> Arc<Job> {
+        self.launch(Some(title.to_owned()), true, work, done)
+    }
+
+    fn launch<T: Send + 'static>(
+        &mut self,
+        title: Option<String>,
+        is_hidden: bool,
+        work: impl FnOnce(Task) -> T + Send + 'static,
+        done: impl FnOnce(&mut App, T) + Send + 'static,
+    ) -> Arc<Job> {
         let job = Arc::new(Job {
             title,
+            is_hidden: AtomicBool::new(is_hidden),
             cancel: AtomicBool::new(false),
             state: Mutex::new(State::default()),
         });
+        let started = job.clone();
         self.running.push(job.clone());
         let (context, sender) = (self.context.clone(), self.sender.clone());
         std::thread::spawn(move || {
@@ -101,6 +135,7 @@ impl Jobs {
             let _ = sender.send(update);
             context.request_repaint();
         });
+        started
     }
 
     /// The next result, to be applied to the app.
@@ -110,7 +145,7 @@ impl Jobs {
 
     /// The job the player waits for.
     pub fn shown(&self) -> Option<Arc<Job>> {
-        self.running.iter().find(|job| job.title.is_some()).cloned()
+        self.running.iter().find(|job| job.is_shown()).cloned()
     }
 
     pub fn is_idle(&self) -> bool {

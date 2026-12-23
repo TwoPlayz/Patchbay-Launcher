@@ -1,6 +1,5 @@
 //! The mods of the registry, to add them to the chosen instance: search, filter, sort.
 
-use super::Screen;
 use crate::app::{Action, App};
 use crate::backend::{RegistryAddress, Shop};
 use crate::icons::Icon;
@@ -13,8 +12,8 @@ use eframe::egui::{
     self, Align, Frame, Id, Layout, Margin, Rect, RichText, ScrollArea, Sense, StrokeKind, Ui,
     UiBuilder, WidgetInfo, WidgetType, pos2, vec2,
 };
-use patchbay_core::ModId;
 use patchbay_core::registry::{Compatibility, ModSummary, Timestamp};
+use patchbay_core::{ModId, Version};
 use std::cmp::Reverse;
 use std::collections::BTreeSet;
 use std::time::SystemTime;
@@ -26,6 +25,8 @@ pub struct State {
     pub tags: BTreeSet<String>,
     pub order: Order,
     pub only_fitting: bool,
+    /// Those that can be added without a download.
+    pub only_stored: bool,
 }
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
@@ -84,7 +85,10 @@ impl App {
                 });
         }
         let build = self.build();
-        let found = find(&shop, &self.browse, build.as_deref());
+        let mut found = find(&shop, &self.browse, build.as_deref());
+        if self.browse.only_stored {
+            found.retain(|summary| self.is_stored(&summary.id, &summary.latest));
+        }
         if found.is_empty() {
             return empty(
                 ui,
@@ -129,17 +133,14 @@ impl App {
 
     fn nothing_to_browse(&mut self, ui: &mut Ui) {
         if RegistryAddress::of(&self.settings).is_none() {
-            let text = "Patchbay does not know yet where to look for mods. Enter the address of a \
-                        mod registry in the settings, or add mod files from your computer.";
-            empty(ui, Icon::Search, "No list of mods is set up", text, |ui| {
+            let text = "This copy of Patchbay was built without a list of mods. You can add mod \
+                        files from your computer.";
+            empty(ui, Icon::Search, "There is no list of mods", text, |ui| {
                 let file = Button::new("Add a file").icon(Icon::Folder).primary();
                 let file = ui.add(file);
                 focus::start(&file);
                 if file.clicked() {
                     self.actions.push(Action::PickLocal { is_folder: false });
-                }
-                if ui.add(Button::new("Open the settings")).clicked() {
-                    self.actions.push(Action::Open(Screen::Settings));
                 }
             });
         } else if let Some(problem) = self.shop_problem.as_ref().filter(|_| !self.is_refreshing) {
@@ -190,6 +191,9 @@ impl App {
             ui.spacing_mut().item_spacing = vec2(6.0, 6.0);
             if chip(ui, "Fits my game", browse.only_fitting).clicked() {
                 browse.only_fitting = !browse.only_fitting;
+            }
+            if chip(ui, "On this PC", browse.only_stored).clicked() {
+                browse.only_stored = !browse.only_stored;
             }
             let (rect, _) = ui.allocate_exact_size(vec2(9.0, 28.0), Sense::hover());
             let line = theme::stroke(1.0, theme::LINE);
@@ -285,15 +289,27 @@ impl App {
             Icon::Check.paint(ui.painter(), rect, theme::GOOD);
             return;
         }
-        let (text, action) = if has_update {
-            ("Update", Action::Update(id.clone()))
+        let (text, icon, action) = if has_update {
+            ("Update", Icon::Download, Action::Update(id.clone()))
         } else {
-            ("Install", Action::Install(id.clone(), None))
+            let (text, icon) = self.get_words(id, &summary.latest);
+            (text, icon, Action::Install(id.clone(), None))
         };
         let name = format!("{text} {}", summary.name);
-        let button = Button::new(text).icon(Icon::Download).name(&name);
+        let button = Button::new(text).icon(icon).name(&name);
         if ui.add(button).clicked() {
             self.actions.push(action);
+        }
+    }
+}
+
+impl App {
+    /// How to call the way to get a mod. What another instance has is not downloaded again.
+    pub(crate) fn get_words(&self, id: &ModId, version: &Version) -> (&'static str, Icon) {
+        if self.is_stored(id, version) {
+            ("Add to instance", Icon::Plus)
+        } else {
+            ("Install", Icon::Download)
         }
     }
 }

@@ -17,10 +17,11 @@ use patchbay_core::registry::{
 };
 use patchbay_core::steam::{self, GAME_EXE, Game, Steam};
 use patchbay_core::{Home, Manifest, ModId, Requirement, Task, Version};
+use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
-/// Used if the settings name no registry. A release is built with both; without them the player is
-/// asked to enter an address.
+/// Used if the settings name no registry, which only the command line writes there. A release is
+/// built with both.
 const REGISTRY: Option<&str> = option_env!("PATCHBAY_REGISTRY");
 const REGISTRY_KEY: Option<&str> = option_env!("PATCHBAY_REGISTRY_KEY");
 
@@ -99,6 +100,17 @@ pub struct Examined {
     /// Errors first.
     pub problems: Vec<Diagnostic>,
     pub newer: NewerFiles,
+    /// The game had files of another Patchbay, and has ours now.
+    pub renewed: bool,
+}
+
+/// What became of newer versions in the registry.
+#[derive(Debug, Default, PartialEq, Eq)]
+pub struct Updated {
+    /// Names of the mods that have one now.
+    pub mods: BTreeSet<String>,
+    /// Names of those that would connect to more sites, so that the player has to agree.
+    pub asks: BTreeSet<String>,
 }
 
 /// What became of refused mods from this computer whose file has changed since.
@@ -153,6 +165,8 @@ pub struct Library {
     pub instances: Vec<Overview>,
     pub current: Instance,
     pub mods: Vec<InstalledMod>,
+    /// Everything on this computer, whichever instance uses it.
+    pub stored: BTreeSet<(ModId, Version)>,
     /// If the last start with it was one without mods.
     pub last_start: Option<Seen>,
 }
@@ -271,6 +285,11 @@ impl Backend {
                 };
             }
         };
+        if game.has_patchbay {
+            // Without them only links on websites do nothing.
+            let _ = self.platform.open_links(true);
+        }
+        let renewed = self.renew_files(&game);
         let mut checked = self.check(instance, &game, catalog, task);
         if is_not_analysed(&checked)
             && self
@@ -290,6 +309,10 @@ impl Backend {
             problems.retain(|problem| problem.code != &codes::COMPONENTS_MISSING);
             problems.splice(..0, incomplete);
         }
+        if game.has_patchbay && self.platform.is_running() {
+            // It is solved as soon as the game is closed.
+            problems.retain(|problem| problem.code != &codes::HOOK_MISSING);
+        }
         if !game.game.ready {
             let message = "Steam is still installing or updating the game";
             let problem = Diagnostic::new(&codes::GAME_NOT_READY, message);
@@ -300,6 +323,107 @@ impl Backend {
             game: Some(game),
             problems,
             newer,
+            renewed,
+        }
+    }
+
+    /// After an update of Patchbay the game still has the files of the one before. The player said
+    /// yes to them once, so there is no new question. If it fails, the check says what is wrong.
+    fn renew_files(&self, game: &Installed) -> bool {
+        // A game in use holds on to them.
+        game.obstacle.is_none()
+            && !self.platform.is_running()
+            && install::refresh(&game.game.folder, &self.components.proxy(), &self.home)
+                .unwrap_or(false)
+    }
+
+    /// Deletes what earlier versions of Patchbay and of the game left.
+    pub fn tidy(&self, build: &str) {
+        if !self.platform.is_running() {
+            components::forget_others(&self.home, VERSION, build);
+        }
+    }
+
+    /// Brings the mods of all instances to the newest versions that fit. What needs an answer of
+    /// the player stays as it is: a local mod, a version chosen on purpose, and one that connects to
+    /// more sites. So does an instance the game would not start with afterwards.
+    pub fn update_mods(&self, catalog: &Catalog, game: Option<&Installed>, task: Task) -> Updated {
+        let all = Instances::new(&self.home);
+        let mut updated = Updated::default();
+        for name in all.list().unwrap_or_default() {
+            // A running game keeps what it has loaded, and a party may be changing it right now.
+            if self.platform.is_running() || task.check().is_err() {
+                break;
+            }
+            if let Ok(instance) = all.open(&name) {
+                self.update_instance(&instance, catalog, game, task, &mut updated);
+            }
+        }
+        updated
+    }
+
+    fn update_instance(
+        &self,
+        instance: &Instance,
+        catalog: &Catalog,
+        game: Option<&Installed>,
+        task: Task,
+        updated: &mut Updated,
+    ) {
+        let build = game.map(|game| &*game.build);
+        let mut held = BTreeSet::new();
+        let planned = loop {
+            let ids = instance.installed().iter().map(|locked| &locked.id);
+            let updates = ids.filter(|id| !held.contains(*id)).cloned();
+            let updates = updates.map(Change::Update).chain([Change::KeepLocal]);
+            let updates: Vec<_> = updates.collect();
+            let Ok(planned) = self.plan(instance, &updates, Some(catalog), build, task) else {
+                return;
+            };
+            let asks = |step: &&Step| step.kind.brings_files() && !step.new_hosts.is_empty();
+            let asking: Vec<&Step> = planned.steps.iter().filter(asks).collect();
+            if asking.is_empty() {
+                break planned;
+            }
+            updated
+                .asks
+                .extend(asking.iter().map(|step| step.name.clone()));
+            // The others may do without them.
+            let new = asking.iter().map(|step| step.id.clone());
+            let count = held.len();
+            held.extend(new.filter(|id| instance.find(id).is_some()));
+            if held.len() == count {
+                return;
+            }
+        };
+        if planned.is_empty() {
+            return;
+        }
+        let refusals = || -> Vec<String> {
+            let checked = game.map(|game| self.check(&instance.name, game, Some(catalog), task));
+            let problems = checked.and_then(Result::err).unwrap_or_default();
+            let refused = problems.into_iter();
+            let refused = refused.filter(|problem| problem.is_error() && is_about_mods(problem));
+            refused.map(|problem| problem.message).collect()
+        };
+        let before = refusals();
+        if self.apply(&planned, Some(catalog), build, task).is_err() {
+            return;
+        }
+        if refusals().iter().any(|problem| !before.contains(problem)) {
+            let _ = instance.restore();
+            return;
+        }
+        self.clean_replaced(&planned);
+        let new = planned.steps.iter();
+        let new = new.filter(|step| matches!(step.kind, StepKind::Replace { .. }));
+        updated.mods.extend(new.map(|step| step.name.clone()));
+    }
+
+    /// Frees the room of versions nobody uses any more. It only costs room if that fails.
+    pub fn clean_replaced(&self, planned: &Planned) {
+        if !self.platform.is_running() {
+            let _ = Instances::new(&self.home).clean_replaced(planned);
         }
     }
 
@@ -424,6 +548,7 @@ impl Backend {
         task.step("Checking your mods", 0, None).map_err(one)?;
         // Steam may have updated the game since the last look.
         let game = self.find_game(chosen, task).map_err(one)?;
+        self.renew_files(&game);
         let mut checked = self.check(instance, &game, catalog, task);
         if is_not_analysed(&checked)
             && !matches!(&checked, Err(problems) if problems.iter().any(is_obstacle))
@@ -492,12 +617,15 @@ impl Backend {
         let name = name.filter(|name| names.iter().any(|other| other == name));
         let current = all.open(name.unwrap_or(&names[0]))?;
         let mods = self.installed_mods(&current);
+        let stored = Unpacked::all(&self.home.cache()).into_iter();
+        let stored = stored.map(|Unpacked { manifest, .. }| (manifest.id, manifest.version));
         let last_start = Session::last_without_mods(&self.home, &current.name);
         let last_start = last_start.as_ref().map(Seen::from);
         Ok(Library {
             instances,
             current,
             mods,
+            stored: stored.collect(),
             last_start,
         })
     }
@@ -790,11 +918,20 @@ fn is_same_folder(a: &Path, b: &Path) -> bool {
 }
 
 /// Whether nothing happens except what the player just clicked on, so that no question is needed.
+/// The same goes for adding a mod that another instance has already, unless something about it would
+/// have to be said.
 pub fn is_simple(planned: &Planned, id: &ModId) -> bool {
-    planned
-        .steps
-        .iter()
-        .all(|step| step.id == *id && matches!(step.kind, StepKind::Enable | StepKind::Disable))
+    let is_switch =
+        |step: &Step| step.id == *id && matches!(step.kind, StepKind::Enable | StepKind::Disable);
+    let is_known = |step: &Step| {
+        matches!(step.kind, StepKind::Install(_))
+            && step.hosts.is_empty()
+            && step.trust != Trust::Local
+    };
+    let steps = &planned.steps;
+    let is_adding = steps.iter().any(|step| step.id == *id && is_known(step));
+    steps.iter().all(is_switch)
+        || is_adding && planned.download_size == 0 && steps.iter().all(is_known)
 }
 
 /// Updating means the newest version, even if an older one was chosen before. A mod that is only

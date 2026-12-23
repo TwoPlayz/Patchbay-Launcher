@@ -475,7 +475,8 @@ fn remove_dialog(ui: &mut Ui) -> Next {
     title(ui, "Remove Patchbay from the game?");
     ui.label(
         "This deletes Patchbay's own version.dll and patchbay.ini from the game folder and nothing \
-         else. Your instances and mods stay, and you can add Patchbay again at any time.",
+         else. Your instances and mods stay, and you can add Patchbay again at any time. Until then \
+         links on websites do not open Patchbay either.",
     );
     buttons(ui, "Cancel", |ui| {
         ui.add(Button::new("Remove").danger())

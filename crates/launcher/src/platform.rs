@@ -1,6 +1,7 @@
 //! What reaches beyond Patchbay's own folder: Steam, the running game and the network. The demo
 //! mode puts something harmless in its place.
 
+use crate::link::scheme;
 use patchbay_core::Home;
 use patchbay_core::diagnostic::{Diagnostic, codes};
 use patchbay_core::instance::Instances;
@@ -40,6 +41,11 @@ pub trait Platform: Send + Sync {
     /// Tests must do neither.
     fn opens_windows(&self) -> bool {
         true
+    }
+
+    /// Makes `patchbay://` links open this program, or no program any more.
+    fn open_links(&self, _is_on: bool) -> Result<(), Diagnostic> {
+        Ok(())
     }
 
     /// Asks the player in a window of its own, in front of the game. Without anybody to ask, the
@@ -162,6 +168,21 @@ impl Platform for Desktop {
 
     fn open_registry(&self, location: &str) -> Result<Box<dyn Source>, Diagnostic> {
         registry::open_source(location)
+    }
+
+    fn open_links(&self, is_on: bool) -> Result<(), Diagnostic> {
+        if !is_on {
+            return scheme::unregister();
+        }
+        let program = std::env::current_exe().map_err(|error| {
+            let problem = format!("Windows does not say where Patchbay is: {error}");
+            Diagnostic::new(&codes::FILE_ACCESS, problem)
+        })?;
+        // The program may have been moved since the last time.
+        if scheme::is_registered(&program) {
+            return Ok(());
+        }
+        scheme::register(&program)
     }
 
     #[cfg(windows)]

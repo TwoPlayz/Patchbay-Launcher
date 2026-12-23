@@ -305,6 +305,65 @@ fn versions_only_change_when_asked() {
 }
 
 #[test]
+fn replaced_versions_go_unless_another_instance_uses_them() {
+    let world = World::new();
+    let old = Change::Add {
+        id: id("ann.skins"),
+        version: "=1.0.0".parse().unwrap(),
+    };
+    let stored = || {
+        let all = Unpacked::all(&world.home.cache());
+        let mut all: Vec<_> = all
+            .iter()
+            .map(|unpacked| format!("{} {}", unpacked.manifest.id, unpacked.manifest.version))
+            .collect();
+        all.sort();
+        all
+    };
+    let catalog = world.catalog();
+    let context = world.context(Some(&catalog));
+    let update = |name: &str| {
+        let instance = world.instances().open(name).unwrap();
+        let planned = instance
+            .plan(
+                &[add("ann.skins"), Change::UpdateAll],
+                context,
+                Task::quiet(),
+            )
+            .unwrap();
+        planned.apply(context, Task::quiet()).unwrap();
+        world.instances().clean_replaced(&planned).unwrap();
+        planned
+    };
+    for name in ["one", "two"] {
+        let instance = world.instances().create(name).unwrap();
+        world.change(&instance, &[old.clone(), add("cat.lights")]);
+    }
+    let one = world.instances().open("one").unwrap();
+    world.change(&one, &[Change::Remove(id("cat.lights"))]);
+    assert_eq!(stored(), ["ann.skins 1.0.0", "cat.lights 2.0.0"]);
+
+    assert!(update("one").download_size > 0);
+    let expected = ["ann.skins 1.0.0", "ann.skins 1.1.0", "cat.lights 2.0.0"];
+    assert_eq!(
+        stored(),
+        expected,
+        "the other instance still needs the old one"
+    );
+    let planned = update("two");
+    assert_eq!(steps(&planned), ["replace ann.skins 1.0.0 1.1.0"]);
+    assert_eq!(planned.download_size, 0, "it is there already");
+    assert_eq!(stored(), ["ann.skins 1.1.0", "cat.lights 2.0.0"]);
+
+    // A mod that was only removed can come back without a download.
+    let two = world.instances().open("two").unwrap();
+    let two = world.change(&two, &[Change::Remove(id("cat.lights"))]);
+    assert_eq!(stored(), ["ann.skins 1.1.0", "cat.lights 2.0.0"]);
+    let planned = world.plan(&two, &[add("cat.lights")]).unwrap();
+    assert_eq!(planned.download_size, 0);
+}
+
+#[test]
 fn a_player_sees_where_a_mod_connects_to() {
     let world = World::new();
     let hosts = |hosts: &[&str]| format!("[internet]\nhosts = {hosts:?}\n");
