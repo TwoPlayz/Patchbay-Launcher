@@ -1,15 +1,75 @@
 //! Brings Patchbay's own files into the Patchbay folder, where the game loads them from.
+//!
+//! The launcher has them inside of it ([`unpack`]), the command line has them in a folder next to it
+//! ([`bring`]). Both use the same place, so each has to see that the other one brought the same.
+
+mod archive;
 
 use crate::diagnostic::{Diagnostic, codes};
 use crate::files::{self, WorkFolder};
 use crate::home::Home;
 use crate::launch::Components;
+use archive::Archive;
+use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
-use std::ffi::OsString;
 use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
 use std::time::SystemTime;
+
+/// In the folder with the files, but none of them.
+const RECORD: &str = "contents.json";
+
+/// Which files these are.
+#[derive(Serialize, Deserialize)]
+struct Record {
+    /// [`Archive::id`] of the archive that was made with them.
+    id: String,
+    looks: Looks,
+}
+
+/// Size and time of all files, by their name with `/`.
+type Looks = BTreeMap<String, (u64, Option<SystemTime>)>;
+
+impl Record {
+    /// Nothing if there is none, or none that can be read. Then the files are brought again.
+    fn read(folder: &Path) -> Option<Self> {
+        serde_json::from_slice(&fs::read(folder.join(RECORD)).ok()?).ok()
+    }
+
+    fn write(&self, folder: &Path) -> Result<(), Diagnostic> {
+        let text = serde_json::to_vec(self).expect("a record is always valid JSON");
+        files::write_atomic(&folder.join(RECORD), &text)
+    }
+}
+
+/// Returns an archive for [`unpack`] with all files of a package, and writes into the package which
+/// one that is.
+pub fn pack(folder: &Path) -> Result<Vec<u8>, Diagnostic> {
+    let packed = archive::pack(folder)?;
+    let id = Archive::read(&packed)?.id;
+    let looks = list(folder)?;
+    Record { id, looks }.write(folder)?;
+    Ok(packed)
+}
+
+/// Takes them from the archive inside of the program. Otherwise it is the same as [`bring`].
+pub fn unpack(
+    archive: &[u8],
+    home: &Home,
+    version: &str,
+    is_running: bool,
+) -> Result<(), Diagnostic> {
+    let archive = Archive::read(archive)?;
+    let to = &home.components(version);
+    let is_installed = Components::new(to).check().is_empty();
+    if is_installed && (is_running || is_intact(to, &archive.id)) {
+        return Ok(());
+    }
+    replace(to, home, Some(archive.id.clone()), |work| {
+        archive.unpack(work)
+    })
+}
 
 /// Copies them from the package around the program. Nothing happens if the same files are there
 /// already. While the game runs it may be using the old ones, so they stay.
@@ -35,8 +95,18 @@ pub fn bring(
                 .find(|folder| folder.is_dir())
                 .unwrap_or(&places[0]),
         )),
-        Some(from) if is_installed && (is_running || is_copy(from, to)) => Ok(()),
-        Some(from) => replace(from, to, home),
+        Some(from) if is_installed && (is_running || is_same(from, to)) => Ok(()),
+        Some(from) => {
+            let record = Record::read(from).map(|record| (record.id, record.looks));
+            let (id, looks) = record.unzip();
+            replace(to, home, id, |work| {
+                copy_folder(from, work)?;
+                // What the package has lost stays in the list, and is missed afterwards.
+                let mut looks = looks.unwrap_or_default();
+                looks.extend(list(from)?);
+                Ok(looks)
+            })
+        }
     }
 }
 
@@ -45,7 +115,7 @@ fn incomplete(components: &Path) -> Diagnostic {
     let folder = components.parent().unwrap_or(components).display();
     let message = format!("files of Patchbay are missing in {folder}");
     let problem = Diagnostic::new(&codes::COMPONENTS_MISSING, message)
-        .help("unpack the whole zip file into a folder and start Patchbay.exe from there")
+        .help("unpack the whole zip file into a folder and start the program from there")
         .help("if you did that, look whether a virus scanner took a file away");
     // The first ones are enough to see which of the two it is.
     let missing = Components::new(components).check();
@@ -55,18 +125,52 @@ fn incomplete(components: &Path) -> Diagnostic {
         .fold(problem, |problem, file| problem.note(&*file.message))
 }
 
-fn replace(from: &Path, to: &Path, home: &Home) -> Result<(), Diagnostic> {
+/// `fill` writes all files into an empty folder and says how they look. Files without an id are from
+/// somebody who changes Patchbay, and are compared with their package at every look.
+fn replace(
+    to: &Path,
+    home: &Home,
+    id: Option<String>,
+    fill: impl FnOnce(&Path) -> Result<Looks, Diagnostic>,
+) -> Result<(), Diagnostic> {
     let parent = to.parent().unwrap_or(to);
     let work = WorkFolder::new(parent)?;
-    copy_folder(from, work.path())?;
-    forget_bindings(home)?;
+    let looks = fill(work.path())?;
+    // The same files again, because one was damaged, need no other bindings.
+    let old_id = Record::read(to).map(|record| record.id);
+    if id.is_none() || id != old_id {
+        forget_bindings(home)?;
+    }
+    let record = id.map(|id| Record { id, looks });
+    if let Some(record) = &record {
+        record.write(work.path())?;
+    }
     // Moved away and not deleted, as that could stop half-way.
     let old = WorkFolder::new(parent)?;
     if to.exists() {
         fs::rename(to, old.path().join("old"))
             .map_err(|error| files::access_error("replace", to, &error))?;
     }
-    work.move_to(to)
+    work.move_to(to)?;
+    record.map_or(Ok(()), |record| check_all_there(to, &record.looks))
+}
+
+/// A virus scanner is often faster than the next look.
+fn check_all_there(folder: &Path, looks: &Looks) -> Result<(), Diagnostic> {
+    let missing: Vec<_> = looks
+        .keys()
+        .filter(|name| !folder.join(name).is_file())
+        .collect();
+    if missing.is_empty() {
+        return Ok(());
+    }
+    let message = format!("files of Patchbay disappeared from {}", folder.display());
+    let problem = Diagnostic::new(&codes::COMPONENTS_MISSING, message)
+        .help("look whether a virus scanner took them away, and tell it to leave them there");
+    let notes = missing.iter().take(3);
+    Err(notes.fold(problem, |problem, name| {
+        problem.note(format!("{name} is missing"))
+    }))
 }
 
 /// Other files with the same version number are from a build of Patchbay that may make the bindings
@@ -100,26 +204,41 @@ fn copy_folder(from: &Path, to: &Path) -> Result<(), Diagnostic> {
     Ok(())
 }
 
-/// Compares size and time of all files, which Windows copies along. Reading 70 MB at every look
-/// would take too long.
-fn is_copy(from: &Path, to: &Path) -> bool {
-    fn list(folder: &Path) -> io::Result<BTreeMap<OsString, (u64, Option<SystemTime>)>> {
-        let mut files = BTreeMap::new();
+/// Whether `to` has what is in the package `from`.
+fn is_same(from: &Path, to: &Path) -> bool {
+    match Record::read(from) {
+        // Unpacking a zip file changes the times, and the launcher brings its own.
+        Some(record) => is_intact(to, &record.id),
+        None => list(from).is_ok_and(|looks| list(to) == Ok(looks)),
+    }
+}
+
+/// Whether the files with this id are there and still look as they did when they were brought.
+fn is_intact(folder: &Path, id: &str) -> bool {
+    Record::read(folder).is_some_and(|record| {
+        record.id == id && list(folder).is_ok_and(|looks| looks == record.looks)
+    })
+}
+
+/// Size and time of all files, which Windows copies along. Reading 70 MB at every look would take too
+/// long.
+fn list(folder: &Path) -> Result<Looks, Diagnostic> {
+    fn visit(folder: &Path, prefix: &str, looks: &mut Looks) -> io::Result<()> {
         for entry in fs::read_dir(folder)? {
             let entry = entry?;
+            let name = format!("{prefix}{}", entry.file_name().to_string_lossy());
             let data = entry.metadata()?;
             if data.is_dir() {
-                for (name, about) in list(&entry.path())? {
-                    let name = Path::new(&entry.file_name()).join(name).into_os_string();
-                    files.insert(name, about);
-                }
-            } else {
-                files.insert(entry.file_name(), (data.len(), data.modified().ok()));
+                visit(&entry.path(), &format!("{name}/"), looks)?;
+            } else if name != RECORD {
+                looks.insert(name, (data.len(), data.modified().ok()));
             }
         }
-        Ok(files)
+        Ok(())
     }
-    matches!((list(from), list(to)), (Ok(from), Ok(to)) if from == to)
+    let mut looks = Looks::new();
+    visit(folder, "", &mut looks).map_err(|error| files::access_error("list", folder, &error))?;
+    Ok(looks)
 }
 
 #[cfg(test)]
