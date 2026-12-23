@@ -1,14 +1,17 @@
 <#
 .SYNOPSIS
-Builds everything in release mode and puts the complete program into one folder.
+Builds everything in release mode and puts it into one folder.
 
 .DESCRIPTION
-    Patchbay.exe            for players
-    README.txt              how to start it, and what Windows may say about it
-    THIRD-PARTY.txt         licenses of the libraries that are inside of the programs
+    Patchbay.exe            for players. All of components\ is inside of it, so it needs nothing else
+
+The rest is for authors and registries:
+    README.txt              where to start
     components\             what the game loads: loader, version.dll, runtime, mod API, .NET
     components\sdk\         what the projects of mods need
-    tools\patchbay.exe      for authors and registries
+    components\THIRD-PARTY.txt  licenses of .NET and of the libraries that are inside of the programs
+    tools\patchbay.exe      the command line program
+    mods\                   the example mods, ready to be added in Patchbay
 
 Nothing of the game gets into it. The bindings are only needed to compile Patchbay.Game.dll.
 
@@ -16,7 +19,7 @@ Nothing of the game gets into it. The bindings are only needed to compile Patchb
 The folder, by default dist\Patchbay. The package that is in it already is replaced.
 
 .PARAMETER Registry
-Address of the registry the program uses if the player names no other one.
+Address of the registry the program uses. Without it, players can only add mods from files.
 
 .PARAMETER RegistryKey
 Public key of that registry. Several keys are separated by commas.
@@ -81,10 +84,32 @@ function Build-Project([string] $project, [string[]] $options) {
     Join-Path $managed "bin\$name\release"
 }
 
-function Build-Crates([string[]] $names) {
+function Build-Crates([string[]] $names, [string[]] $options) {
     $packages = $names | ForEach-Object { '-p', $_ }
-    & cargo build --release --config $short @packages
+    & cargo build --release --config $short @packages @options
     if ($LASTEXITCODE -ne 0) { throw "$($names -join ', ') cannot be compiled. The reason is above." }
+}
+
+# Compiles a mod and packs it into the folder. "patchbay pack" would look for the game first, and where a
+# release is made there may be none.
+function Build-Example([string] $folder, [string] $target) {
+    $name = Split-Path $folder -Leaf
+    # The compiler writes next to the project, so it gets a copy.
+    $work = Join-Path $managed "examples\$name"
+    if (Test-Path -LiteralPath $work) { Remove-Item -LiteralPath $work -Recurse -Force }
+    foreach ($file in Get-ChildItem -LiteralPath $folder -File) { Copy-To $file.FullName (Join-Path $work $file.Name) }
+    [IO.File]::WriteAllText((Join-Path $work 'Patchbay.Local.props'),
+        '<Project><Import Project="$(PatchbaySdk)Patchbay.Sdk.props" /></Project>')
+    & $dotnet build (Join-Path $work "$name.csproj") -c Release -p:PatchbayCheck=false `
+        "-p:PatchbaySdk=$components/sdk/" "-p:PatchbayBindings=$Bindings" | Out-Host
+    if ($LASTEXITCODE -ne 0) { throw "$name cannot be compiled. The reason is above." }
+    $finished = Join-Path $work 'finished'
+    foreach ($file in 'patchbay.toml', 'icon.png', 'README.md', "bin\$name.dll") {
+        Copy-To (Join-Path $work $file) (Join-Path $finished (Split-Path $file -Leaf))
+    }
+    Assert-Files (Get-ChildItem -LiteralPath $finished -File)
+    & $packer mod $finished $target | Out-Host
+    if ($LASTEXITCODE -ne 0) { throw "$name cannot be packed. The reason is above." }
 }
 
 # Where in the file something is that has this address in memory.
@@ -159,10 +184,29 @@ function Test-Account([byte[]] $bytes) {
     (Get-DebugInfo $bytes).IndexOf($form, [StringComparison]::OrdinalIgnoreCase) -ge 0
 }
 
+# Stops at everything nobody else may get, and at what would not run on other computers.
+function Assert-Files($files) {
+    $ofGame = 'StageTour*', '*.pbapi', 'GameAssembly.dll', 'UnityPlayer.dll', 'baselib.dll', 'global-metadata.dat'
+    $hash = (Get-FileHash -LiteralPath $Bindings).Hash
+    foreach ($file in $files) {
+        $isNamed = $ofGame | Where-Object { $file.Name -like $_ }
+        if ($isNamed -or (Get-FileHash -LiteralPath $file.FullName).Hash -eq $hash) {
+            throw "$($file.FullName) is part of the game or was made from it. It must not be given to others."
+        }
+        if ($file.Extension -notin '.exe', '.dll') { continue }
+        $bytes = [IO.File]::ReadAllBytes($file.FullName)
+        if (Test-Account $bytes) { throw "$($file.FullName) contains the path of your user folder." }
+        $runtimes = Get-Imports $bytes | Where-Object { $_ -match '^(vcruntime|msvcp|concrt)' }
+        if ($runtimes) {
+            throw "$($file.FullName) needs $($runtimes -join ', '), which many computers do not have."
+        }
+    }
+}
+
 $latin = [Text.Encoding]::GetEncoding(28591)
 $before = @{}
-$variables = 'PATCHBAY_REGISTRY', 'PATCHBAY_REGISTRY_KEY', 'RUSTFLAGS', 'CFLAGS', 'CC_SHELL_ESCAPED_FLAGS',
-    'DOTNET_NOLOGO', 'DOTNET_CLI_TELEMETRY_OPTOUT', 'DOTNET_GENERATE_ASPNET_CERTIFICATE'
+$variables = 'PATCHBAY_REGISTRY', 'PATCHBAY_REGISTRY_KEY', 'PATCHBAY_COMPONENTS', 'RUSTFLAGS', 'CFLAGS',
+    'CC_SHELL_ESCAPED_FLAGS', 'DOTNET_NOLOGO', 'DOTNET_CLI_TELEMETRY_OPTOUT', 'DOTNET_GENERATE_ASPNET_CERTIFICATE'
 foreach ($name in $variables) { $before[$name] = [Environment]::GetEnvironmentVariable($name) }
 # Cargo looks for .cargo\config.toml from the current folder on.
 Push-Location -LiteralPath $root
@@ -214,13 +258,11 @@ try {
     if (Test-Path -LiteralPath $new) { Remove-Item -LiteralPath $new -Recurse -Force }
     $components = Join-Path $new 'components'
 
-    Start-Step 'Compiling the launcher and the loader'
-    Build-Crates 'patchbay-bootstrap', 'patchbay-loader', 'patchbay-launcher'
-    Copy-To (Join-Path $release 'patchbay-launcher.exe') (Join-Path $new 'Patchbay.exe')
+    Start-Step 'Compiling the loader'
+    Build-Crates 'patchbay-bootstrap', 'patchbay-loader'
     foreach ($name in 'version.dll', 'patchbay_loader.dll') {
         Copy-To (Join-Path $release $name) (Join-Path $components $name)
     }
-    Copy-To (Join-Path $PSScriptRoot 'package-readme.txt') (Join-Path $new 'README.txt')
 
     Start-Step 'Compiling the runtime and the mod API'
     $folder = Build-Project 'managed\Patchbay.Runtime\Patchbay.Runtime.csproj'
@@ -236,7 +278,7 @@ try {
         Copy-To (Join-Path $root ".dotnet\$name") (Join-Path $components "dotnet\$name")
     }
 
-    # Players do not need these two, so the rest is worth having without them.
+    # Players do not need these, so the rest is worth having without them.
     $missing = @()
     Start-Step 'Compiling the files for authors'
     try {
@@ -250,6 +292,32 @@ try {
         $missing += "components\sdk: $_"
         Remove-Item -LiteralPath (Join-Path $new 'sdk') -Recurse -Force -ErrorAction SilentlyContinue
     }
+
+    Start-Step 'Collecting the licenses'
+    $programs = 'patchbay-launcher', 'patchbay-loader', 'patchbay-bootstrap', 'patchbay-cli'
+    $notices = & (Join-Path $PSScriptRoot 'notices.ps1') -Programs $programs -DotNet (Join-Path $components 'dotnet')
+    [IO.File]::WriteAllText((Join-Path $components 'THIRD-PARTY.txt'), $notices)
+
+    # Nobody could look into the launcher afterwards, so these are checked before.
+    Start-Step 'Checking and compressing the components'
+    Assert-Files (Get-ChildItem -LiteralPath $components -Recurse -File)
+    Build-Crates 'patchbay-core' '--example', 'package'
+    $packer = Join-Path $release 'examples\package.exe'
+    $archive = Join-Path $managed 'components.archive'
+    & $packer components $components $archive | Out-Host
+    if ($LASTEXITCODE -ne 0) { throw 'The components cannot be compressed. The reason is above.' }
+
+    Start-Step 'Compiling the launcher'
+    $env:PATCHBAY_COMPONENTS = $archive
+    Build-Crates 'patchbay-launcher'
+    $env:PATCHBAY_COMPONENTS = $null
+    $launcher = Join-Path $new 'Patchbay.exe'
+    Copy-To (Join-Path $release 'patchbay-launcher.exe') $launcher
+    $inside = $latin.GetString([IO.File]::ReadAllBytes($launcher))
+    if ($inside.IndexOf($latin.GetString([IO.File]::ReadAllBytes($archive)), [StringComparison]::Ordinal) -lt 0) {
+        throw 'The launcher does not contain the components.'
+    }
+
     if (-not $NoCli) {
         Start-Step 'Compiling the command line program'
         try {
@@ -260,28 +328,20 @@ try {
         }
     }
 
-    Start-Step 'Collecting the licenses'
-    $programs = 'patchbay-launcher', 'patchbay-loader', 'patchbay-bootstrap', 'patchbay-cli'
-    $notices = & (Join-Path $PSScriptRoot 'notices.ps1') -Programs $programs
-    [IO.File]::WriteAllText((Join-Path $new 'THIRD-PARTY.txt'), $notices)
+    Start-Step 'Compiling the example mods'
+    try {
+        foreach ($example in Get-ChildItem -LiteralPath (Join-Path $root 'examples') -Directory) {
+            Build-Example $example.FullName (Join-Path $new 'mods')
+        }
+    } catch {
+        $missing += "mods: $_"
+        Remove-Item -LiteralPath (Join-Path $new 'mods') -Recurse -Force -ErrorAction SilentlyContinue
+    }
+    Copy-To (Join-Path $PSScriptRoot 'dev-readme.txt') (Join-Path $new 'README.txt')
 
     Start-Step 'Checking the package'
     $files = Get-ChildItem -LiteralPath $new -Recurse -File
-    $hash = (Get-FileHash -LiteralPath $Bindings).Hash
-    $ofGame = 'StageTour*', '*.pbapi', 'GameAssembly.dll', 'UnityPlayer.dll', 'baselib.dll', 'global-metadata.dat'
-    foreach ($file in $files) {
-        $isNamed = $ofGame | Where-Object { $file.Name -like $_ }
-        if ($isNamed -or (Get-FileHash -LiteralPath $file.FullName).Hash -eq $hash) {
-            throw "$($file.FullName) is part of the game or was made from it. It must not be given to others."
-        }
-        if ($file.Extension -notin '.exe', '.dll') { continue }
-        $bytes = [IO.File]::ReadAllBytes($file.FullName)
-        if (Test-Account $bytes) { throw "$($file.FullName) contains the path of your user folder." }
-        $runtimes = Get-Imports $bytes | Where-Object { $_ -match '^(vcruntime|msvcp|concrt)' }
-        if ($runtimes) {
-            throw "$($file.FullName) needs $($runtimes -join ', '), which many computers do not have."
-        }
-    }
+    Assert-Files ($files | Where-Object { -not $_.FullName.StartsWith("$components\") })
 
     if (Test-Path -LiteralPath $Target) {
         # Deleting would stop half-way at a program that runs, and Windows lets nobody write to one.
@@ -295,7 +355,7 @@ try {
     Move-Item -LiteralPath $new $Target
     $size = ($files | Measure-Object Length -Sum).Sum / 1MB
     Write-Host ("`n{0}: {1} files, {2:n0} MB" -f $Target, $files.Count, $size) -ForegroundColor Green
-    if (-not $Registry) { Write-Host 'It knows no registry. Players have to enter one in the settings.' }
+    if (-not $Registry) { Write-Host 'It knows no list of mods. Players can only add mods from files.' }
     foreach ($part in $missing) { Write-Warning "Left out: $part" }
 } catch {
     Write-Host "`nThere is no new package: $_" -ForegroundColor Red

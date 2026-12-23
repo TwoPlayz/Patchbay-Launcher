@@ -25,6 +25,9 @@ use std::path::{Path, PathBuf};
 const REGISTRY: Option<&str> = option_env!("PATCHBAY_REGISTRY");
 const REGISTRY_KEY: Option<&str> = option_env!("PATCHBAY_REGISTRY_KEY");
 
+/// Patchbay's own files, if this is the program for players. `build.rs` puts them here.
+static COMPONENTS: Option<&[u8]> = include!(concat!(env!("OUT_DIR"), "/components.rs"));
+
 /// Of the program and of the mod API, which are released together.
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 /// Created if there is no instance yet.
@@ -524,8 +527,12 @@ impl Backend {
         }
     }
 
-    /// Patchbay's own files come from the package this program is in.
+    /// Patchbay's own files are in this program, or in the package around it.
     fn bring_components(&self) -> Result<(), Diagnostic> {
+        if let Some(archive) = COMPONENTS {
+            let is_running = self.platform.is_running();
+            return components::unpack(archive, &self.home, VERSION, is_running);
+        }
         let program = std::env::current_exe().ok();
         let folder = program
             .as_deref()

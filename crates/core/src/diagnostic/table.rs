@@ -739,8 +739,10 @@ HOOK_MISSING = "PB6009", Error, "Patchbay is not installed in the game folder",
 again; a normal start from Steam stays unmodified.";
 
 COMPONENTS_MISSING = "PB6010", Error, "Patchbay's own files are incomplete",
-"The loader, the mod runtime or .NET is missing from Patchbay's folder. Install Patchbay again. A \
-virus scanner may have removed a file; look at its history.";
+"The loader, the mod runtime or .NET is missing from Patchbay's folder. Start Patchbay again: \
+Patchbay.exe has all of them inside and puts them back. If they go missing again, a virus scanner may \
+have removed them; look at its history. patchbay.exe, the program for authors, takes them from the \
+folder `components` next to `tools`, so unpack Patchbay-Dev.zip completely.";
 
 BINDINGS_MISSING = "PB6011", Error, "The game has not been analysed yet",
 "Mods use the game through a file that is generated on your computer for exactly this build. It is \

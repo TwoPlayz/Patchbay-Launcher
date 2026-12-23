@@ -146,7 +146,7 @@ impl Context {
                 &codes::COMPONENTS_MISSING,
                 format!("{} is missing", folder.join(name).display()),
             )
-            .help("install Patchbay again; making mods needs these files, playing does not")
+            .help("unpack Patchbay-Dev.zip again; making mods needs these files, playing does not")
             .into()),
         }
     }

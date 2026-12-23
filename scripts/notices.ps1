@@ -1,11 +1,14 @@
 <#
 .SYNOPSIS
-Gives the licenses of all Rust libraries that are inside of our programs, as one text.
+Gives the licenses of all Rust libraries that are inside of our programs and those of .NET, as one text.
 
 .DESCRIPTION
 Rust puts the code of its libraries into our files, and their licenses ask to be passed on with it.
+
+.PARAMETER DotNet
+The folder with the .NET we give away. Its licenses are next to it.
 #>
-param([Parameter(Mandatory)] [string[]] $Programs)
+param([Parameter(Mandatory)] [string[]] $Programs, [Parameter(Mandatory)] [string] $DotNet)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version 2
 $root = Split-Path $PSScriptRoot -Parent
@@ -36,6 +39,10 @@ while ($open.Count) {
 
 # Many share one text.
 $texts = [ordered] @{}
+foreach ($name in 'LICENSE.txt', 'ThirdPartyNotices.txt') {
+    $license = [IO.File]::ReadAllText((Join-Path $DotNet $name)).Replace("`r", '').Trim()
+    $texts[$license] = @(".NET, $name")
+}
 foreach ($entry in $found.Values | Where-Object { $_.source } | Sort-Object name, version) {
     $folder = Split-Path $entry.manifest_path -Parent
     $files = Get-ChildItem -LiteralPath $folder -File |
@@ -53,5 +60,5 @@ foreach ($entry in $found.Values | Where-Object { $_.source } | Sort-Object name
 }
 $line = '=' * 78
 $parts = foreach ($license in $texts.Keys) { "$line`n$($texts[$license] -join "`n")`n$line`n`n$license`n" }
-"Patchbay contains the following libraries. The licenses of .NET are in components\dotnet.`n`n" +
+"Patchbay contains .NET and the following libraries. These are their licenses.`n`n" +
     ($parts -join "`n")

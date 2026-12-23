@@ -94,6 +94,11 @@ impl Components {
         self.folder.join("dotnet")
     }
 
+    /// Of .NET and of all libraries, as one text.
+    pub fn licences(&self) -> PathBuf {
+        self.folder.join("THIRD-PARTY.txt")
+    }
+
     /// Reports every file that is missing.
     pub fn check(&self) -> Vec<Diagnostic> {
         let dotnet = self.dotnet();
@@ -111,7 +116,8 @@ impl Components {
             .filter(|file| !file.is_file())
             .map(|file| {
                 let message = format!("{} is missing", file.display());
-                Diagnostic::new(&codes::COMPONENTS_MISSING, message).help("install Patchbay again")
+                Diagnostic::new(&codes::COMPONENTS_MISSING, message)
+                    .help("start Patchbay again, which puts its files back")
             })
             .collect()
     }
