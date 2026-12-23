@@ -1,7 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    <!-- The bindings are made from the game on every computer, so they are not part of this repository. -->
+    <!-- The bindings are made from the game on every computer, so they are not part of this repository.
+         managed/StageTour.txt lists what is used of them. A DLL made from it is enough to compile this project. -->
     <StageTour Condition="'$(StageTour)' == ''">$(MSBuildThisFileDirectory)../../.dev/StageTour.dll</StageTour>
   </PropertyGroup>
   <ItemGroup>
@@ -11,6 +12,6 @@
     <EmbeddedResource Include="Pictures/*.png" LogicalName="%(Filename)%(Extension)" />
   </ItemGroup>
   <Target Name="NeedsBindings" BeforeTargets="ResolveAssemblyReferences" Condition="!Exists('$(StageTour)')">
-    <Error Text="Patchbay.Game needs the bindings of the installed game. Make StageTour.dll and give its path with -p:StageTour=..." />
+    <Error Text="Patchbay.Game needs a StageTour.dll, given with -p:StageTour=... Without the game, make one: cargo run -p patchbay-bindgen --example reference -- build managed/StageTour.txt StageTour.dll" />
   </Target>
 </Project>

@@ -22,8 +22,8 @@ Address of the registry the program uses if the player names no other one.
 Public key of that registry. Several keys are separated by commas.
 
 .PARAMETER Bindings
-StageTour.dll of the installed game. "patchbay bindings" makes it, also if there is no complete Patchbay yet:
-the patchbay.exe from "cargo build --release" is enough. By default .dev\StageTour.dll.
+Another StageTour.dll to compile with, such as the one "patchbay bindings" makes from the installed game. By
+default it is made from managed\StageTour.txt, which gives the same result and works without the game.
 
 .PARAMETER NoCli
 Leaves out tools\patchbay.exe.
@@ -85,6 +85,16 @@ function Build-Crates([string[]] $names) {
     $packages = $names | ForEach-Object { '-p', $_ }
     & cargo build --release --config $short @packages
     if ($LASTEXITCODE -ne 0) { throw "$($names -join ', ') cannot be compiled. The reason is above." }
+}
+
+# A StageTour.dll with only the names that are used here, and no code.
+function Build-Bindings {
+    $dll = Join-Path $managed 'StageTour.dll'
+    New-Item -ItemType Directory -Force $managed | Out-Null
+    & cargo run --release --config $short -p patchbay-bindgen --example reference -- `
+        build (Join-Path $root 'managed\StageTour.txt') $dll | Out-Host
+    if ($LASTEXITCODE -ne 0) { throw 'StageTour.dll cannot be made. The reason is above.' }
+    $dll
 }
 
 # Where in the file something is that has this address in memory.
@@ -181,15 +191,7 @@ try {
     if ([bool] $Registry -ne [bool] $RegistryKey) {
         throw 'A registry needs both its address (-Registry) and its public key (-RegistryKey).'
     }
-    if (-not $Bindings) { $Bindings = Join-Path $root '.dev\StageTour.dll' }
-    if (-not (Test-Path -LiteralPath $Bindings)) {
-        throw "Patchbay.Game.dll needs the bindings of the installed game to compile, but there is no " +
-            "$Bindings. Make them once, which starts the game for a moment:`n" +
-            "  cargo build --release`n" +
-            "  target\release\patchbay.exe bindings`n" +
-            'Then name the StageTour.dll it shows with -Bindings.'
-    }
-    $Bindings = (Resolve-Path -LiteralPath $Bindings).ProviderPath
+    if ($Bindings) { $Bindings = (Resolve-Path -LiteralPath $Bindings).ProviderPath }
     $runtime = Get-ChildItem -LiteralPath (Join-Path $root '.dotnet\shared\Microsoft.NETCore.App') -Directory |
         Sort-Object { [version] ($_.Name -replace '-.*') } | Select-Object -Last 1
     if (-not $runtime) { throw 'The .NET SDK in .dotnet contains no runtime.' }
@@ -227,6 +229,7 @@ try {
     foreach ($name in 'Patchbay.Runtime.dll', 'Patchbay.dll') {
         Copy-To (Join-Path $folder $name) (Join-Path $components $name)
     }
+    if (-not $Bindings) { $Bindings = Build-Bindings }
     $folder = Build-Project 'managed\Patchbay.Game\Patchbay.Game.csproj' "-p:StageTour=$Bindings"
     Copy-To (Join-Path $folder 'Patchbay.Game.dll') (Join-Path $components 'Patchbay.Game.dll')
 
@@ -267,11 +270,13 @@ try {
 
     Start-Step 'Checking the package'
     $files = Get-ChildItem -LiteralPath $new -Recurse -File
-    $hash = (Get-FileHash -LiteralPath $Bindings).Hash
+    # The full bindings must not get in under another name either, whichever were used.
+    $hashes = $Bindings, (Join-Path $root '.dev\StageTour.dll') | Where-Object { Test-Path -LiteralPath $_ } |
+        ForEach-Object { (Get-FileHash -LiteralPath $_).Hash }
     $ofGame = 'StageTour*', '*.pbapi', 'GameAssembly.dll', 'UnityPlayer.dll', 'baselib.dll', 'global-metadata.dat'
     foreach ($file in $files) {
         $isNamed = $ofGame | Where-Object { $file.Name -like $_ }
-        if ($isNamed -or (Get-FileHash -LiteralPath $file.FullName).Hash -eq $hash) {
+        if ($isNamed -or (Get-FileHash -LiteralPath $file.FullName).Hash -in $hashes) {
             throw "$($file.FullName) is part of the game or was made from it. It must not be given to others."
         }
         if ($file.Extension -notin '.exe', '.dll') { continue }
