@@ -1,8 +1,8 @@
 //! What Patchbay is, and what it is not.
 
-use crate::app::App;
+use crate::app::{Action, App};
 use crate::backend::VERSION;
-use crate::widgets::{card, muted, section};
+use crate::widgets::{card, link, muted, section};
 use crate::{logo, theme};
 use eframe::egui::{RichText, Sense, Ui, Vec2};
 
@@ -56,6 +56,12 @@ impl App {
                 section(ui, title);
                 muted(ui, text);
             });
+        }
+        // It comes with Patchbay's own files, so it is there after the first look at the game.
+        let licences = self.backend.components.licences();
+        if licences.is_file() && link(ui, "Licences of the parts").clicked() {
+            // Windows opens a text in the editor.
+            self.actions.push(Action::OpenFolder(licences));
         }
     }
 }
