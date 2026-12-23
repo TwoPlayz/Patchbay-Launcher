@@ -23,6 +23,7 @@ impl App {
             });
         });
         ui.add_space(12.0);
+        self.update_line(ui);
         for (title, text) in [
             (
                 "An unofficial project by fans",

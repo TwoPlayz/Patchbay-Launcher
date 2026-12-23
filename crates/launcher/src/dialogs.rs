@@ -1,8 +1,11 @@
 //! Questions and messages in front of everything else.
 
+mod update;
+
 use crate::app::{Action, App};
 use crate::icons::Icon;
 use crate::screens::{Screen, instances::PANEL};
+use crate::updates::Offer;
 use crate::widgets::{
     Button, card, count, framed, internet_line, mod_icon, muted, problem_card, prose, sentence,
     side_badge, size, trust_badge,
@@ -38,6 +41,17 @@ pub enum Dialog {
     Problems {
         title: String,
         problems: Vec<Diagnostic>,
+    },
+    /// A newer Patchbay.
+    Update {
+        offer: Offer,
+        /// Nobody has clicked on anything to see it.
+        by_itself: bool,
+    },
+    UpdateFailed {
+        problem: Diagnostic,
+        /// Where the player can get it without us.
+        page: String,
     },
 }
 
@@ -99,7 +113,7 @@ impl App {
         let room = context.content_rect().size() - vec2(60.0, 60.0);
         let width = match &dialog {
             Dialog::Confirm(_) | Dialog::Problems { .. } | Dialog::Share { .. } => 640.0,
-            Dialog::Import(_) => 580.0,
+            Dialog::Import(_) | Dialog::Update { .. } | Dialog::UpdateFailed { .. } => 580.0,
             _ => 460.0,
         };
         let mut next = Next::Stay;
@@ -122,9 +136,18 @@ impl App {
                 Dialog::Problems { title, problems } => {
                     problems_dialog(ui, title, problems, height)
                 }
+                Dialog::Update { offer, by_itself } => {
+                    update::offer_dialog(ui, offer, *by_itself, self.is_busy(), height)
+                }
+                Dialog::UpdateFailed { problem, page } => {
+                    update::failed_dialog(ui, problem, page, height)
+                }
             };
         });
-        if modal.should_close() && matches!(next, Next::Stay) {
+        // A click beside it was meant for what was there before it appeared.
+        let is_missed = matches!(dialog, Dialog::Update { by_itself, .. } if by_itself)
+            && modal.backdrop_response.clicked();
+        if modal.should_close() && !is_missed && matches!(next, Next::Stay) {
             next = Next::Close;
         }
         match (next, dialog) {

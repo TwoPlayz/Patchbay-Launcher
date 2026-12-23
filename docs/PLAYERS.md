@@ -23,6 +23,16 @@ If the game folder already has a `version.dll` from another program, Patchbay do
 you. If BepInEx or MelonLoader is installed for the game, remove it first. They do not work together, and
 their mods do not work in Patchbay.
 
+### Updates of Patchbay
+
+Patchbay looks for a newer version of itself when you open it, and every few hours while it is open. If there is
+one, it shows you what is new and asks, but never while the game runs. "Update now" downloads it, puts it in the
+place of the old one and opens it. "Later" asks again the next time you open Patchbay. Until then you find the update
+on the page "About". If an update does not work, the old version stays, and Patchbay says why. The most common reason
+is a folder that belongs to an administrator, such as `C:\Program Files`. Then move `Patchbay.exe` into a folder of
+your own. Patchbay gets updates from GitHub, which sees the version you have and, like every website, your internet
+address. Nothing else about you is sent.
+
 ## Add a mod
 
 Choose an instance, which is a set of mods. At first there is only one. Then:

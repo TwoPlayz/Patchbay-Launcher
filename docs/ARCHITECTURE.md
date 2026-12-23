@@ -132,6 +132,21 @@ The address of the registry and its key are part of the program. For another reg
 Every session gets the bindings and `Patchbay.Game.dll`, even if no mod has code: the Mods menu in the game
 needs them.
 
+## Updates of Patchbay
+
+`crates/core/src/update.rs` asks GitHub for the newest release and takes it if its tag is a newer version and
+its `Patchbay.exe` has a size and a SHA-256. Only hosts of GitHub are asked, also after a redirect. Windows lets
+nobody write to a program that runs, but it can be renamed. So the new one is written next to it as
+`Patchbay.exe.update` and checked, the old one becomes `Patchbay.exe.before-update`, the new one takes the name and
+is started, without the arguments of the old one. The old one waits until the new one has written the line
+`patchbay is ready` to its output, which it does when its window is open, and only then closes. **Every later
+version has to write this line**: if it does not come within 90 seconds, or the new program ends, the old one ends
+the new one, takes its name back and says why. The new one deletes the old file at its start, and also what an
+interrupted attempt has left. While `Patchbay.exe.update` is open for writing, no other window can update. If another
+window has already replaced the program, the new one is only started. `updates.rs` in the launcher decides when to
+look (at the start, then every 4 hours) and when to ask: not in front of another dialog, during a job, while somebody
+types or while the game runs. Only a program built with `PATCHBAY_REGISTRY`, as releases are, looks at all.
+
 ## Manifest: `patchbay.toml`
 
 ```toml

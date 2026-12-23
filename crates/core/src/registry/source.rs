@@ -9,6 +9,7 @@ use std::fs::File;
 use std::io::{self, Read, Write};
 use std::path::{Path, PathBuf};
 use std::time::Duration;
+use ureq::{Body, http::Response};
 
 pub struct Fetch<'a> {
     /// Path below `/v1/`, or a complete https address.
@@ -88,16 +89,31 @@ pub struct HttpSource {
     /// Ends with `/`.
     base: String,
     agent: ureq::Agent,
+    /// Decides which hosts may be asked, also if a server sends us on. Without it all may.
+    is_allowed: Option<fn(&str) -> bool>,
 }
+
+const REDIRECTS: u32 = 5;
 
 impl HttpSource {
     pub fn new(base: &str) -> Result<Self, Diagnostic> {
+        Self::with(base, None)
+    }
+
+    /// Asks only hosts that `is_allowed` knows, wherever a server sends us.
+    pub fn only(base: &str, is_allowed: fn(&str) -> bool) -> Result<Self, Diagnostic> {
+        Self::with(base, Some(is_allowed))
+    }
+
+    fn with(base: &str, is_allowed: Option<fn(&str) -> bool>) -> Result<Self, Diagnostic> {
         let secure = check_address(base)?;
+        // Otherwise every stop is looked at before it is asked, see `call`.
+        let is_followed = secure && is_allowed.is_none();
         let config = ureq::Agent::config_builder()
             // Also holds for redirects: https never leads to http, and a local test server
             // cannot send us anywhere.
             .https_only(secure)
-            .max_redirects(if secure { 5 } else { 0 })
+            .max_redirects(if is_followed { REDIRECTS } else { 0 })
             .user_agent(concat!("Patchbay/", env!("CARGO_PKG_VERSION")))
             .timeout_connect(Some(Duration::from_secs(15)))
             .timeout_recv_response(Some(Duration::from_secs(30)))
@@ -108,7 +124,32 @@ impl HttpSource {
         Ok(Self {
             base,
             agent: config.into(),
+            is_allowed,
         })
+    }
+
+    fn call(&self, address: &str, etag: Option<&str>) -> Result<Response<Body>, String> {
+        let mut address = address.to_owned();
+        for _ in 0..=REDIRECTS {
+            if let Some(is_allowed) = self.is_allowed
+                && !split_address(&address).is_ok_and(|(_, host)| is_allowed(host))
+            {
+                return Err(format!("it leads to {address}"));
+            }
+            let mut request = self.agent.get(&address);
+            if let Some(etag) = etag {
+                request = request.header("If-None-Match", etag);
+            }
+            let response = request.call().map_err(|error| error.to_string())?;
+            let is_elsewhere = matches!(response.status().as_u16(), 301 | 302 | 303 | 307 | 308);
+            let next = response.headers().get("Location");
+            let next = next.and_then(|next| next.to_str().ok()).map(str::to_owned);
+            match next.filter(|_| is_elsewhere && self.is_allowed.is_some()) {
+                Some(next) => address = next,
+                None => return Ok(response),
+            }
+        }
+        Err("it leads from one address to the next".to_owned())
     }
 
     fn address(&self, location: &str) -> Result<String, Diagnostic> {
@@ -136,13 +177,7 @@ impl Source for HttpSource {
             )
         };
         task.step(fetch.what, 0, None)?;
-        let mut request = self.agent.get(&address);
-        if let Some(etag) = fetch.etag {
-            request = request.header("If-None-Match", etag);
-        }
-        let mut response = request
-            .call()
-            .map_err(|error| unreachable(error.to_string()))?;
+        let mut response = self.call(&address, fetch.etag).map_err(unreachable)?;
         match response.status().as_u16() {
             200 => {}
             304 if fetch.etag.is_some() => return Ok(Reply::NotModified),
@@ -200,6 +235,11 @@ fn refused(address: &str) -> Diagnostic {
 
 /// Returns whether the address is https; the only other thing allowed is http to this computer.
 fn check_address(address: &str) -> Result<bool, Diagnostic> {
+    split_address(address).map(|(is_https, _)| is_https)
+}
+
+/// Also returns the host.
+fn split_address(address: &str) -> Result<(bool, &str), Diagnostic> {
     let (scheme, rest) = address.split_once("://").ok_or_else(|| refused(address))?;
     let authority = rest.split(['/', '?', '#']).next().unwrap_or("");
     let (host, port) = match authority.rsplit_once(':') {
@@ -213,8 +253,8 @@ fn check_address(address: &str) -> Result<bool, Diagnostic> {
         && !port.is_empty()
         && port.bytes().all(|b| b.is_ascii_digit());
     match scheme {
-        "https" if valid => Ok(true),
-        "http" if valid && matches!(host, "localhost" | "127.0.0.1" | "[::1]") => Ok(false),
+        "https" if valid => Ok((true, host)),
+        "http" if valid && matches!(host, "localhost" | "127.0.0.1" | "[::1]") => Ok((false, host)),
         _ => Err(refused(address)),
     }
 }

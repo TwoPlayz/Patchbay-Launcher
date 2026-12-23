@@ -20,6 +20,7 @@ pub mod resolver;
 pub mod sandbox;
 pub mod steam;
 pub mod task;
+pub mod update;
 pub mod version;
 
 #[cfg(test)]

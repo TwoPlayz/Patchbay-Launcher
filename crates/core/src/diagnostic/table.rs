@@ -767,6 +767,25 @@ defaults and does not touch your mods.";
 STEAM_FILE = "PB6016", Error, "A file of Steam cannot be understood",
 "Steam's list of libraries or its record of the game has an unexpected form. Restart Steam, which \
 writes it again. If that does not help, report the problem with the file named in the message.";
+
+// ---- PB61xx: updates of Patchbay itself ----
+
+UPDATE_FAILED = "PB6101", Error, "Patchbay could not be updated",
+"The new version could not be downloaded, put in the place of the old one, or started. Patchbay only \
+gives up the old version when the window of the new one is open, so the old one is still there and \
+works. Try again later. You can also download Patchbay.exe yourself, close Patchbay and replace the \
+old file with it.";
+
+UPDATE_DAMAGED = "PB6102", Error, "The downloaded Patchbay is not the one that was published",
+"The size or the SHA-256 of the file differs from what GitHub says about the release, or the file is \
+no program. The download was damaged or changed on the way. It was deleted and never started. Try \
+again, if it persists from another network.";
+
+UPDATE_FOLDER = "PB6103", Error, "Patchbay may not change files in its own folder",
+"An update replaces Patchbay.exe, and Windows does not allow that in this folder. Common reasons: the \
+folder belongs to an administrator, such as C:\\Program Files, or a security program protects it. Move \
+Patchbay.exe into a folder of your own, for example C:\\Games\\Patchbay, or download the new version \
+yourself. Your mods and settings are in another place and stay.";
 }
 
 #[cfg(test)]
