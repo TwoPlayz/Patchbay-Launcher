@@ -32,10 +32,12 @@ impl App {
         }
         while let Some(button) = self.pads.next() {
             self.focus.is_wanted = true;
+            self.updates.touch();
             self.press(context, button);
         }
         let stick = self.pads.stick();
         if stick != 0.0 && self.typing.is_none() {
+            self.updates.touch();
             let time = context.input(|input| input.stable_dt).min(0.05);
             focus::glide(context, stick * stick.abs() * SPEED * time);
         }

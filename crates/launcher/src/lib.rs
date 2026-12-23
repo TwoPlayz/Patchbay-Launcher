@@ -24,6 +24,7 @@ pub mod platform;
 pub mod prepare;
 mod screens;
 mod theme;
+pub mod updates;
 mod watch;
 mod widgets;
 

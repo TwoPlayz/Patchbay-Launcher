@@ -2,6 +2,9 @@
 //!
 //! Set `PATCHBAY_SHOTS` to a folder to get a picture of every screen on the way.
 
+#[path = "screens/update.rs"]
+mod update;
+
 use eframe::egui::{
     DroppedFile, Event, Key, Modifiers, OutputCommand, PointerButton, accesskit::Role, vec2,
 };
@@ -14,7 +17,7 @@ use patchbay_core::instance::{Change, Instances};
 use patchbay_core::launch::{Phase, Prepared};
 use patchbay_core::registry::Source;
 use patchbay_core::steam::{Game, Steam};
-use patchbay_core::{Home, ModId, Task};
+use patchbay_core::{Home, ModId, Task, Version};
 use patchbay_launcher::app::App;
 use patchbay_launcher::backend::Backend;
 use patchbay_launcher::demo;

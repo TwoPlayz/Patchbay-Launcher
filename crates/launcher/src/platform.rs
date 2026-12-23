@@ -1,6 +1,7 @@
 //! What reaches beyond Patchbay's own folder: Steam, the running game and the network. The demo
 //! mode puts something harmless in its place.
 
+use crate::updates::Updater;
 use patchbay_core::Home;
 use patchbay_core::diagnostic::{Diagnostic, codes};
 use patchbay_core::instance::Instances;
@@ -8,6 +9,7 @@ use patchbay_core::launch::{Phase, Prepared, Session, Status};
 use patchbay_core::registry::{self, Source};
 use patchbay_core::steam::{self, Game, Steam};
 use std::process::Command;
+use std::sync::Arc;
 
 pub trait Platform: Send + Sync {
     fn steam(&self) -> Result<Steam, Diagnostic>;
@@ -51,6 +53,11 @@ pub trait Platform: Send + Sync {
     /// Opens a page in the browser.
     fn open_page(&self, _address: &str) -> Result<(), Diagnostic> {
         Ok(())
+    }
+
+    /// Where newer versions of Patchbay come from. Asked once, when the program starts.
+    fn updates(&self) -> Option<Arc<dyn Updater>> {
+        None
     }
 }
 
@@ -175,6 +182,11 @@ impl Platform for Desktop {
         let kind = MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2 | MB_TOPMOST | MB_SETFOREGROUND;
         // SAFETY: both texts end with a zero and live until the window is closed.
         unsafe { MessageBoxW(std::ptr::null_mut(), text.as_ptr(), title.as_ptr(), kind) == IDYES }
+    }
+
+    #[cfg(windows)]
+    fn updates(&self) -> Option<Arc<dyn Updater>> {
+        crate::updates::updater()
     }
 
     #[cfg(windows)]

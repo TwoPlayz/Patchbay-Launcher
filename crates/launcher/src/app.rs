@@ -18,6 +18,7 @@ use crate::pads::Pads;
 use crate::platform::Seen;
 use crate::screens::{Screen, browse, log, settings};
 use crate::theme;
+use crate::updates;
 use crate::watch::Watch;
 use eframe::egui::{self, Context, Key, KeyboardShortcut, Modifiers, Popup};
 use patchbay_core::diagnostic::{Diagnostic, codes};
@@ -26,6 +27,7 @@ use patchbay_core::install;
 use patchbay_core::instance::{Change, Instances, Planned, Shared};
 use patchbay_core::launch::{self, LogEntry, Phase};
 use patchbay_core::registry::Catalog;
+use patchbay_core::update::Release;
 use patchbay_core::{ModId, Requirement, Task, Version};
 use std::num::NonZeroUsize;
 use std::path::PathBuf;
@@ -104,6 +106,7 @@ pub struct App {
     pub(crate) browse: browse::State,
     pub(crate) log_view: log::State,
     pub(crate) form: settings::Form,
+    pub(crate) updates: updates::State,
 }
 
 pub struct Page {
@@ -156,6 +159,9 @@ pub enum Action {
     ForgetGameFolder,
     RegisterLinks(bool),
     FinishWelcome { install: bool },
+
+    UpdatePatchbay(Release),
+    OpenPage(String),
 }
 
 impl App {
@@ -214,6 +220,7 @@ impl App {
             browse: browse::State::default(),
             log_view: log::State::default(),
             form: settings::Form::new(&settings),
+            updates: updates::State::new(backend.platform.updates()),
             settings_are_damaged: damage.is_some(),
             settings,
             backend,
@@ -237,6 +244,7 @@ impl App {
     /// For tests, which do not want to wait until it is worth it to look again.
     pub fn forget_last_look(&mut self) {
         self.last_look -= LOOK_AGAIN;
+        self.updates.look_now();
     }
 
     /// For tests, too: the instance everything is about.
@@ -425,6 +433,7 @@ impl App {
             context,
         );
         self.follow_link();
+        self.follow_updates(context);
     }
 
     /// A link may name a mod that only the current list knows, so it waits for the first refresh.
@@ -1006,6 +1015,9 @@ impl App {
                     self.install_patchbay();
                 }
             }
+
+            Action::UpdatePatchbay(release) => self.update_patchbay(context, release),
+            Action::OpenPage(address) => self.open_page(&address),
         }
     }
 
