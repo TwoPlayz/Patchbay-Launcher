@@ -30,8 +30,8 @@ Version 0.1, in development.
 
 ## Building it yourself
 
-You need 64-bit Windows, [Rust](https://rustup.rs) 1.90 or newer with the C++ build tools of Visual Studio,
-and STAGE TOUR from Steam.
+You need 64-bit Windows and [Rust](https://rustup.rs) 1.90 or newer with the C++ build tools of Visual Studio. You do
+not need the game.
 
 1. Get the .NET SDK. The script puts it into the folder `.dotnet` of this repository. It tells you what it
    downloads and asks first. It also looks for Rust. With `-Build` it compiles everything for development.
@@ -40,29 +40,30 @@ and STAGE TOUR from Steam.
    powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
    ```
 
-2. Make `StageTour.dll`, a C# view of your game. One part of Patchbay is compiled against it. We may not give
-   it away, because it is made from the game.
+2. Make the program for players in `dist\Patchbay`:
 
    ```
-   cargo build --release
-   target\release\patchbay.exe bindings
-   ```
-
-   The second command puts `version.dll` and `patchbay.ini` into the folder of the game and starts the game
-   for a moment, without a window. Then it shows where `StageTour.dll` is.
-   `target\release\patchbay.exe uninstall` takes the two files out again. If you want to work on Patchbay,
-   copy `StageTour.dll` to `.dev\StageTour.dll`. The projects and scripts look for it there.
-
-3. Make the program for players in `dist\Patchbay`, with the file from step 2:
-
-   ```
-   powershell -ExecutionPolicy Bypass -File scripts\package.ps1 -Bindings <StageTour.dll>
+   powershell -ExecutionPolicy Bypass -File scripts\package.ps1
    ```
 
 Start `Patchbay.exe` there. The program for authors is `tools\patchbay.exe`. `scripts\release.ps1` makes the zip
 file of a release.
 
-Tests: `cargo test`, and `.dotnet\dotnet.exe run --project managed\Patchbay.Tests`.
+Tests: `cargo test`, and `.dotnet\dotnet.exe run --project managed\Patchbay.Tests`. GitHub runs them for every
+change. It also makes the releases, see [docs/RELEASING.md](docs/RELEASING.md).
+
+If you want to change what Patchbay does in the game, make `StageTour.dll`, a C# view of your whole game. We may not
+give it away, because it is made from the game. [managed/StageTour.txt](managed/StageTour.txt) only names what
+Patchbay uses already.
+
+```
+cargo build --release
+target\release\patchbay.exe bindings
+```
+
+The second command puts `version.dll` and `patchbay.ini` into the folder of the game and starts the game for a
+moment, without a window. Then it shows where `StageTour.dll` is. Copy it to `.dev\StageTour.dll`, where
+`managed\Patchbay.Game` looks for it. `target\release\patchbay.exe uninstall` takes the two files out of the game again.
 
 ## What it never does
 
