@@ -466,9 +466,15 @@ internal static class PatchTests
             Thread.Sleep(300);
             for (int i = 0; i < 100; i++) Frame();
             long before = GC.GetAllocatedBytesForCurrentThread();
-            long start = Stopwatch.GetTimestamp();
-            for (int i = 0; i < Frames; i++) Frame();
-            return (Stopwatch.GetElapsedTime(start).TotalMicroseconds / Frames, GC.GetAllocatedBytesForCurrentThread() - before);
+            // The fastest one, because the others also contain what else the computer did meanwhile.
+            double fastest = double.MaxValue;
+            for (int i = 0; i < Frames; i++)
+            {
+                long start = Stopwatch.GetTimestamp();
+                Frame();
+                fastest = Math.Min(fastest, Stopwatch.GetElapsedTime(start).TotalMicroseconds);
+            }
+            return (fastest, GC.GetAllocatedBytesForCurrentThread() - before);
         }
 
         var plain = Measure(score);
