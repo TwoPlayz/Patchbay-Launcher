@@ -535,6 +535,14 @@ fn answer(mut stream: TcpStream, folder: &Path, log: &Mutex<Vec<String>>) -> std
     let (status, content) = match content {
         _ if path == "redirect" => ("302 Found\r\nLocation: http://127.0.0.1:1/", Vec::new()),
         _ if path == "endless" => ("200 OK", vec![b'x'; 100_000]),
+        _ if path.starts_with("to/") => {
+            let status = format!("302 Found\r\nLocation: {}", &path[3..]);
+            write!(
+                stream,
+                "HTTP/1.1 {status}\r\nConnection: close\r\nContent-Length: 0\r\n\r\n"
+            )?;
+            return Ok(());
+        }
         Err(_) => ("404 Not Found", Vec::new()),
         Ok(_) if etag == known => ("304 Not Modified", Vec::new()),
         Ok(content) => ("200 OK", content),
@@ -601,6 +609,55 @@ fn broken_connections_are_tried_again() {
         .unwrap()
         .versions[0];
     catalog.install(entry, &setup.cache(), task).unwrap();
+}
+
+/// Updates of Patchbay come from GitHub, which sends every download on to another host.
+#[test]
+fn a_source_can_be_kept_to_some_hosts_also_on_the_way() {
+    let setup = Setup::new();
+    let (address, requests) = serve(setup.root());
+    let is_allowed = |host: &str| host == "127.0.0.1";
+    let get = |location: &str| {
+        let source = Local(HttpSource::only(&address, is_allowed).unwrap());
+        let fetch = Fetch {
+            location,
+            etag: None,
+            limit: 1 << 20,
+            what: "",
+        };
+        let mut content = Vec::new();
+        let result = source.get(&fetch, &mut content, Task::quiet());
+        result.map(|_| content).map_err(|problem| problem.message)
+    };
+    let expected = fs::read(setup.root().join("mods.json")).unwrap();
+    assert_eq!(get("mods.json").unwrap(), expected);
+    let sent_on = format!("{address}to/{address}mods.json");
+    assert_eq!(get(&sent_on).unwrap(), expected);
+
+    let elsewhere = address.replace("127.0.0.1", "localhost");
+    let before = requests.lock().unwrap().len();
+    for next in [&format!("{elsewhere}mods.json"), "https://evil.example/x"] {
+        let problem = get(&format!("{address}to/{next}")).unwrap_err();
+        assert!(
+            problem.contains(&format!("it leads to {next}")),
+            "{problem}"
+        );
+    }
+    assert!(
+        get("https://evil.example/x")
+            .unwrap_err()
+            .contains("leads to")
+    );
+    assert_eq!(requests.lock().unwrap().len(), before, "nobody was asked");
+    let round = format!(
+        "{address}{}{address}mods.json",
+        format!("to/{address}").repeat(6)
+    );
+    assert!(
+        get(&round)
+            .unwrap_err()
+            .contains("from one address to the next")
+    );
 }
 
 #[test]
