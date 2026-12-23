@@ -339,7 +339,12 @@ internal static class ModFilesTests
             bool isSettings = File.Exists(Path.Combine(data, path));
             Action write = () => mod.WriteDataText(path, "x");
             if (isSettings) Expect.Throws<ArgumentException>(write, "Change them with Settings.");
-            else write();
+            else
+            {
+                write();
+                // On a drive without short names this is a file of its own. The next name must not find it.
+                File.Delete(Path.Combine(data, path));
+            }
         }
         Expect.Equal(settings, File.ReadAllText(file));
         Expect.Equal(settings, mod.ReadDataText("settings.toml"));
